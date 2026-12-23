@@ -40,7 +40,7 @@ function Voice2({ data, lead }: SceneProps) {
     const R = glass.offsetWidth / 2;
     const lines = Array.from(sharp.querySelectorAll<HTMLElement>(".chart__row"), (row) => ({ y: row.offsetTop + row.offsetHeight / 2 }));
     const worst = sharp.querySelector<HTMLElement>(".chart__row > span:last-child")!;
-    const tally = { x: worst.offsetLeft + worst.offsetWidth * 0.62, y: lines[0]!.y + worst.offsetTop + worst.offsetHeight / 2 - worst.parentElement!.offsetHeight / 2 };
+    const tally = { x: worst.parentElement!.offsetLeft + worst.offsetLeft + worst.offsetWidth - formatNumber(rows[0]!.count).length * parseFloat(getComputedStyle(worst).fontSize) * 0.3, y: lines[0]!.y + worst.offsetTop + worst.offsetHeight / 2 - worst.parentElement!.offsetHeight / 2 };
     const aim = { x: W * 1.5, y: lines[0]!.y };
     const lens = { x: aim.x, y: aim.y };
     let clear = clock.reduced;
@@ -119,8 +119,8 @@ function Voice2({ data, lead }: SceneProps) {
           {sheet("far")}
           {sheet("near")}
           {sheet("clear")}
-          {sheet("sharp")}
         </div>
+        {sheet("sharp")}
         <div className="chart__lens" aria-hidden="true">
           <i />
         </div>

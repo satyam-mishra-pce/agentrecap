@@ -66,7 +66,7 @@ export const FIXTURES: Record<string, () => RecapPayloadV1> = {
     p.topModels = [{ model: "claude-sonnet-5", turns: 640, tokens: 48_000_000, estimatedUsd: 71 }];
     p.totals = { ...p.totals, sessions: 60, prompts: 640, userWords: 14_100, assistantWords: 170_000, activeDays: 88, totalTokens: 48_000_000, cacheReadTokens: 20_000_000, estimatedUsd: 71 };
     p.rhythm = { ...p.rhythm, hourlyPrompts: hours(640, 14), weekdayPrompts: flat(640, 7), monthlyPrompts: flat(640, 12), peakHour: 14, nightOwlPct: 2, weekendPct: 6, longestStreakDays: 31 };
-    p.behavior = { ...p.behavior, curseCount: 0, cursedPrompts: 0, politeCount: 210, apologyCount: 31, abortedTurns: 3, sameRepoSwitches: 0, multiHarnessDays: 0, wastedTokensEstimate: 0, topCatchphrases: [] };
+    p.behavior = { ...p.behavior, shortPromptsCount: 110, questionPrompts: 90, retryLoopCount: 1, curseCount: 0, cursedPrompts: 0, politeCount: 210, apologyCount: 31, abortedTurns: 3, sameRepoSwitches: 0, multiHarnessDays: 0, wastedTokensEstimate: 0, topCatchphrases: [] };
     p.tools = { ...p.tools, totalToolCalls: 5120, topTools: [{ name: "read", count: 3000 }] };
     p.archetypeId = "agi_insurance_buyer";
     p.agiVerdictId = "silicon_citizen";
@@ -77,7 +77,7 @@ export const FIXTURES: Record<string, () => RecapPayloadV1> = {
     p.topModels = [];
     p.totals = { ...p.totals, sessions: 184, prompts: 0, userWords: 0, assistantWords: 0, totalTokens: 0, cacheReadTokens: 0, estimatedUsd: 0, activeDays: 60 };
     p.rhythm = { ...p.rhythm, hourlyPrompts: flat(0, 24), weekdayPrompts: flat(0, 7), monthlyPrompts: flat(0, 12), monthlyTokens: flat(0, 12), nightOwlPct: 0, weekendPct: 0, longestStreakDays: 6 };
-    p.behavior = { ...p.behavior, curseCount: 0, cursedPrompts: 0, politeCount: 0, apologyCount: 0, abortedTurns: 0, sameRepoSwitches: 0, multiHarnessDays: 0, wastedTokensEstimate: 0, topCatchphrases: [] };
+    p.behavior = { ...p.behavior, shortPromptsCount: 0, manifestoPromptsCount: 0, questionPrompts: 0, allCapsPrompts: 0, retryLoopCount: 0, curseCount: 0, cursedPrompts: 0, politeCount: 0, apologyCount: 0, abortedTurns: 0, sameRepoSwitches: 0, multiHarnessDays: 0, wastedTokensEstimate: 0, topCatchphrases: [] };
     p.tools = { ...p.tools, totalToolCalls: 0, topTools: [] };
     p.archetypeId = "ghost_in_machine";
     p.agiVerdictId = "probation";
@@ -88,7 +88,7 @@ export const FIXTURES: Record<string, () => RecapPayloadV1> = {
     p.topModels = [];
     p.totals = { ...p.totals, sessions: 6, prompts: 24, userWords: 410, assistantWords: 460, totalTokens: 69_000, cacheReadTokens: 0, estimatedUsd: 0.42, activeDays: 5, activeMonths: 1 };
     p.rhythm = { ...p.rhythm, hourlyPrompts: hours(24, 20), weekdayPrompts: flat(24, 7), monthlyPrompts: flat(24, 12), peakHour: 20, nightOwlPct: 0, weekendPct: 40, longestStreakDays: 2 };
-    p.behavior = { ...p.behavior, curseCount: 1, cursedPrompts: 1, politeCount: 5, apologyCount: 0, abortedTurns: 0, sameRepoSwitches: 0, multiHarnessDays: 1, wastedTokensEstimate: 0, topCatchphrases: [] };
+    p.behavior = { ...p.behavior, shortPromptsCount: 4, manifestoPromptsCount: 0, questionPrompts: 3, allCapsPrompts: 0, retryLoopCount: 0, curseCount: 1, cursedPrompts: 1, politeCount: 5, apologyCount: 0, abortedTurns: 0, sameRepoSwitches: 0, multiHarnessDays: 1, wastedTokensEstimate: 0, topCatchphrases: [] };
     p.tools = { ...p.tools, totalToolCalls: 61, topTools: [{ name: "bash", count: 12 }] };
     p.archetypeId = "artisanal_hand_coder";
     p.agiVerdictId = "probation";

@@ -98,7 +98,10 @@ function Voice1({ data, lead }: SceneProps) {
     note(tl, ".vinyl__cue", 1.3);
     say(tl, ".vinyl__line", 1.7);
     note(tl, ".vinyl__note", 3.5);
-    if (clock.reduced) frame(0.001, 0);
+    if (clock.reduced) {
+      play.arm = 0;
+      frame(0.001, 0);
+    }
     return stop;
   });
 

@@ -7,7 +7,7 @@ import { Actor, type ActorHandle } from "@/components/Actor";
 import type { MoodName } from "@/lib/gaze";
 import { shareOf } from "@/lib/show";
 import { headOf } from "../heads";
-import { INK, Words, clamp, note, say, useScene, type SceneProps } from "../kit";
+import { INK, Words, beat, clamp, note, say, useScene, type SceneProps } from "../kit";
 import type { Take } from "../variants";
 
 const POSES: Array<{ mood: MoodName; rotate: number; flip: number }> = [
@@ -45,9 +45,12 @@ function Affair1({ data, lead }: SceneProps) {
       taken++;
       // Bottom right of the frame, a little out of it, like anyone who did not want to be in the picture.
       gsap.set(subject, { width: size, height: size, x: box.x + box.w - size * 0.98, y: box.y + box.h - size * 0.86, rotate: pose.rotate });
-      gsap.fromTo(subject, { scale: 1.16 }, { scale: 1, duration: 0.55, ease: "elastic.out(1, 0.45)" });
-      gsap.fromTo(flashes[tile]!, { opacity: 0.92 }, { opacity: 0, duration: 0.34, ease: "power2.out" });
-      gsap.fromTo(shots[tile]!.querySelector(".shot__face"), { scale: 1.07 }, { scale: 1, duration: 0.7, ease: "elastic.out(1, 0.4)" });
+      if (!clock.reduced) {
+        beat(clock)
+          .fromTo(subject, { scale: 1.16 }, { scale: 1, duration: 0.55, ease: "elastic.out(1, 0.45)" }, 0)
+          .fromTo(flashes[tile]!, { opacity: 0.92 }, { opacity: 0, duration: 0.34, ease: "power2.out" }, 0)
+          .fromTo(shots[tile]!.querySelector(".shot__face"), { scale: 1.07 }, { scale: 1, duration: 0.7, ease: "elastic.out(1, 0.4)" }, 0);
+      }
       you.current?.mood(pose.mood);
       faces.current.forEach((face, i) => {
         face?.look({ x: spread.offsetLeft + box.x + box.w - size / 2, y: spread.offsetTop + box.y + box.h - size / 2 });
@@ -62,12 +65,7 @@ function Affair1({ data, lead }: SceneProps) {
       return n % 2 === 0 ? 0 : 1 + (((n - 1) / 2) % (lovers.length - 1));
     };
     const frames = alone ? 3 : clamp(hops, 1, 7);
-    if (clock.reduced) {
-      snap(tileOf(1), hops);
-      gsap.killTweensOf([subject, ...flashes, ".shot__face"]);
-      gsap.set(subject, { scale: 1 });
-      gsap.set(flashes, { opacity: 0 });
-    }
+    if (clock.reduced) snap(tileOf(1), hops);
 
     tl.fromTo(shots, { scale: 0, rotate: (i: number) => (i % 2 ? 9 : -6) }, { scale: 1, rotate: 0, duration: 0.8, ease: "elastic.out(1, 0.75)", stagger: 0.09 }, 0.05)
       .fromTo(".shot__face", { yPercent: 100 }, { yPercent: 0, duration: 0.7, ease: "back.out(1.5)", stagger: 0.09 }, 0.3)

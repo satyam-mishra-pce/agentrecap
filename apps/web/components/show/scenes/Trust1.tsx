@@ -1,12 +1,11 @@
 "use client";
 
 import { formatNumber } from "@agentrecap/shared";
-import gsap from "gsap";
 import { useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
 import { groundFor } from "@/lib/cast";
 import { Cascade } from "../cascade";
-import { Fit, clamp, loop, note, usePointer, useScene, type SceneProps } from "../kit";
+import { Fit, beat, clamp, loop, note, usePointer, useScene, type SceneProps } from "../kit";
 import type { Take } from "../variants";
 
 const WORDS = { ask: "Run this?", yes: "Yes", no: "No" };
@@ -26,6 +25,7 @@ function Trust1({ data, lead }: SceneProps) {
     const win = el.querySelector<HTMLElement>(".allow__window")!;
     const mid = { x: win.offsetLeft + win.offsetWidth / 2, y: win.offsetTop + win.offsetHeight * 0.4 };
     const cascade = new Cascade(canvas.current!, WORDS, getComputedStyle(el).fontFamily, clamp(Math.min(W, H) * 0.3, 118, 260));
+    const yes = el.querySelector(".allow__yes");
     let thrown = 0;
     const toss = () => {
       const side = thrown % 2 ? 1 : -1;
@@ -36,7 +36,7 @@ function Trust1({ data, lead }: SceneProps) {
     };
     const click = () => {
       toss();
-      gsap.fromTo(".allow__yes", { scale: 0.86 }, { scale: 1, duration: 0.35, ease: "back.out(4)" });
+      beat(clock).fromTo(yes, { scale: 0.86 }, { scale: 1, duration: 0.35, ease: "back.out(4)" });
     };
     const run = { share: 0 };
     const show = () => {

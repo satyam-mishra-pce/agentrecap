@@ -54,12 +54,14 @@ function Damage1({ data, lead }: SceneProps) {
     show();
     // Lettering may still be loading or fitting itself.
     let alive = true;
-    void document.fonts.ready.then(() => {
+    const relay = () => {
       if (!alive) return;
       shown = "";
       show();
       if (clock.reduced) blaze?.draw(2);
-    });
+    };
+    void document.fonts.ready.then(relay);
+    document.fonts.addEventListener("loadingdone", relay);
 
     const heat = { value: 0 };
     const frame = (dt: number, time: number) => {
@@ -100,6 +102,7 @@ function Damage1({ data, lead }: SceneProps) {
     }
     return () => {
       alive = false;
+      document.fonts.removeEventListener("loadingdone", relay);
       stop();
       blaze?.destroy();
       surface.remove();

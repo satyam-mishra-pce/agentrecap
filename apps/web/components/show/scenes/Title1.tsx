@@ -1,9 +1,9 @@
 "use client";
 
 import gsap from "gsap";
-import { useMemo, useRef } from "react";
+import { useContext, useMemo, useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
-import { Fit, Words, loop, say, usePointer, useScene, type SceneProps } from "../kit";
+import { ClockContext, Fit, Words, loop, say, usePointer, useScene, type SceneProps } from "../kit";
 import type { Take, TitleExtra } from "../variants";
 
 const SVG = "http://www.w3.org/2000/svg";
@@ -14,6 +14,7 @@ const ROOM = 0.87;
 function Title1({ data, lead, name, landed }: SceneProps & TitleExtra) {
   const plain = useRef<ActorHandle>(null);
   const dated = useRef<ActorHandle>(null);
+  const { reduced } = useContext(ClockContext);
   const pointer = usePointer();
   const who = data.hello.who(name);
   const year = String(data.year);
@@ -83,7 +84,7 @@ function Title1({ data, lead, name, landed }: SceneProps & TitleExtra) {
         <div className="title1__lens">
           <div className="star">
             <Actor ref={plain} member={lead} className="title1__plain" />
-            <Actor ref={dated} member={stare} mood="shut" className="title1__dated" />
+            <Actor ref={dated} member={stare} mood={reduced ? "wide" : "shut"} className="title1__dated" />
           </div>
         </div>
       </div>

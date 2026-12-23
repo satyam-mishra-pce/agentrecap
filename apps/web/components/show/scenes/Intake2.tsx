@@ -50,9 +50,9 @@ function Intake2({ data, lead }: SceneProps) {
         .fromTo(slab, { y: -H * 1.1, rotate: i % 2 ? 7 : -7 }, { y: 0, rotate: 0, duration: 0.34, ease: "power2.in" }, at)
         .to(run, { squash: squash(i + 1) * (last ? 0.6 : 0.82), duration: 0.09, ease: "power2.out", onUpdate: sink }, at + 0.33)
         .to(run, { squash: squash(i + 1), duration: last ? 1.1 : 0.5, ease: "elastic.out(1, 0.32)", onUpdate: sink }, at + 0.42)
-        .call(() => actor.current?.mood(i % 2 ? "wide" : "shut"), [], at + 0.34)
-        // The ones already there jump a little when company arrives.
-        .to(slabs.slice(0, i), { keyframes: { y: [0, -H * 0.012, 0] }, duration: 0.22, ease: "power1.out", stagger: { each: 0.02, from: "end" } }, at + 0.36);
+        .call(() => actor.current?.mood(i % 2 ? "wide" : "shut"), [], at + 0.34);
+      // The ones already there jump a little when company arrives.
+      if (i > 0) tl.to(slabs.slice(0, i), { keyframes: { y: [0, -H * 0.012, 0] }, duration: 0.22, ease: "power1.out", stagger: { each: 0.02, from: "end" } }, at + 0.36);
     });
     const end = 0.55 + count * PACE;
     tl.call(() => {

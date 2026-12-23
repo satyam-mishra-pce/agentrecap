@@ -105,7 +105,7 @@
   bottom: -5%;
   width: min(100%, 44dvh);
   aspect-ratio: 1;
-  translate: -50% 0;
+  margin-left: calc(min(100%, 44dvh) / -2);
 }
 
 .title2__tenant svg {
@@ -618,12 +618,13 @@
 }
 
 .shot__face {
+  --face: max(112cqh, 62cqw);
   position: absolute;
   left: 44%;
   top: 26%;
-  width: max(112cqh, 62cqw);
+  width: var(--face);
   aspect-ratio: 1;
-  translate: -50% 0;
+  margin-left: calc(var(--face) / -2);
   transform-origin: 50% 70%;
 }
 
@@ -632,7 +633,6 @@
   left: 60%;
   /* However thin the strip, the eyes are in it. */
   top: calc(56cqh - var(--face) * 0.4);
-  width: var(--face);
 }
 
 .shot__face svg,
@@ -973,7 +973,7 @@
   display: flex;
   flex-direction: column;
   gap: 3.4dvh;
-  padding: 4.4dvh 2.6vw;
+  padding: 4.4dvh 2.6vw 6dvh;
   background: #fff;
 }
 
@@ -1108,7 +1108,7 @@
 
   .chart__sheet {
     gap: 2.4dvh;
-    padding: 2.6dvh 4vw;
+    padding: 2.6dvh 4vw 3.6dvh;
   }
 
   .chart__row:not(:last-child)::after {
@@ -1419,5 +1419,55 @@
   .leash__dog {
     --size: min(25dvh, 49vw);
     right: 3vw;
+  }
+}
+
+/* A phone on its side ---------------------------------------------------------------- */
+
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .vinyl__cue,
+  .chart__cue {
+    margin-top: 0.5em;
+  }
+
+  .thread[data-long] {
+    font-size: 3.2dvh;
+  }
+
+  .thread__buzz {
+    bottom: 2dvh;
+  }
+
+  .chart__lead {
+    --size: 34dvh;
+    left: 25vw;
+  }
+
+  .xray__say {
+    bottom: calc(var(--floor) + var(--pane) * 0.88 + 5dvh);
+  }
+
+  .load .intake__foot {
+    padding-left: calc(var(--edge) * 1.4);
+    text-align: left;
+  }
+
+  .leash {
+    --road: 14dvh;
+  }
+
+  .leash__value {
+    --fit: 21dvh;
+    margin-bottom: 5dvh;
+  }
+
+  /* Clear of the words, which end before the middle. */
+  .leash__you {
+    --size: 29dvh;
+    left: 46vw;
+  }
+
+  .leash__dog {
+    --size: 31dvh;
   }
 }

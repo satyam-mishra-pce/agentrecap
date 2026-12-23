@@ -167,7 +167,10 @@ export function niceUnit(total: number, target: number): number {
 export function climb(damage: Damage, share: number): string {
   if (share >= 1) return damage.value;
   const text = damage.at(damage.total * Math.max(0, share));
-  return text.length > damage.value.length ? text.replace(/\.\d/, "") : text;
+  if (text.length <= damage.value.length) return text;
+  const whole = text.replace(/\.\d/, "");
+  // 999K is still wider than 48M.
+  return whole.length <= damage.value.length ? whole : whole.replace(/^\d+K$/, "<1M").replace(/^\d+M$/, "<1B");
 }
 
 /** What the bill would have bought. Prices are part of the sentence, so anyone can check the sum. */
@@ -185,7 +188,7 @@ function damageWords(p: RecapPayloadV1, unit: string, pick: Pick): { label: stri
     if (prompts === 0) return { label, line: "Burn after reading.", note: "The logs are locked. We only got to count the ashes." };
     if (usd >= 5) return { label, line: `At list price, that fire cost ${formatUsd(usd)}.`, note: shopping(usd) };
     if (prompts >= 50) return { label, line: `${formatNumber(prompts)} prompts of kindling, ${plural(activeDays, "day")} of fire.`, note: "It did get warm in here." };
-    return { label, line: `${plural(prompts, "prompt")}. ${plural(activeDays, "day")}. One match.`, note: "A glass of water would do it." };
+    return { label, line: `One match, ${plural(prompts, "prompt")}, ${plural(activeDays, "day")}.`, note: "A glass of water would do it." };
   }
   if (pick === 2) {
     const label = `${unit} down.`;
@@ -220,7 +223,7 @@ function buildDamage(p: RecapPayloadV1, pick: Pick): Damage {
   const balls = weights.map((w) => ({ color: w.color, count: Math.max(w.n > 0 ? 1 : 0, Math.round((w.n / sum) * count)) }));
   const landed = balls.reduce((a, b) => a + b.count, 0);
 
-  const { label, line, note } = damageWords(p, unitName, pick);
+  const { label, line, note } = damageWords(p, pick > 0 && total === 1 ? unitName.slice(0, -1) : unitName, pick);
   return {
     value: format(total),
     unit: unitName,
