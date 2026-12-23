@@ -1721,18 +1721,22 @@
   }
 
   .judge {
-    --seat: min(13dvh, 27vw);
+    --seat: min(11.5dvh, 27vw);
+    /* Two lines of subject and two of note, however large the reader's text is. */
+    --desk: calc(5.6 * 0.77rem + 1.9dvh);
     grid-column: span 2;
-    height: 31dvh;
+    height: calc(var(--desk) + 16.5dvh);
   }
 
+  /* Wider seats, so the subject always fits on one line. */
   .judge:nth-child(n + 4) {
+    --desk: calc(4.1 * 0.77rem + 1.9dvh);
     grid-column: span 3;
   }
 
   .judge__face {
     left: 2%;
-    bottom: 9.4dvh;
+    bottom: calc(var(--desk) - 1.4dvh);
   }
 
   .judge:nth-child(n + 4) .judge__face {
@@ -1748,7 +1752,7 @@
   }
 
   .judge__desk {
-    height: 10.8dvh;
+    height: var(--desk);
     padding: 0.9dvh 1vw 0 3.4vw;
     border-top-width: 1dvh;
     font-size: 0.77rem;
@@ -1756,15 +1760,15 @@
 
   .judge__card {
     width: 15vw;
-    height: 21dvh;
-    right: 4%;
-    bottom: 9dvh;
+    height: 17dvh;
+    right: 9%;
+    bottom: calc(var(--desk) - 1.8dvh);
   }
 
   .judge__card span {
-    height: min(19vw, 11dvh);
+    height: min(18vw, 9dvh);
     border-radius: 10px;
-    font-size: min(14vw, 8.4dvh);
+    font-size: min(13vw, 7dvh);
   }
 
   .judge__stick::before {
@@ -1774,14 +1778,19 @@
 
   .report2__foot {
     left: calc(var(--edge) * 1.4);
-    right: 27vw;
-    bottom: calc(2.4dvh + env(safe-area-inset-bottom));
+    bottom: calc(2dvh + env(safe-area-inset-bottom));
+  }
+
+  /* Only the remark shares its lines with the one being judged. */
+  .report2__foot .report2__remark {
+    margin-right: 25vw;
+    font-size: min(1.08rem, 2.4dvh);
   }
 
   .report2__lead {
-    --size: min(30vw, 15dvh);
+    --size: min(28vw, 13dvh);
     left: auto;
-    right: -2vw;
+    right: 0;
   }
 
   .finale--1 {
@@ -1803,6 +1812,23 @@
 }
 
 /* A phone on its side ------------------------------------------------------- */
+
+/* The smallest phones: the judges sit lower so the verdict still clears them. */
+@media (max-aspect-ratio: 19/20) and (max-height: 600px) {
+  .judge {
+    --seat: min(9.5dvh, 27vw);
+    height: calc(var(--desk) + 13dvh);
+  }
+
+  .judge__card {
+    height: 14dvh;
+  }
+
+  .judge__card span {
+    height: 7.5dvh;
+    font-size: 6dvh;
+  }
+}
 
 @media (max-height: 480px) and (min-aspect-ratio: 1/1) {
   .hours1__time {
