@@ -8,6 +8,8 @@ import { niceUnit } from "@/lib/show";
 import { groundFor } from "@/lib/cast";
 import { INK, clamp, loop, note, useScene, type SceneProps } from "../kit";
 import type { Take, Takes } from "../variants";
+import { manners1 } from "./Manners1";
+import { manners2 } from "./Manners2";
 
 /** Where ball `i` of a tidy heap sits, in ball widths, with the origin at the middle of the base. */
 function heap(count: number): Array<{ x: number; y: number }> {
@@ -95,7 +97,7 @@ export function Manners({ data, lead }: SceneProps) {
     <section ref={root} className="scene manners">
       <div className="manners__shake">
         <div className="scene__copy manners__copy">
-          <p className="line line--small manners__cue">The machines have voted.</p>
+          <p className="line line--small manners__cue">{manners.cue}</p>
           <h2 className="stamp" style={{ "--squeeze": Math.min(1, 21 / manners.verdict.length) } as CSSProperties}>
             {manners.verdict}
           </h2>
@@ -111,10 +113,10 @@ export function Manners({ data, lead }: SceneProps) {
           </div>
           <div className="saw__foot" />
           <p className="saw__label">
-            <span ref={kind}>{formatNumber(manners.polite)}</span> kind words
+            <span ref={kind}>{formatNumber(manners.polite)}</span> {manners.kind}
           </p>
           <p className="saw__label saw__label--rude">
-            <span ref={rude}>{formatNumber(manners.curses)}</span> curses
+            <span ref={rude}>{formatNumber(manners.curses)}</span> {manners.rude}
           </p>
         </div>
       </div>
@@ -133,4 +135,4 @@ const manners0: Take = {
   View: Manners,
 };
 
-export const mannersTakes: Takes = [manners0, manners0, manners0];
+export const mannersTakes: Takes = [manners0, manners1, manners2];

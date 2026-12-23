@@ -7,6 +7,10 @@ import { quoteCaption } from "@/lib/show-late";
 import { groundFor } from "@/lib/cast";
 import { INK, note, useScene, type SceneProps } from "../kit";
 import type { Take, Takes } from "../variants";
+import { bill1 } from "./Bill1";
+import { bill2 } from "./Bill2";
+import { exhibit1 } from "./Exhibit1";
+import { exhibit2 } from "./Exhibit2";
 
 export interface ExhibitExtra {
   quote: HighlightQuote;
@@ -51,12 +55,12 @@ export function Exhibit({ data, quote, lead, choice }: SceneProps & ExhibitExtra
         {choice ? (
           <div className="exhibit__ruling choice" data-solid="">
             <button type="button" className="key key--quiet" aria-pressed={!choice.kept} onClick={() => choice.decide(false)}>
-              Burn it
+              {caption.burn}
             </button>
             <button type="button" className="key" aria-pressed={choice.kept} onClick={() => choice.decide(true)}>
-              Keep it in
+              {caption.keep}
             </button>
-            <p>Only you can see this so far.</p>
+            <p>{caption.hint}</p>
           </div>
         ) : (
           <p className="note exhibit__ruling">{caption.ruling}</p>
@@ -98,7 +102,7 @@ export function Bill({ data, lead }: SceneProps) {
   return (
     <section ref={root} className="scene bill-scene">
       <div className="bill">
-        <h2 className="hush">Itemized receipt</h2>
+        <h2 className="hush">{receipt.heading}</h2>
         <ul>
           {receipt.items.map((item) => (
             <li key={item.name}>
@@ -109,7 +113,7 @@ export function Bill({ data, lead }: SceneProps) {
           ))}
         </ul>
         <p className="bill__total">
-          <span>Total</span>
+          <span>{receipt.label}</span>
           <span>{receipt.total}</span>
         </p>
         <p className="bill__note">{receipt.note}</p>
@@ -133,7 +137,7 @@ const exhibit0: Take<ExhibitExtra> = {
   View: Exhibit,
 };
 
-export const exhibitTakes: Takes<ExhibitExtra> = [exhibit0, exhibit0, exhibit0];
+export const exhibitTakes: Takes<ExhibitExtra> = [exhibit0, exhibit1, exhibit2];
 
 const bill0: Take = {
   color: ({ lead }) => groundFor(lead, ["#8ce0c0", "#ffb4da"]),
@@ -146,4 +150,4 @@ const bill0: Take = {
   View: Bill,
 };
 
-export const billTakes: Takes = [bill0, bill0, bill0];
+export const billTakes: Takes = [bill0, bill1, bill2];
