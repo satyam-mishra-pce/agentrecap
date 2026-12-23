@@ -20,8 +20,10 @@ function Duvet({ data, lead }: SceneProps) {
   const label = useRef<HTMLSpanElement>(null);
   const tally = useRef<HTMLSpanElement>(null);
   const pointer = usePointer();
-  // The copy takes whichever half of the bed the lump is not in.
-  const early = clock24.peak < 12;
+  // The copy takes whichever part of the bed is flattest.
+  const highest = (from: number, to: number) => Math.max(...clock24.hours.slice(from, to));
+  const spots: Array<[string, number]> = [["left", highest(0, 12)], ["right", highest(12, 24)], ["middle", highest(6, 18)]];
+  const side = spots.reduce((a, b) => (b[1] < a[1] ? b : a))[0];
 
   const root = useScene((tl, el, clock) => {
     const surface = canvas.current!;
@@ -146,7 +148,7 @@ function Duvet({ data, lead }: SceneProps) {
           <span key={hour}>{formatHour(hour)}</span>
         ))}
       </p>
-      <div className="scene__copy hours1__copy" data-side={early ? "right" : "left"}>
+      <div className="scene__copy hours1__copy" data-side={side}>
         <h2>
           <Fit sizer="12 PM" className="hours1__time">
             <span ref={label}>{formatHour(clock24.peak)}</span>

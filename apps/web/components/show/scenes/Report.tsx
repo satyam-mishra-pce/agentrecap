@@ -5,6 +5,8 @@ import { Actor, type ActorHandle } from "@/components/Actor";
 import { groundFor } from "@/lib/cast";
 import { Words, note, say, useScene, type SceneProps } from "../kit";
 import type { Take, Takes } from "../variants";
+import { report1 } from "./Report1";
+import { report2 } from "./Report2";
 
 const FAIL = /^[DF]/;
 
@@ -83,4 +85,4 @@ const report0: Take = {
   View: ReportCard,
 };
 
-export const reportTakes: Takes = [report0, report0, report0];
+export const reportTakes: Takes = [report0, report1, report2];

@@ -24,6 +24,11 @@
   right: auto;
 }
 
+.hours1__copy[data-side="middle"] {
+  left: 28.5vw;
+  right: auto;
+}
+
 .hours1__time {
   --fit: clamp(44px, 15dvh, 170px);
 }
@@ -813,6 +818,261 @@
   text-align: right;
 }
 
+/* Report 1: the fridge ------------------------------------------------------ */
+
+.report1__shake {
+  position: absolute;
+  inset: 0;
+}
+
+.report1::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--top) - 1dvh);
+  bottom: -40px;
+  left: 1.6vw;
+  right: 1.6vw;
+  border-radius: 6dvh 6dvh 0 0;
+  background: color-mix(in srgb, var(--ground) 78%, #fff);
+}
+
+/* The handle. */
+.report1::after {
+  content: "";
+  position: absolute;
+  right: 3.4vw;
+  top: calc(var(--top) + 5dvh);
+  width: 2dvh;
+  height: 30dvh;
+  border-radius: 2dvh;
+  background: var(--ink);
+}
+
+.report1__door {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--top) + 3.4dvh);
+  left: 4vw;
+  right: 7vw;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.magnet {
+  position: relative;
+  text-align: center;
+}
+
+.magnet__slip {
+  display: inline-block;
+  max-width: 96%;
+  padding: 0.5em 0.9em 0.6em;
+  background: #fff;
+  color: var(--ink);
+  font-size: clamp(0.86rem, 1.2vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.magnet__slip b {
+  display: block;
+  font-size: 1.24em;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.magnet__grade {
+  display: block;
+  margin-top: 1.4dvh;
+  color: var(--paint);
+  font-size: min(40dvh, 20.5vw);
+  font-weight: 900;
+  font-stretch: 88%;
+  line-height: 0.86;
+  letter-spacing: -0.07em;
+  /* Moulded plastic, one flat step deep. */
+  text-shadow: 0.012em 0.012em 0 color-mix(in srgb, var(--paint) 62%, #000), 0.026em 0.026em 0 color-mix(in srgb, var(--paint) 62%, #000), 0.04em 0.04em 0 color-mix(in srgb, var(--paint) 62%, #000);
+  transform-origin: 50% 12%;
+}
+
+.magnet__grade[data-plus] {
+  font-stretch: 66%;
+}
+
+.magnet__grade sup {
+  display: inline-block;
+  font-size: 0.5em;
+  line-height: 1;
+  vertical-align: 0.62em;
+}
+
+.report1__foot {
+  position: absolute;
+  z-index: 2;
+  left: 4vw;
+  bottom: calc(4dvh + env(safe-area-inset-bottom));
+  width: min(56vw, 860px);
+}
+
+.report1__verdict {
+  font-size: clamp(1.9rem, 6.6dvh, 4.8rem);
+}
+
+.report1__foot[data-side="right"] {
+  left: auto;
+  right: 6vw;
+}
+
+.report1__foot .report1__remark {
+  margin-top: 0.5em;
+}
+
+.report1__remark span,
+.report2__remark span {
+  display: block;
+  margin-top: 0.25em;
+  opacity: 0.8;
+}
+
+.report1__lead {
+  --size: min(36dvh, 30vw);
+  position: absolute;
+  z-index: 1;
+  right: 5vw;
+  bottom: calc(var(--size) * -0.1);
+  width: var(--size);
+  height: var(--size);
+}
+
+.report1__lead[data-side="left"] {
+  right: auto;
+  left: 5vw;
+}
+
+/* Report 2: the judges ------------------------------------------------------ */
+
+.report2__panel {
+  position: absolute;
+  top: calc(var(--top) + 1dvh);
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.judge {
+  --seat: min(25dvh, 17vw);
+  position: relative;
+  height: 53dvh;
+}
+
+.judge__face {
+  position: absolute;
+  left: 2%;
+  bottom: 11.5dvh;
+  width: var(--seat);
+  height: var(--seat);
+}
+
+.judge__desk {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  height: 14.5dvh;
+  padding: 1.7dvh 0.5vw 0 1.7vw;
+  border-top: 1.6dvh solid #ffd21f;
+  background: var(--ink);
+  color: #fff;
+  font-size: clamp(0.84rem, 1.15vw, 1.2rem);
+  font-weight: 700;
+  line-height: 1.14;
+}
+
+.judge__desk b {
+  display: block;
+  margin-bottom: 0.15em;
+  font-size: 1.24em;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.judge__card {
+  position: absolute;
+  z-index: 2;
+  right: 1.5%;
+  bottom: 13dvh;
+  width: min(9.6vw, 17dvh);
+  height: 34dvh;
+  transform-origin: 50% 100%;
+}
+
+.judge__stick {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+}
+
+.judge__stick::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 5px);
+  bottom: 0;
+  width: 10px;
+  height: 60%;
+  background: #c98a5b;
+}
+
+.judge__card span {
+  position: absolute;
+  inset: 0 0 auto;
+  display: grid;
+  place-items: center;
+  height: min(12.4vw, 22dvh);
+  border-radius: 1.6dvh;
+  background: #fff;
+  color: var(--ink);
+  font-size: min(9vw, 15.5dvh);
+  font-weight: 900;
+  font-stretch: 74%;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.judge[data-fail] .judge__card span {
+  background: #ff3b30;
+  color: #fff;
+}
+
+.report2__foot {
+  position: absolute;
+  left: calc(var(--edge) * 1.4 + min(26dvh, 24vw) + 2vw);
+  right: calc(var(--edge) * 1.4);
+  bottom: calc(4.4dvh + env(safe-area-inset-bottom));
+}
+
+.report2__verdict {
+  font-size: clamp(1.9rem, 7.4dvh, 5.2rem);
+}
+
+.report2__foot .report2__remark {
+  margin-top: 0.45em;
+}
+
+.report2__lead {
+  --size: min(26dvh, 24vw);
+  position: absolute;
+  left: calc(var(--edge) * 1.4);
+  bottom: calc(var(--size) * -0.06);
+  width: var(--size);
+  height: var(--size);
+}
+
 /* Narrow screens ----------------------------------------------------------- */
 
 @media (max-aspect-ratio: 19/20) {
@@ -997,7 +1257,7 @@
   }
 
   .bill1__bay b {
-    font-size: 1.05rem;
+    font-size: 0.98rem;
     text-align: right;
   }
 
@@ -1076,6 +1336,134 @@
   .bill2__items li {
     padding: 0.7dvh 0;
   }
+
+  .report1::before {
+    left: -20px;
+    right: -20px;
+  }
+
+  .report1::after {
+    display: none;
+  }
+
+  .report1__door {
+    left: 3vw;
+    right: 3vw;
+    top: calc(var(--top) + 1dvh);
+    grid-template-columns: repeat(6, 1fr);
+    row-gap: 1.6dvh;
+  }
+
+  .magnet {
+    grid-column: span 2;
+  }
+
+  .magnet:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+
+  .magnet__slip {
+    padding: 0.4em 0.6em 0.5em;
+    font-size: 0.76rem;
+  }
+
+  .magnet__slip b {
+    font-size: 1.14em;
+  }
+
+  .magnet__grade {
+    margin-top: 0.8dvh;
+    font-size: min(20dvh, 38vw);
+  }
+
+  .report1__foot,
+  .report1__foot[data-side="right"] {
+    left: calc(var(--edge) * 1.4);
+    right: auto;
+    width: 68vw;
+    bottom: calc(3dvh + env(safe-area-inset-bottom));
+  }
+
+  .report1__lead,
+  .report1__lead[data-side="left"] {
+    --size: min(34vw, 17dvh);
+    left: auto;
+    right: -3vw;
+  }
+
+  .show .report1__verdict,
+  .show .report2__verdict {
+    font-size: min(4.4dvh, 8vw);
+  }
+
+  .report2__panel {
+    top: var(--top);
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .judge {
+    --seat: min(13dvh, 27vw);
+    grid-column: span 2;
+    height: 31dvh;
+  }
+
+  .judge:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+
+  .judge__face {
+    left: 2%;
+    bottom: 9.4dvh;
+  }
+
+  .judge:nth-child(n + 4) .judge__face {
+    left: 12%;
+  }
+
+  .judge:nth-child(n + 4) .judge__card {
+    right: 16%;
+  }
+
+  .judge:nth-child(n + 4) .judge__desk {
+    padding-left: 6vw;
+  }
+
+  .judge__desk {
+    height: 10.8dvh;
+    padding: 0.9dvh 1vw 0 3.4vw;
+    border-top-width: 1dvh;
+    font-size: 0.77rem;
+  }
+
+  .judge__card {
+    width: 15vw;
+    height: 21dvh;
+    right: 4%;
+    bottom: 9dvh;
+  }
+
+  .judge__card span {
+    height: min(19vw, 11dvh);
+    border-radius: 10px;
+    font-size: min(14vw, 8.4dvh);
+  }
+
+  .judge__stick::before {
+    left: calc(50% - 3px);
+    width: 6px;
+  }
+
+  .report2__foot {
+    left: calc(var(--edge) * 1.4);
+    right: 27vw;
+    bottom: calc(2.4dvh + env(safe-area-inset-bottom));
+  }
+
+  .report2__lead {
+    --size: min(30vw, 15dvh);
+    left: auto;
+    right: -2vw;
+  }
 }
 
 /* A phone on its side ------------------------------------------------------- */
@@ -1135,12 +1523,8 @@
   }
 
   .bill1__bay > div {
-    padding: 4px 8px;
-    font-size: 11px;
-  }
-
-  .bill1__bay > div > :first-child {
-    -webkit-line-clamp: 1;
+    padding: 3px 7px;
+    font-size: 10.5px;
   }
 
   .bill1__bay b {
@@ -1164,5 +1548,47 @@
     padding: 3px 0;
     border-width: 2px;
     font-size: 13px;
+  }
+
+  .magnet__slip {
+    padding: 3px 9px 4px;
+    font-size: 11px;
+  }
+
+  .magnet__grade {
+    font-size: 29dvh;
+  }
+
+  .report1__foot {
+    bottom: 2dvh;
+    width: 66vw;
+  }
+
+  .report1__lead {
+    --size: 30dvh;
+  }
+
+  .judge {
+    height: 51dvh;
+  }
+
+  .judge__desk {
+    padding-top: 4px;
+    font-size: 11px;
+  }
+
+  .show .report1__verdict,
+  .show .report2__verdict {
+    font-size: 6.6dvh;
+  }
+
+  .report2__foot {
+    bottom: 2dvh;
+  }
+
+  .show .report2__remark,
+  .show .report1__remark {
+    font-size: 4.2dvh;
+    line-height: 1.15;
   }
 }
