@@ -56,7 +56,7 @@ export async function GET(
   const displayName = rawDisplayName || `${payload.year} DEVELOPER`;
   const width = format === "story" ? 1080 : 1200;
   const height = format === "story" ? 1350 : 630;
-  const domain = (process.env.NEXT_PUBLIC_APP_URL || "agentrecap.dev").replace(/^https?:\/\//, "");
+  const domain = (process.env.NEXT_PUBLIC_APP_URL || "agentrecap.vercel.app").replace(/^https?:\/\//, "");
 
   const storyExtra =
     payload.highlightQuote?.text
@@ -213,7 +213,7 @@ export async function GET(
             color: "#a1a1aa",
           }}
         >
-          <span>npx agentrecap</span>
+          <span>npx agentrecap-cli</span>
           <span>{domain}</span>
         </div>
       </div>

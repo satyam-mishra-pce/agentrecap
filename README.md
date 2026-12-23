@@ -9,15 +9,15 @@
 ## Quick Start
 
 ```bash
-npx agentrecap
+npx agentrecap-cli
 ```
 
 Or run non-interactively / offline:
 
 ```bash
-npx agentrecap --offline
-npx agentrecap --local-html
-npx agentrecap --agent
+npx agentrecap-cli --offline
+npx agentrecap-cli --local-html
+npx agentrecap-cli --agent
 ```
 
 ## Monorepo Structure
@@ -26,7 +26,7 @@ npx agentrecap --agent
 apps/
   web/          # Next.js web app (@agentrecap/web) + ATProto lexicons + Supabase SQL
 packages/
-  cli/          # Publishable npm CLI (agentrecap)
+  cli/          # Publishable npm CLI (agentrecap-cli)
   shared/       # Shared types, Zod schemas, pricing, deterministic story engine (@agentrecap/shared)
 tests/          # Vitest test suite
 ```

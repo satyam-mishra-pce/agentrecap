@@ -138,7 +138,7 @@ export function GalleryClient({
         <div className="card">
           <p style={{ margin: 0 }}>
             No public recaps match these filters yet. Be the first: run{" "}
-            <code>npx agentrecap</code>!
+            <code>npx agentrecap-cli</code>!
           </p>
         </div>
       ) : (

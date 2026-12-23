@@ -76,7 +76,7 @@ export default async function HomePage() {
         {featured.length === 0 ? (
           <div className="card">
             <p style={{ margin: 0 }}>
-              No public recaps yet. Run <code>npx agentrecap</code> and opt in to appear here!
+              No public recaps yet. Run <code>npx agentrecap-cli</code> and opt in to appear here!
             </p>
           </div>
         ) : (

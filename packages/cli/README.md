@@ -1,11 +1,11 @@
-# agentrecap
+# agentrecap-cli
 
 **Your 2026 coding agents, exposed.** 100% local analytics across Claude Code, OpenAI Codex, Antigravity, Pi, Cursor, OpenCode, Cline, Roo Code, Gemini CLI, Hermes, Goose, Amp, Copilot CLI, Aider, and Windsurf.
 
 ## Usage
 
 ```bash
-npx agentrecap
+npx agentrecap-cli
 ```
 
 ### Common Options

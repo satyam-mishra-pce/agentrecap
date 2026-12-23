@@ -29,7 +29,7 @@ import {
 } from "./terminal-card.js";
 
 const CLI_VERSION = "1.0.0";
-const DEFAULT_API_URL = process.env.AGENTRECAP_API_URL || "https://agentrecap.dev";
+const DEFAULT_API_URL = process.env.AGENTRECAP_API_URL || "https://agentrecap.vercel.app";
 
 interface CliFlags {
   year: number;
@@ -137,7 +137,7 @@ function printHelp() {
 AgentRecap v${CLI_VERSION} — 100% local coding-agent analytics
 
 Usage:
-  npx agentrecap [options]
+  npx agentrecap-cli [options]
 
 Options:
   --year <YYYY>            Target year (default: 2026)

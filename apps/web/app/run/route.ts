@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 export const runtime = "nodejs";
 
 export async function GET() {
-  const pkg = process.env.AGENTRECAP_CLI_NPM_PKG || "agentrecap";
+  const pkg = process.env.AGENTRECAP_CLI_NPM_PKG || "agentrecap-cli";
   const version = process.env.AGENTRECAP_CLI_VERSION || "1.0.0";
   const releaseUrl =
     process.env.AGENTRECAP_CLI_RELEASE_URL ||

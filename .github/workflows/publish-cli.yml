@@ -19,8 +19,7 @@ jobs:
           version: 10
       - uses: actions/setup-node@v4
         with:
-          node-version: "22"
-          registry-url: "https://registry.npmjs.org"
+          node-version: "24"
           cache: "pnpm"
 
       - run: pnpm install --frozen-lockfile
@@ -34,11 +33,9 @@ jobs:
           sha256sum agentrecap.mjs > SHA256SUMS.txt
           cat SHA256SUMS.txt
 
-      - name: Publish to npm with provenance
+      - name: Publish to npm via Trusted Publishing (OIDC)
         working-directory: packages/cli
         run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2

@@ -1363,7 +1363,7 @@ export function buildShareTweet(payload: RecapPayloadV1, url: string): string {
     "",
     ...receipts.slice(0, 3).map((r) => `— ${r}`),
     "",
-    "get roasted: npx agentrecap",
+    "get roasted: npx agentrecap-cli",
     url,
   ];
   return lines.join("\n");

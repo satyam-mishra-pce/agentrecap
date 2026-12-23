@@ -11,9 +11,9 @@ export function CopyCommandTabs({ origin }: CopyCommandTabsProps) {
   const [copied, setCopied] = useState(false);
 
   const commands = {
-    npx: "npx agentrecap",
+    npx: "npx agentrecap-cli",
     curl: `curl -fsSL ${origin}/run | sh`,
-    agent: "Run `npx agentrecap --agent` in my terminal and show me my 2026 AI Recap.",
+    agent: "Run `npx agentrecap-cli --agent` in my terminal and show me my 2026 AI Recap.",
   };
 
   const activeText = commands[tab];

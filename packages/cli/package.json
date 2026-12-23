@@ -1,10 +1,17 @@
 {
-  "name": "agentrecap",
+  "name": "agentrecap-cli",
   "version": "1.0.0",
   "description": "Your 2026 coding agents, exposed. 100% local analytics across Claude Code, Codex, Antigravity, Cursor, Pi, OpenCode, and more.",
   "license": "MIT",
+  "homepage": "https://agentrecap.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/satyam-mishra-pce/agentrecap.git",
+    "directory": "packages/cli"
+  },
   "type": "module",
   "bin": {
+    "agentrecap-cli": "./dist/cli.mjs",
     "agentrecap": "./dist/cli.mjs"
   },
   "files": [
@@ -19,19 +26,17 @@
     "dev": "tsx src/index.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
-  "dependencies": {
-    "@agentrecap/shared": "workspace:*",
-    "@clack/prompts": "^0.10.1",
-    "picocolors": "^1.1.1",
-    "zod": "^3.24.2"
-  },
   "optionalDependencies": {
     "sql.js": "^1.13.0"
   },
   "devDependencies": {
+    "@agentrecap/shared": "workspace:*",
+    "@clack/prompts": "^0.10.1",
     "@types/node": "^22.13.10",
+    "picocolors": "^1.1.1",
     "tsup": "^8.4.0",
     "tsx": "^4.19.3",
-    "typescript": "^5.8.2"
+    "typescript": "^5.8.2",
+    "zod": "^3.24.2"
   }
 }

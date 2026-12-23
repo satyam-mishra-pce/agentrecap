@@ -591,7 +591,7 @@ export function RecapStoryClient({
 
       {/* Footer CTA */}
       <div className="card">
-        <strong>Try it yourself:</strong> <code>npx agentrecap</code> (100% local scan, zero raw logs uploaded)
+        <strong>Try it yourself:</strong> <code>npx agentrecap-cli</code> (100% local scan, zero raw logs uploaded)
       </div>
 
       <WaitlistForm sourceSlug={recap.slug} />

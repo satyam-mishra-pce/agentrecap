@@ -105,7 +105,7 @@ export function LeaderboardClient({ initialRows }: { initialRows: GalleryRecapCa
         {loading && rows.length === 0 ? (
           <p className="muted">Loading rankings...</p>
         ) : rows.length === 0 ? (
-          <p className="muted">No ranked public recaps yet. Run <code>npx agentrecap</code> to claim #1.</p>
+          <p className="muted">No ranked public recaps yet. Run <code>npx agentrecap-cli</code> to claim #1.</p>
         ) : (
           <table>
             <thead>

@@ -38,7 +38,7 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong>Instant Self-Destruct:</strong> Delete your published recap anytime from the
-            browser Owner Bar or via <code>npx agentrecap --delete</code>.
+            browser Owner Bar or via <code>npx agentrecap-cli --delete</code>.
           </li>
         </ul>
       </div>

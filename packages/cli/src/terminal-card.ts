@@ -48,7 +48,7 @@ export function renderTerminalCard(payload: RecapPayloadV1): string {
 
 export function renderAgentMarkdown(
   payload: RecapPayloadV1,
-  cliCommand = "npx agentrecap",
+  cliCommand = "npx agentrecap-cli",
 ): string {
   const archetype = getArchetype(payload.archetypeId);
   const agi = AGI_VERDICTS[payload.agiVerdictId] ?? AGI_VERDICTS.probation;
