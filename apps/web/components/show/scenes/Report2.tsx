@@ -3,7 +3,7 @@
 import { useMemo, useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
 import { AGENT, CAST, groundFor } from "@/lib/cast";
-import { Words, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
+import { Words, hear, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
 import type { Take } from "../variants";
 import { scatter } from "./scatter";
 
@@ -54,7 +54,7 @@ function Judges({ data, lead }: SceneProps) {
     // No judge goes in the order you expect.
     const order = [2, 0, 4, 1, 3].filter((i) => i < cards.length);
     order.forEach((i, turn) => {
-      const at = 1.05 + turn * 0.46;
+      const at = 1.08 + turn * 0.48;
       const g = report.grades[i]!;
       const fail = FAIL.test(g.grade);
       tl.call(() => judges.current[i]?.mood("drowsy"), [], at - 0.3)
@@ -68,7 +68,14 @@ function Judges({ data, lead }: SceneProps) {
           actor.current?.mood(fail ? "sad" : /^A/.test(g.grade) ? "happy" : "wide");
         }, [], at + 0.12);
     });
-    const end = 1.05 + order.length * 0.46;
+    const end = 1.08 + order.length * 0.48;
+    hear(tl, "thud", 0.12);
+    order.forEach((i, turn) => {
+      const g = report.grades[i]!;
+      hear(tl, "flip", 0.98 + turn * 0.48, { pan: i * 0.3 - 0.6 });
+      hear(tl, FAIL.test(g.grade) ? "bad" : "good", 1.2 + turn * 0.48, { gain: 0.6, semi: /^A/.test(g.grade) ? 3 : 0 });
+    });
+    hear(tl, report.grades.filter((g) => FAIL.test(g.grade)).length > 1 ? "aww" : "ooh", end + 0.4);
     say(tl, ".report2__verdict", end + 0.45);
     note(tl, ".report2__remark", end + 0.95);
     tl.call(() => {

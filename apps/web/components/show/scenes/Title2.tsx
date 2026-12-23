@@ -3,7 +3,7 @@
 import gsap from "gsap";
 import { useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
-import { Fit, loop, usePointer, useScene, type SceneProps } from "../kit";
+import { Fit, hear, loop, usePointer, useScene, type SceneProps } from "../kit";
 import type { Take, TitleExtra } from "../variants";
 
 /** The year as four walls that shove each other about. The lead moves into the zero. */
@@ -92,6 +92,13 @@ function Title2({ data, lead, name, landed }: SceneProps & TitleExtra) {
       .call(() => tenant.current?.mood("rest"), [], t + 2.7)
       .fromTo(".title2__note", { scale: 2.6, autoAlpha: 0, rotate: 14 }, { scale: 1, autoAlpha: 1, rotate: -5, duration: 0.2, ease: "power3.in" }, t + 2.25)
       .fromTo(".title2__grid", { y: 0 }, { keyframes: { y: [0, 8, -4, 0] }, duration: 0.3, ease: "none" }, t + 2.45);
+    hear(tl, "squeak", t + 0.05, { semi: -9 });
+    hear(tl, "hop", t + 0.34, { semi: -3 });
+    cells.forEach((_, i) => hear(tl, "thud", t + 0.5 + i * 0.07, { semi: i * 2, gain: 0.6, pan: i * 0.3 - 0.45 }));
+    hear(tl, "swish", t + 0.8);
+    hear(tl, "bang", t + 1.54, { gain: 0.8, duck: 0.3 });
+    hear(tl, "boing", t + 1.6);
+    hear(tl, "stamp", t + 2.45, { duck: 0.3 });
     return clock.reduced ? undefined : loop(clock, shove);
   });
 

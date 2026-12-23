@@ -4,7 +4,8 @@ import { formatNumber } from "@agentrecap/shared";
 import { useRef, type ReactNode } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
 import { AGENT, groundFor, type CastMember } from "@/lib/cast";
-import { Fit, INK, clamp, loop, note, usePointer, useScene, type SceneProps } from "../kit";
+import { sound } from "@/lib/sound";
+import { Fit, INK, clamp, climbing, hear, loop, note, usePointer, useScene, type SceneProps } from "../kit";
 import type { Take } from "../variants";
 
 /** A terminal, off the desk and very pleased about it. */
@@ -58,7 +59,9 @@ function Trust2({ data, lead }: SceneProps) {
     const frame = (dt: number, time: number) => {
       const v = run.speed;
       road += dt * W * 0.95 * v;
+      const step = Math.floor(stride / Math.PI);
       stride += dt * (3 + 17 * v);
+      if (v > 0.2 && !clock.reduced && Math.floor(stride / Math.PI) > step) sound.sfx("gallop", { gain: 0.6 * v, semi: step % 2, pan: 0.3 });
       for (const l of layers) l.node.style.transform = `translateX(${-((road * l.pace) % l.unit)}px)`;
 
       const bound = Math.abs(Math.sin(stride)) * v;
@@ -131,7 +134,9 @@ function Trust2({ data, lead }: SceneProps) {
       }
       rope.setAttribute("d", `${d}L${end.x.toFixed(1)} ${end.y.toFixed(1)}`);
     };
+    const patter = climbing("wood", 30, { gain: 0.65 });
     const show = () => {
+      if (!clock.reduced) patter(run.share);
       if (count.current) count.current.textContent = formatNumber(Math.round(trust.count * run.share));
     };
 
@@ -151,10 +156,16 @@ function Trust2({ data, lead }: SceneProps) {
       .to(run, { gap: 0, duration: 0.42, ease: "power3.in" }, 1.35)
       .to(run, { speed: 1, duration: 0.75, ease: "power2.in" }, 1.3)
       .call(() => you.current?.mood("wide"), [], 1.72)
-      .to(run, { share: 1, duration: 2.7, ease: "power1.in", onUpdate: show, onComplete: show }, 1.35)
-      .fromTo(".leash__value", { scaleX: 1.05, scaleY: 0.88 }, { scaleX: 1, scaleY: 1, duration: 0.7, ease: "elastic.out(1, 0.35)", immediateRender: false }, 4.05)
+      .to(run, { share: 1, duration: 2.49, ease: "power1.in", onUpdate: show, onComplete: show }, 1.35)
+      .fromTo(".leash__value", { scaleX: 1.05, scaleY: 0.88 }, { scaleX: 1, scaleY: 1, duration: 0.7, ease: "elastic.out(1, 0.35)", immediateRender: false }, 3.84)
       .call(() => it.current?.mood("happy"), [], 2.4)
       .call(() => you.current?.mood("sad"), [], 5);
+    hear(tl, "thud", 0.24);
+    hear(tl, "bark", 1.08, { pan: 0.4 });
+    hear(tl, "bark", 1.32, { pan: 0.4, semi: 2 });
+    hear(tl, "twang", 1.7);
+    hear(tl, "bang", 3.84, { gain: 0.8, duck: 0.3 });
+    for (const [at, semi] of [[4.32, 3], [4.56, 5], [6.24, 3]] as const) hear(tl, "bark", at, { pan: 0.4, semi, gain: 0.7 });
     note(tl, ".leash__line", 1);
     note(tl, ".leash__note", 4.2);
     return stop;

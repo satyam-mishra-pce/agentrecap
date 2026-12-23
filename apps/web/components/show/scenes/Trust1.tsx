@@ -5,7 +5,8 @@ import { useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
 import { groundFor } from "@/lib/cast";
 import { Cascade } from "../cascade";
-import { Fit, beat, clamp, loop, note, usePointer, useScene, type SceneProps } from "../kit";
+import { scale, sound } from "@/lib/sound";
+import { Fit, beat, clamp, hear, loop, note, usePointer, useScene, type SceneProps } from "../kit";
 import type { Take } from "../variants";
 
 const WORDS = { ask: "Run this?", yes: "Yes", no: "No" };
@@ -27,6 +28,7 @@ function Trust1({ data, lead }: SceneProps) {
     const cascade = new Cascade(canvas.current!, WORDS, getComputedStyle(el).fontFamily, clamp(Math.min(W, H) * 0.3, 118, 260));
     const yes = el.querySelector(".allow__yes");
     let thrown = 0;
+    let done = false;
     const toss = () => {
       const side = thrown % 2 ? 1 : -1;
       // Spread without rolling dice, so no two in a row take the same path.
@@ -36,6 +38,8 @@ function Trust1({ data, lead }: SceneProps) {
     };
     const click = () => {
       toss();
+      sound.sfx("click", { gain: done ? 0.5 : 0.8 });
+      sound.sfx("yes", { semi: scale(done ? 0 : Math.floor(thrown / 2) - 3), gain: done ? 0.4 : 0.8, pan: thrown % 2 ? 0.3 : -0.3 });
       beat(clock).fromTo(yes, { scale: 0.86 }, { scale: 1, duration: 0.35, ease: "back.out(4)" });
     };
     const run = { share: 0 };
@@ -50,7 +54,6 @@ function Trust1({ data, lead }: SceneProps) {
       }
     }
 
-    let done = false;
     let next = 0;
     let travelled = 0;
     let from: { x: number; y: number } | null = null;
@@ -72,7 +75,7 @@ function Trust1({ data, lead }: SceneProps) {
           }
           next -= dt;
           if (done && next <= 0) {
-            next = 1.15;
+            next = 0.96;
             click();
           }
         });
@@ -80,14 +83,17 @@ function Trust1({ data, lead }: SceneProps) {
     tl.fromTo(".allow__window", { scale: 0, rotate: -5 }, { scale: 1, rotate: 0, duration: 0.7, ease: "elastic.out(1, 0.65)" }, 0.05)
       .fromTo(".allow__lead", { yPercent: 100 }, { yPercent: 0, duration: 0.8, ease: "elastic.out(1, 0.55)" }, 0.45)
       .call(() => actor.current?.mood("wide"), [], 0.9)
-      .to(run, { share: 1, duration: 3.1, ease: "power2.in", onUpdate: show, onComplete: show }, 0.8);
+      .to(run, { share: 1, duration: 3.04, ease: "power2.in", onUpdate: show, onComplete: show }, 0.8);
     // The first one gets a think. After that, less and less.
-    if (!clock.reduced) for (let i = 0; i < total; i++) tl.call(click, [], 0.8 + 3.1 * Math.pow(i / (total - 1), 0.5));
-    tl.fromTo(".allow__value", { scaleX: 1.05, scaleY: 0.88 }, { scaleX: 1, scaleY: 1, duration: 0.7, ease: "elastic.out(1, 0.35)", immediateRender: false }, 3.9)
+    if (!clock.reduced) for (let i = 0; i < total; i++) tl.call(click, [], 0.8 + 3.04 * Math.pow(i / (total - 1), 0.5));
+    tl.fromTo(".allow__value", { scaleX: 1.05, scaleY: 0.88 }, { scaleX: 1, scaleY: 1, duration: 0.7, ease: "elastic.out(1, 0.35)", immediateRender: false }, 3.84)
       .call(() => {
         done = true;
         actor.current?.mood("happy");
       }, [], 3.95);
+    hear(tl, "bubble", 0.08);
+    hear(tl, "boing", 0.5, { gain: 0.6 });
+    hear(tl, "bang", 3.84, { duck: 0.3 });
     note(tl, ".allow__line", 1);
     note(tl, ".allow__note", 4.1);
     show();

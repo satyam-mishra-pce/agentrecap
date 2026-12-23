@@ -5,7 +5,7 @@ import { useMemo, useRef, type CSSProperties } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
 import { groundFor } from "@/lib/cast";
 import { headOf, inkOn } from "../heads";
-import { INK, Words, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
+import { INK, Words, hear, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
 import type { Take } from "../variants";
 
 const PACE = 0.72;
@@ -25,7 +25,7 @@ function Affair2({ data, lead }: SceneProps) {
     // The thread is laid out finished and held down by whatever has not been said yet.
     const bottom = thread.offsetHeight;
     const holds = rows.map((row) => Math.max(0, bottom - row.offsetTop - row.offsetHeight));
-    const start = 0.35;
+    const start = 0.36;
     tl.fromTo(".msg__avatar", { scale: 0 }, { scale: 1, duration: 0.5, ease: "back.out(2.4)", stagger: PACE }, start);
     rows.forEach((row, i) => {
       const at = start + i * PACE;
@@ -45,6 +45,14 @@ function Affair2({ data, lead }: SceneProps) {
     tl.fromTo(".chat__you", { yPercent: 120 }, { yPercent: 0, duration: 0.8, ease: "elastic.out(1, 0.55)" }, end - PACE - 0.1)
       .call(() => you.current?.mood("wide"), [], end - 0.5)
       .call(() => you.current?.mood("sad"), [], end + 1.6);
+    rows.forEach((_, i) => {
+      const at = start + i * PACE;
+      const mine = i === rows.length - 1;
+      if (!mine) hear(tl, "message", at + 0.12, { semi: [0, -5, 3, -2, 5][i % 5], pan: -0.2 });
+      // Typing. Stopping. Typing.
+      else for (const k of [0, 1, 2, 4, 5, 9, 10, 11]) hear(tl, "typing", at + 0.24 + k * 0.12, { pan: 0.3 });
+    });
+    hear(tl, "boing", end - PACE, { pan: 0.4 });
     say(tl, ".chat__line", 0.7);
     note(tl, ".chat__note", 1.4);
     if (clock.reduced) return;

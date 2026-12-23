@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import type { CastMember } from "@/lib/cast";
 import type { ShowData } from "@/lib/show";
+import { scale, sound, type Held, type How, type Sfx } from "@/lib/sound";
 
 export const INK = "#17110f";
 
@@ -42,7 +43,7 @@ export function useScene(build: Build) {
     const el = root.current;
     if (!el) return;
     let cleanup: void | (() => void);
-    const tl = gsap.timeline({ paused: clock.paused });
+    const tl = gsap.timeline({ paused: clock.paused, data: clock });
     const ctx = gsap.context(() => {
       cleanup = build(tl, el, clock);
     }, el);
@@ -83,6 +84,52 @@ export function beat(clock: SceneClock): gsap.core.Timeline {
   const tl = gsap.timeline({ paused: clock.paused, onComplete: () => void clock.timelines.delete(tl) });
   clock.timelines.add(tl);
   return tl;
+}
+
+/** Sounds are booked this much early, so they start on the dot and not on the next frame. */
+const EARLY = 0.05;
+
+/**
+ * Puts a sound on a scene's timeline, next to the move that makes it. It freezes with the scene, and
+ * where the scene jumps to its last frame it stays quiet. Goes after any call that has no time of its own.
+ */
+export function hear(tl: gsap.core.Timeline, name: Sfx, at: number, how: How = {}) {
+  if ((tl.data as SceneClock | undefined)?.reduced) return;
+  tl.call(() => sound.sfx(name, { ...how, in: at - tl.time() }), [], Math.max(0, at - EARLY));
+}
+
+/** Something else the sound does at a given moment. */
+export function when(tl: gsap.core.Timeline, at: number, run: () => void) {
+  if (!(tl.data as SceneClock | undefined)?.reduced) tl.call(run, [], at);
+}
+
+/** A sound that lasts as long as the scene does, or until it is stopped. Starts as soon as sound can. */
+export function drone(clock: SceneClock, name: Sfx) {
+  let held: Held | null = null;
+  let now = 0;
+  return {
+    level(gain: number) {
+      if (clock.reduced || (held && Math.abs(gain - now) < 0.03)) return;
+      held ??= gain > 0.01 ? sound.hold(name) : null;
+      held?.level(gain);
+      now = gain;
+    },
+    stop() {
+      held?.stop();
+      held = null;
+    },
+  };
+}
+
+/** A number on its way up, heard. Each call that has moved on far enough plays the next note. */
+export function climbing(name: Sfx, notes = 22, how: How = {}) {
+  let last = 0;
+  return (share: number) => {
+    const step = Math.floor(share * notes);
+    if (step <= last) return;
+    last = step;
+    sound.sfx(name, { ...how, semi: scale(Math.round((step / notes) * 12) - 5), gain: (how.gain ?? 1) * (0.5 + 0.5 * share) });
+  };
 }
 
 const CAP = 0.675;
@@ -167,7 +214,13 @@ export function say(tl: gsap.core.Timeline, target: string, at: number | string,
     { autoAlpha: 1, yPercent: 0, scaleX: 1, scaleY: 1, rotate: 0, duration: 0.85, ease: "elastic.out(1, 0.55)", stagger: pace },
     at,
   );
+  if (typeof at !== "number") return;
+  // The headline plays itself: up the scale a word at a time, and home on the last one.
+  const words = gsap.utils.toArray<HTMLElement>(`${target} .word`).length;
+  for (let i = 0; i < words; i++) hear(tl, "wood", at + 0.09 + i * pace, { semi: i === words - 1 ? 12 : scale(TUNE[i % TUNE.length]!), gain: i === words - 1 ? 0.7 : 0.35, pan: words > 1 ? (i / (words - 1)) * 0.5 - 0.25 : 0 });
 }
+
+const TUNE = [0, 2, 1, 3, 2, 4];
 
 export function note(tl: gsap.core.Timeline, target: string, at: number | string) {
   tl.fromTo(target, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: "power3.out" }, at);

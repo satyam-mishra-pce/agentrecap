@@ -7,7 +7,8 @@ import { Actor, type ActorHandle } from "@/components/Actor";
 import type { MoodName } from "@/lib/gaze";
 import { shareOf } from "@/lib/show";
 import { headOf } from "../heads";
-import { INK, Words, beat, clamp, note, say, useScene, type SceneProps } from "../kit";
+import { sound } from "@/lib/sound";
+import { INK, Words, beat, clamp, hear, note, say, useScene, type SceneProps } from "../kit";
 import type { Take } from "../variants";
 
 const POSES: Array<{ mood: MoodName; rotate: number; flip: number }> = [
@@ -46,6 +47,7 @@ function Affair1({ data, lead }: SceneProps) {
       // Bottom right of the frame, a little out of it, like anyone who did not want to be in the picture.
       gsap.set(subject, { width: size, height: size, x: box.x + box.w - size * 0.98, y: box.y + box.h - size * 0.86, rotate: pose.rotate });
       if (!clock.reduced) {
+        sound.sfx("shutter", { pan: ((box.x + box.w / 2) / spread.offsetWidth - 0.5) * 0.8, duck: 0.2 });
         beat(clock)
           .fromTo(subject, { scale: 1.16 }, { scale: 1, duration: 0.55, ease: "elastic.out(1, 0.45)" }, 0)
           .fromTo(flashes[tile]!, { opacity: 0.92 }, { opacity: 0, duration: 0.34, ease: "power2.out" }, 0)
@@ -70,7 +72,7 @@ function Affair1({ data, lead }: SceneProps) {
     tl.fromTo(shots, { scale: 0, rotate: (i: number) => (i % 2 ? 9 : -6) }, { scale: 1, rotate: 0, duration: 0.8, ease: "elastic.out(1, 0.75)", stagger: 0.09 }, 0.05)
       .fromTo(".shot__face", { yPercent: 100 }, { yPercent: 0, duration: 0.7, ease: "back.out(1.5)", stagger: 0.09 }, 0.3)
       .set(subject, { autoAlpha: 1 }, 1.1);
-    const pace = 0.42;
+    const pace = 0.48;
     for (let n = 0; n <= frames; n++) {
       if (alone && n === frames) break;
       // Never more than three flashes a second.
@@ -78,13 +80,15 @@ function Affair1({ data, lead }: SceneProps) {
     }
     const end = 1.5 + frames * pace;
     if (hops > 1) tl.fromTo(".snaps__tally", { scale: 3, autoAlpha: 0, rotate: 30 }, { scale: 1, autoAlpha: 1, rotate: -10, duration: 0.22, ease: "power3.in" }, 1.5);
+    shots.forEach((_, i) => hear(tl, "pop", 0.1 + i * 0.09, { semi: i * 2 }));
+    if (hops > 1) hear(tl, "stamp", 1.7, { gain: 0.6 });
     say(tl, ".snaps__line", end - 0.1);
     note(tl, ".snaps__note", end + 0.5);
     if (clock.reduced) return;
     // The photographer has not gone home.
     const stakeout = gsap.timeline({ repeat: -1, paused: true });
     let n = frames;
-    stakeout.call(() => snap(tileOf(++n)), [], 2.1).to({}, { duration: 2.1 }, 0);
+    stakeout.call(() => snap(tileOf(++n)), [], 1.92).to({}, { duration: 1.92 }, 0);
     tl.call(() => {
       clock.timelines.add(stakeout);
       stakeout.paused(clock.paused);
@@ -147,7 +151,7 @@ function Affair1({ data, lead }: SceneProps) {
 export const affair1: Take = {
   color: () => "#ffe94a",
   ink: () => INK,
-  hold: ({ data }) => 6.4 + clamp(data.affair!.hops, 0, 7) * 0.42,
+  hold: ({ data }) => 6.4 + clamp(data.affair!.hops, 0, 7) * 0.48,
   said: ({ data }) => `${data.affair!.line} ${data.affair!.note}`,
   View: Affair1,
 };

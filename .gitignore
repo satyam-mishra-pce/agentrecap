@@ -12,3 +12,5 @@ agentrecap-*.html
 supabase/.temp/
 .vercel
 .env*
+apps/web/sound/out/
+__pycache__/

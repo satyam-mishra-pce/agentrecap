@@ -3,7 +3,7 @@
 import gsap from "gsap";
 import { useContext, useMemo, useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
-import { ClockContext, Fit, Words, loop, say, usePointer, useScene, type SceneProps } from "../kit";
+import { ClockContext, Fit, Words, hear, loop, say, usePointer, useScene, type SceneProps } from "../kit";
 import type { Take, TitleExtra } from "../variants";
 
 const SVG = "http://www.w3.org/2000/svg";
@@ -64,6 +64,12 @@ function Title1({ data, lead, name, landed }: SceneProps & TitleExtra) {
       .call(swap, [], t + 1.65)
       .fromTo(digits, { scaleY: 0.4, scaleX: 1.3, svgOrigin: "0 0", smoothOrigin: false }, { scaleY: 1, scaleX: 1, svgOrigin: "0 0", smoothOrigin: false, duration: 0.9, ease: "elastic.out(1, 0.4)", stagger: 0.07 }, t + 1.68);
     say(tl, ".title1__line", t + 2.2);
+    hear(tl, "swish", t);
+    hear(tl, "thud", t + 0.12);
+    hear(tl, "bang", t + 0.75, { duck: 0.35 });
+    hear(tl, "tick", t + 1.35);
+    hear(tl, "pop", t + 1.68);
+    hear(tl, "pop", t + 1.76, { semi: 5 });
 
     if (clock.reduced) return;
     const drift = el.querySelector<HTMLElement>(".title1__drift")!;

@@ -3,7 +3,8 @@
 import { useRef, type CSSProperties } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
 import { groundFor } from "@/lib/cast";
-import { Fit, INK, Words, clamp, fitCanvas, loop, note, usePointer, useScene, type SceneProps } from "../kit";
+import { scale, sound } from "@/lib/sound";
+import { Fit, INK, Words, clamp, hear, fitCanvas, loop, note, usePointer, useScene, type SceneProps } from "../kit";
 import type { Take } from "../variants";
 import { scatter } from "./scatter";
 
@@ -80,11 +81,15 @@ function Barcode({ data, lead }: SceneProps) {
           bar.bendV = 420;
           if (bar.item + 1 > seen) {
             seen = bar.item + 1;
+            sound.sfx("scan", { semi: scale(bar.item) });
             rows[bar.item]?.setAttribute("data-on", "");
           }
         }
         // Crossed by a hand, it rings like a string.
-        if (hand !== null && last !== null && bar.on && (last - x) * (hand - x) < 0) bar.bendV += clamp(p!.vx, -1500, 1500) * 0.55;
+        if (hand !== null && last !== null && bar.on && (last - x) * (hand - x) < 0) {
+          bar.bendV += clamp(p!.vx, -1500, 1500) * 0.55;
+          sound.sfx("wood", { semi: scale(Math.round((x / w) * 14) - 4), pan: (x / w) * 1.4 - 0.7, gain: 0.7 });
+        }
         bar.v += (((bar.on ? 1 : 0) - bar.drop) * 190 - bar.v * 14) * dt;
         bar.drop = Math.max(0, bar.drop + bar.v * dt);
         const idle = Math.sin(time * 1.4 - i * 0.24) > 0.985 ? 26 : 0;
@@ -135,6 +140,8 @@ function Barcode({ data, lead }: SceneProps) {
         actor.current?.mood("sad");
       }, [], 3.05)
       .to(".bill2__lead", { keyframes: { x: [0, -9, 8, -6, 4, 0] }, duration: 0.45, ease: "none" }, 3.05);
+    hear(tl, "boing", 0.96, { gain: 0.6 });
+    hear(tl, "kaching", 3, { duck: 0.35 });
     note(tl, ".bill2__note", 3.7);
     return stop;
   });

@@ -5,7 +5,8 @@ import { useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
 import { groundFor } from "@/lib/cast";
 import { quoteCaption } from "@/lib/show-late";
-import { loop, note, usePointer, useScene, type SceneProps } from "../kit";
+import { BEAT, sound } from "@/lib/sound";
+import { hear, loop, note, usePointer, useScene, when, type SceneProps } from "../kit";
 import type { Take } from "../variants";
 import type { ExhibitExtra } from "./Exhibit";
 import { useFill } from "./fill";
@@ -100,12 +101,21 @@ function Torch({ data, quote, lead, choice }: SceneProps & ExhibitExtra) {
       .to(spot, { r: radius, duration: 0.35, ease: "back.out(2.2)" }, 0.65);
     let at = 0.8;
     const hop = Math.min(0.34, 1.6 / lines.length);
+    // Whatever is playing is playing next door, until the lights are on.
+    when(tl, 0.01, () => sound.muffle(300, 0.05));
+    hear(tl, "click", 0.66);
     lines.forEach((line) => {
+      hear(tl, "swish", at, { gain: 0.4 });
       const reach = Math.max(0, line.right - line.left - radius * 1.3);
       const long = Math.max(0.2, ((line.right - line.left) / total) * reading);
       tl.to(spot, { x: line.left + radius * 0.65, y: line.y, duration: hop, ease: "power3.inOut" }, at).to(spot, { x: line.left + radius * 0.65 + reach, duration: long, ease: "sine.inOut" }, at + hop);
       at += hop + long;
     });
+    // The switch waits for the beat.
+    at = Math.ceil((at + 0.22) / BEAT) * BEAT - 0.22;
+    hear(tl, "switch", at + 0.22, { duck: 0.3 });
+    when(tl, at + 0.22, () => sound.muffle(null, 0.2));
+    hear(tl, "clank", at + 0.8, { gain: 0.4, semi: 5 });
     tl.to(spot, { r: radius * 0.7, duration: 0.16, ease: "power2.in" }, at + 0.05)
       .call(() => {
         lit = true;

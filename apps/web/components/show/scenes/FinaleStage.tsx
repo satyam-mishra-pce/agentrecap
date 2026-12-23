@@ -10,7 +10,8 @@ import { AGENT, CAST } from "@/lib/cast";
 import { finaleWords, type FinaleWords } from "@/lib/show-late";
 import { possessive } from "@/lib/text";
 import { Card } from "../Card";
-import { useScene, type SceneProps } from "../kit";
+import { BEAT, sound } from "@/lib/sound";
+import { useScene, when, type SceneProps } from "../kit";
 
 export interface LiveRecap {
   slug: string;
@@ -51,6 +52,9 @@ export interface Staging {
   arrive: (tl: gsap.core.Timeline, el: HTMLElement, at: number, star: RefObject<ActorHandle | null>, reveal: boolean) => void;
 }
 
+/** Eight bars in full. After that the music goes next door, and comes back for whoever copies the command or publishes. */
+const ENCORE = BEAT * 32;
+
 export function FinaleStage({ staging, ...props }: FinaleProps & { staging: Staging }) {
   const { data, name, live, reveal } = props;
   const words = finaleWords(data.mix.finale);
@@ -63,8 +67,25 @@ export function FinaleStage({ staging, ...props }: FinaleProps & { staging: Stag
     const curtain = el.querySelector<HTMLElement>("[data-curtain]");
     const show = reveal && !clock.reduced && curtain !== null;
     if (curtain && !show) curtain.style.display = "none";
-    staging.arrive(tl, el, show ? staging.unmask(tl, el) : 0, star, show);
+    const at = show ? staging.unmask(tl, el) : 0;
+    if (show) {
+      // The drum roll ends where the poster begins, however long this curtain takes.
+      const drop = sound.rollInto(at, "finale");
+      when(tl, at - 0.1, () => {
+        drop();
+        sound.sinkLater(ENCORE);
+      });
+    }
+    staging.arrive(tl, el, at, star, show);
   });
+
+  // Nobody to unmask, so the music is on already. It gets its eight bars either way.
+  useEffect(() => {
+    if (reveal && !props.reduced) return;
+    const t = window.setTimeout(() => sound.sinkLater(ENCORE), 300);
+    return () => window.clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // The poster leans toward the pointer.
   useEffect(() => {
@@ -85,6 +106,10 @@ export function FinaleStage({ staging, ...props }: FinaleProps & { staging: Stag
   useLayoutEffect(() => {
     if (!live || wasLive.current) return;
     wasLive.current = true;
+    sound.lift();
+    sound.sfx("tada");
+    sound.sfx("whoosh", { in: 0.2 });
+    sound.sfx("applause", { in: 0.75 });
     const el = root.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
@@ -196,14 +221,17 @@ function DraftSide({ words, name, payload, onName, onPublish }: FinaleProps & { 
     if (busy) return;
     if (visibility === "public" && !name?.trim()) {
       setError(words.unsigned);
+      sound.sfx("error");
       field.current?.focus();
       if (field.current) gsap.fromTo(field.current, { x: 0 }, { keyframes: { x: [0, -12, 10, -7, 4, 0] }, duration: 0.4 });
       return;
     }
     setError(null);
     setBusy(visibility);
+    sound.sfx("click");
     const problem = await onPublish(visibility);
     if (problem) {
+      sound.sfx("error");
       setError(problem);
       setBusy(null);
     }
@@ -273,6 +301,7 @@ function useCopied(): [boolean, (text: string) => void] {
       navigator.clipboard.writeText(text).then(
         () => {
           setCopied(true);
+          sound.sfx("good");
           window.clearTimeout(timer.current);
           timer.current = window.setTimeout(() => setCopied(false), 2200);
         },

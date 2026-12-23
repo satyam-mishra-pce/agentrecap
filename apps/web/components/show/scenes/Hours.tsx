@@ -3,7 +3,8 @@
 import { formatHour } from "@agentrecap/shared";
 import { useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
-import { Fit, INK, Words, clamp, fitCanvas, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
+import { scale, sound } from "@/lib/sound";
+import { Fit, INK, Words, clamp, hear, fitCanvas, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
 import type { Take, Takes } from "../variants";
 import { hours1 } from "./Hours1";
 import { hours2 } from "./Hours2";
@@ -93,6 +94,11 @@ export function Hours({ data, lead }: SceneProps) {
       el.style.setProperty("--on-sky", night ? "#ffffff" : "#17110f");
       if (at !== shown) {
         shown = at;
+        // The day as a tune: the busier the hour, the higher and louder its note.
+        if (!clock.reduced) {
+          const busy = clock24.hours[at]! / most;
+          sound.sfx("wood", { semi: scale(Math.round(busy * 9) - 3), gain: 0.4 + busy * 0.6, pan: at / 16 - 0.72 });
+        }
         if (label.current) label.current.textContent = formatHour(at);
         if (tally.current) tally.current.textContent = clock24.tally(clock24.hours[at]!);
       }
@@ -156,6 +162,8 @@ export function Hours({ data, lead }: SceneProps) {
       .call(() => {
         free = true;
       });
+    hear(tl, "boing", 0.05, { gain: 0.7 });
+    hear(tl, "bell", 3.25 + clamp(0.25 + clock24.peak * 0.055, 0.4, 1.4), { semi: 7, duck: 0.15 });
     say(tl, ".hours__line", 3.9);
     note(tl, ".hours__note", 4.5);
     return stop;

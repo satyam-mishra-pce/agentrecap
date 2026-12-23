@@ -112,6 +112,64 @@
   visibility: hidden;
 }
 
+.show__sound {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 46px;
+  height: 46px;
+  font-weight: 800;
+  font-size: 15px;
+  white-space: nowrap;
+  transition: transform 0.4s var(--spring);
+}
+
+.show__sound:hover {
+  transform: scale(1.16);
+}
+
+/* The browser wants a tap before it lets anything out, so ask for one. */
+.show__sound[data-waiting] {
+  padding: 0 18px 0 13px;
+  border-radius: 23px;
+  background: #17110f;
+  color: #ffffff;
+  animation: ask-for-sound 1.920s var(--spring) infinite;
+}
+
+.show__sound[data-waiting]:hover {
+  transform: scale(1.06);
+}
+
+.show__sound i {
+  font-style: normal;
+}
+
+@media (max-width: 640px) {
+  .show__sound i {
+    display: none;
+  }
+
+  .show__sound span {
+    text-transform: capitalize;
+  }
+}
+
+@keyframes ask-for-sound {
+  0%,
+  60%,
+  100% {
+    scale: 1;
+  }
+  70% {
+    scale: 1.08 0.94;
+  }
+  80% {
+    scale: 0.97 1.04;
+  }
+}
+
 /* Lettering -------------------------------------------------------------- */
 
 .fit {

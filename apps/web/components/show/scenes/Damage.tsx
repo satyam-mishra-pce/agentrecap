@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
-import { Fit, INK, Words, fitCanvas, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
+import { Fit, INK, Words, climbing, hear, fitCanvas, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
 import { groundFor } from "@/lib/cast";
 import { Pile } from "../pile";
 import type { Take, Takes } from "../variants";
@@ -23,7 +23,9 @@ export function Damage({ data, lead }: SceneProps) {
     const { w, h, dpr } = fitCanvas(surface);
     const seat = el.querySelector(".damage__lead")!.getBoundingClientRect();
     const pile = new Pile(ctx, w, h, dpr, damage.balls, { x: seat.left + seat.width / 2, y: seat.top + seat.height * 0.56, r: seat.width * 0.43 }, h < 480 && w > h ? 0.2 : 0.3);
+    const patter = climbing("drop", 44, { gain: 0.8 });
     const show = () => {
+      if (!clock.reduced) patter(pile.released / pile.total);
       if (count.current) count.current.textContent = damage.at(Math.floor(pile.released));
     };
 
@@ -52,6 +54,8 @@ export function Damage({ data, lead }: SceneProps) {
         actor.current?.look(null);
         actor.current?.mood("sad");
       }, [], 3.7);
+    hear(tl, "boing", 0.05);
+    hear(tl, "bang", 3.36, { duck: 0.3 });
     note(tl, ".damage__each", 0.9);
     say(tl, ".damage__line", 3.6);
     note(tl, ".damage__note", 4.2);
