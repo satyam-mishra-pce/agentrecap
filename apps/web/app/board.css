@@ -1,0 +1,211 @@
+/* The leaderboard is a skyline. The number is the building. */
+
+.skyline {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  transition: background-color 0.5s var(--out), color 0.3s;
+}
+
+.skyline .bar {
+  color: var(--ink);
+}
+
+.skyline__title {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--edge) + 96px + env(safe-area-inset-top));
+  right: calc(var(--edge) * 1.4);
+  width: min(54vw, 860px);
+  font-size: clamp(2rem, 4.7vw, 5rem);
+  text-align: right;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skyline__title .word {
+    animation: word-in 0.95s var(--elastic) both;
+    animation-delay: calc(var(--i) * 60ms);
+  }
+}
+
+.skyline__strip {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  touch-action: pan-x;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.skyline__strip::-webkit-scrollbar {
+  display: none;
+}
+
+.skyline__strip[data-dragging] {
+  cursor: grabbing;
+}
+
+.skyline__field {
+  --tower: clamp(108px, 11.6vw, 184px);
+  position: relative;
+  width: calc(var(--count) * var(--tower) * 1.07 + var(--edge) * 1.4);
+  min-width: 100%;
+  height: 100%;
+  /* Nothing has a height until the first frame. */
+  visibility: hidden;
+}
+
+.tower {
+  position: absolute;
+  top: 0;
+  left: var(--edge);
+  width: var(--tower);
+  height: 100%;
+  padding: calc(var(--tower) * 0.1) calc(var(--tower) * 0.1);
+  border-radius: calc(var(--tower) * 0.14) calc(var(--tower) * 0.14) 0 0;
+  will-change: transform;
+  overflow: hidden;
+  outline-offset: -7px;
+}
+
+.tower > span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tower__rank {
+  font-size: calc(var(--tower) * 0.14);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.tower__name {
+  margin-top: 0.3em;
+  font-size: calc(var(--tower) * 0.115);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.tower__value {
+  margin-top: 0.16em;
+  font-size: calc(var(--tower) * 0.31);
+  font-weight: 900;
+  font-stretch: 68%;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+
+.tower__unit {
+  font-size: calc(var(--tower) * 0.092);
+  font-weight: 700;
+}
+
+.tower--open {
+  background: color-mix(in srgb, currentColor 11%, transparent);
+  color: inherit;
+}
+
+.climber {
+  position: absolute;
+  top: 0;
+  left: var(--edge);
+  z-index: 2;
+  visibility: hidden;
+  transform-origin: 50% 98%;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.climber svg {
+  width: 100%;
+  height: 100%;
+}
+
+.dock {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: calc(var(--edge) + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  width: min(100vw - var(--edge) * 2, 690px);
+  margin-left: calc(min(100vw - var(--edge) * 2, 690px) / -2);
+  padding: 6px;
+  border-radius: 24px;
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 0 12px 30px rgb(23 17 15 / 0.26);
+}
+
+.dock::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 6px;
+  width: calc((100% - 12px) / 6);
+  border-radius: 18px;
+  background: var(--sun);
+  transform: translateX(calc(var(--at) * 100%));
+  transition: transform 0.6s var(--spring);
+}
+
+.dock button {
+  position: relative;
+  height: 52px;
+  font-size: clamp(12.5px, 1.5vw, 17px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  transition: color 0.2s;
+}
+
+.dock [aria-selected="true"] {
+  color: var(--ink);
+}
+
+.dock button:focus-visible {
+  outline-color: #fff;
+  outline-offset: -5px;
+}
+
+/* The dock needs the spot the badge takes on a phone. The badge keeps it on the home page. */
+@media (max-width: 720px) {
+  .skyline .hunt {
+    display: none;
+  }
+
+  .dock button {
+    font-size: 12.5px;
+    font-stretch: 82%;
+  }
+}
+
+@media (max-aspect-ratio: 19/20) {
+  .skyline__title {
+    top: calc(var(--edge) + 62px + env(safe-area-inset-top));
+    width: 74vw;
+  }
+}
+
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .skyline__title {
+    top: 78px;
+    font-size: 9dvh;
+  }
+
+  .skyline__field {
+    --tower: 84px;
+  }
+
+  .dock button {
+    height: 38px;
+  }
+}

@@ -1,31 +1,34 @@
-import type { Metadata } from "next";
-import Link from "next/link";
+import type { Metadata, Viewport } from "next";
+import { Stage } from "@/components/stage/Stage";
+import { anybody, martian } from "@/lib/fonts";
+import { getAppOrigin } from "@/lib/security";
 import "./globals.css";
+import "./show.css";
+import "./board.css";
+
+const title = "AgentRecap. Your agents saw everything.";
+const description = "One command turns your coding agents' logs into a 2026 recap. It reads them on your machine, and nothing is uploaded until you say so.";
 
 export const metadata: Metadata = {
-  title: "AgentRecap 2026 — Your Coding Agents, Exposed",
-  description:
-    "100% local analytics across Claude Code, OpenAI Codex, Antigravity, Pi, Cursor, OpenCode, and more. Zero raw logs uploaded.",
+  metadataBase: new URL(getAppOrigin()),
+  title,
+  description,
+  openGraph: { title, description, type: "website", siteName: "AgentRecap" },
+  twitter: { card: "summary_large_image", title, description },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${anybody.variable} ${martian.variable}`}>
       <body>
-        <header className="nav">
-          <div className="nav-inner">
-            <Link href="/" style={{ fontWeight: 700, textDecoration: "none" }}>
-              AgentRecap 2026
-            </Link>
-            <nav className="nav-links">
-              <Link href="/">Home</Link>
-              <Link href="/gallery">Gallery</Link>
-              <Link href="/leaderboard">Leaderboard</Link>
-              <Link href="/privacy">Privacy</Link>
-            </nav>
-          </div>
-        </header>
-        <main className="container">{children}</main>
+        <Stage>{children}</Stage>
       </body>
     </html>
   );

@@ -1359,11 +1359,11 @@ export function buildShareTweet(payload: RecapPayloadV1, url: string): string {
   }
 
   const lines = [
-    `my ${payload.year} coding agents diagnosed me as "${archetype.title}"`,
+    `my ${payload.year} coding agents have a verdict: "${archetype.title}"`,
     "",
-    ...receipts.slice(0, 3).map((r) => `— ${r}`),
+    ...receipts.slice(0, 3),
     "",
-    "get roasted: npx agentrecap-cli",
+    "npx agentrecap-cli",
     url,
   ];
   return lines.join("\n");

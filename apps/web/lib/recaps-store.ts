@@ -21,8 +21,6 @@ import {
 } from "./stats";
 import { decryptUnlistedEnvelope, parseRecapSlug } from "./recap-crypto";
 
-const MAX_FILTER_PAGES = 3;
-
 export type LoadedRecapResult =
   | {
       kind: "public";
@@ -120,46 +118,6 @@ export function hydrateLoadedRecap(
   return hydrateUnlistedEnvelope(loaded.slug, loaded.envelope, stats);
 }
 
-export interface GalleryFeedParams {
-  sort: GallerySort;
-  harness?: string | null;
-  archetype?: string | null;
-  hasQuote?: boolean;
-  verifiedOnly?: boolean;
-  limit?: number;
-  cursor?: string | null;
-}
-
-export interface GalleryFeedResult {
-  items: GalleryRecapCard[];
-  nextCursor: string | null;
-}
-
-function matchesFilters(
-  card: GalleryRecapCard,
-  filters: Pick<GalleryFeedParams, "harness" | "archetype" | "hasQuote" | "verifiedOnly">,
-): boolean {
-  if (filters.harness && !card.harnessIds.includes(filters.harness as never)) {
-    return false;
-  }
-  if (filters.archetype && card.archetypeId !== filters.archetype) {
-    return false;
-  }
-  if (filters.hasQuote && !card.hasQuote) {
-    return false;
-  }
-  if (filters.verifiedOnly && !card.display.githubVerified) {
-    return false;
-  }
-  return true;
-}
-
-function hasActiveFilters(
-  params: Pick<GalleryFeedParams, "harness" | "archetype" | "hasQuote" | "verifiedOnly">,
-): boolean {
-  return Boolean(params.harness || params.archetype || params.hasQuote || params.verifiedOnly);
-}
-
 function collectionForSort(sort: GallerySort): string {
   switch (sort) {
     case "recent":
@@ -182,205 +140,40 @@ function collectionForSort(sort: GallerySort): string {
   }
 }
 
-async function scanCollectionFeed(options: {
-  collection: string;
-  limit: number;
-  cursor?: string;
-  filters: Pick<GalleryFeedParams, "harness" | "archetype" | "hasQuote" | "verifiedOnly">;
-  skipSlugs?: Set<string>;
-  skipFeatured?: boolean;
-  maxPages?: number;
-}): Promise<{ items: GalleryRecapCard[]; nextCursor: string | null; exhausted: boolean }> {
-  const filtering =
-    hasActiveFilters(options.filters) ||
-    Boolean(options.skipFeatured) ||
-    Boolean(options.skipSlugs && options.skipSlugs.size > 0);
-  const maxPages = filtering ? (options.maxPages ?? MAX_FILTER_PAGES) : 1;
-
-  const collected: GalleryRecapCard[] = [];
-  let pageCursor = options.cursor;
-  let lastConsumedRkey: string | null = null;
-  let exhausted = false;
-
-  for (let page = 0; page < maxPages; page++) {
-    const batchLimit = filtering ? 100 : options.limit;
-    const res = await listCollectionRecords<AtpPublicRecapRecord | AtpGalleryCardRecord>(
-      options.collection,
-      {
-        limit: batchLimit,
-        reverse: true,
-        cursor: pageCursor,
-      },
-    );
-
-    if (res.records.length === 0) {
-      exhausted = true;
-      lastConsumedRkey = null;
-      break;
-    }
-
-    let stoppedEarly = false;
-    for (let i = 0; i < res.records.length; i++) {
-      const rec = res.records[i];
-      lastConsumedRkey = rec.rkey;
-
-      const card =
-        options.collection === COLLECTIONS.recap
-          ? mapPublicRecordToGalleryCard(rec.rkey, rec.value as AtpPublicRecapRecord)
-          : mapAtpGalleryCard(rec.value as AtpGalleryCardRecord);
-
-      if (options.skipSlugs?.has(card.slug)) continue;
-      if (options.skipFeatured && card.isFeatured) continue;
-      if (!matchesFilters(card, options.filters)) continue;
-
-      collected.push(card);
-      if (collected.length >= options.limit) {
-        // If we haven't reached the end of this page OR the server has more pages, there's more to fetch
-        if (i < res.records.length - 1 || Boolean(res.cursor)) {
-          stoppedEarly = true;
-        } else {
-          exhausted = true;
-        }
-        break;
-      }
-    }
-
-    if (stoppedEarly) {
-      return {
-        items: collected,
-        nextCursor: lastConsumedRkey,
-        exhausted: false,
-      };
-    }
-
-    if (!res.cursor) {
-      exhausted = true;
-      break;
-    }
-
-    pageCursor = res.cursor;
-    lastConsumedRkey = res.cursor;
-  }
-
-  return {
-    items: collected,
-    nextCursor: exhausted ? null : lastConsumedRkey,
-    exhausted,
-  };
-}
-
-async function fetchGalleryFeedUncached(params: GalleryFeedParams): Promise<GalleryFeedResult> {
-  const limit = Math.min(50, Math.max(1, params.limit ?? 24));
-  const filters = {
-    harness: params.harness || null,
-    archetype: params.archetype || null,
-    hasQuote: Boolean(params.hasQuote),
-    verifiedOnly: Boolean(params.verifiedOnly),
-  };
-
-  if (params.sort === "featured") {
-    const rawCursor = params.cursor || null;
-
-    // Continuing backfill from canonical recent recaps
-    if (rawCursor && rawCursor.startsWith("r:")) {
-      const recapCursor = rawCursor.slice(2) || undefined;
-      const recapRes = await scanCollectionFeed({
-        collection: COLLECTIONS.recap,
-        limit,
-        cursor: recapCursor,
-        filters,
-        skipFeatured: true,
-      });
-      return {
-        items: recapRes.items,
-        nextCursor: recapRes.nextCursor ? `r:${recapRes.nextCursor}` : null,
-      };
-    }
-
-    const featuredCursor =
-      rawCursor && rawCursor.startsWith("f:") ? rawCursor.slice(2) || undefined : rawCursor || undefined;
-    const featuredRes = await scanCollectionFeed({
-      collection: COLLECTIONS.featured,
-      limit,
-      cursor: featuredCursor,
-      filters,
-    });
-
-    if (!featuredRes.exhausted && featuredRes.nextCursor) {
-      return {
-        items: featuredRes.items,
-        nextCursor: `f:${featuredRes.nextCursor}`,
-      };
-    }
-
-    // Featured collection exhausted — backfill remaining slots from canonical recent recaps
-    const remaining = limit - featuredRes.items.length;
-    if (remaining <= 0) {
-      return {
-        items: featuredRes.items,
-        nextCursor: "r:",
-      };
-    }
-
-    const seenSlugs = new Set(featuredRes.items.map((c) => c.slug));
-    const backfillRes = await scanCollectionFeed({
-      collection: COLLECTIONS.recap,
-      limit: remaining,
-      filters,
-      skipSlugs: seenSlugs,
-      skipFeatured: true,
-    });
-
-    return {
-      items: [...featuredRes.items, ...backfillRes.items],
-      nextCursor: backfillRes.nextCursor ? `r:${backfillRes.nextCursor}` : null,
-    };
-  }
-
-  const collection = collectionForSort(params.sort);
-  const res = await scanCollectionFeed({
-    collection,
-    limit,
-    cursor: params.cursor || undefined,
-    filters,
-  });
-
-  return {
-    items: res.items,
-    nextCursor: res.nextCursor,
-  };
-}
-
-export async function getCachedGalleryFeed(
-  params: GalleryFeedParams,
-): Promise<GalleryFeedResult> {
-  const key = [
-    "ar-gallery",
-    params.sort,
-    params.harness || "",
-    params.archetype || "",
-    params.hasQuote ? "1" : "0",
-    params.verifiedOnly ? "1" : "0",
-    String(params.limit ?? 24),
-    params.cursor || "",
-  ];
-
-  return runWithCache(() => fetchGalleryFeedUncached(params), key, {
-    revalidate: 30,
-    tags: ["gallery"],
-  });
-}
-
-export async function getCachedFeaturedStrip(limit = 8): Promise<GalleryRecapCard[]> {
-  const res = await runWithCache(
-    () => fetchGalleryFeedUncached({ sort: "featured", limit }),
-    ["ar-featured-strip", String(limit)],
-    {
-      revalidate: 60,
-      tags: ["gallery"],
-    },
+async function readCollection(collection: string, limit: number): Promise<GalleryRecapCard[]> {
+  // listRecords returns the highest rkey first, which is newest for recaps and best for ranks.
+  // Its `reverse` flag flips that to lowest first, so it stays off.
+  const { records } = await listCollectionRecords<AtpPublicRecapRecord | AtpGalleryCardRecord>(collection, { limit });
+  return records.map((rec) =>
+    collection === COLLECTIONS.recap
+      ? mapPublicRecordToGalleryCard(rec.rkey, rec.value as AtpPublicRecapRecord)
+      : mapAtpGalleryCard(rec.value as AtpGalleryCardRecord),
   );
-  return res.items;
+}
+
+/** Public recaps for the wall or one leaderboard. "featured" is topped up with the newest. */
+export async function fetchFeed(sort: GallerySort, limit: number): Promise<GalleryRecapCard[]> {
+  const picked = await readCollection(collectionForSort(sort), limit);
+  if (sort !== "featured" || picked.length >= limit) return picked;
+  const seen = new Set(picked.map((card) => card.slug));
+  const recent = await readCollection(COLLECTIONS.recap, limit);
+  return [...picked, ...recent.filter((card) => !seen.has(card.slug))].slice(0, limit);
+}
+
+/**
+ * The feed as pages read it. During a build an unreachable repo means an empty wall. After
+ * that it throws, so ISR keeps serving the last page that worked.
+ */
+export async function getCachedFeed(sort: GallerySort, limit: number): Promise<GalleryRecapCard[]> {
+  try {
+    return await runWithCache(() => fetchFeed(sort, limit), ["ar-feed", sort, String(limit)], {
+      revalidate: 30,
+      tags: ["gallery"],
+    });
+  } catch (err) {
+    if (process.env.NEXT_PHASE === "phase-production-build") return [];
+    throw err;
+  }
 }
 
 export function revalidateRecapCaches(
@@ -395,7 +188,6 @@ export function revalidateRecapCaches(
     if (options?.touchGallery) {
       revalidateTag("gallery");
       revalidatePath("/");
-      revalidatePath("/gallery");
       revalidatePath("/leaderboard");
     }
   } catch {

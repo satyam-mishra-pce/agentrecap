@@ -10,3 +10,5 @@ out/
 agentrecap-*.html
 .vercel/
 supabase/.temp/
+.vercel
+.env*

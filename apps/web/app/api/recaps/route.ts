@@ -6,20 +6,17 @@ import {
   containsBlockedContent,
   createRecapRequestSchema,
   isPayloadPlausible,
-  type GallerySort,
 } from "@agentrecap/shared";
-import { AtprotoUpstreamUnavailableError } from "@/lib/atproto-read";
 import { createPublicRecap, createUnlistedRecap } from "@/lib/atproto-write";
 import {
   enforceRateLimit,
-  enforceReadRateLimit,
   getAppOrigin,
   getClientIpHash,
   getRateLimitConfig,
 } from "@/lib/security";
 import { toLogBucket } from "@/lib/stats";
 import { getSupabaseAdmin } from "@/lib/supabase";
-import { getCachedGalleryFeed, revalidateRecapCaches } from "@/lib/recaps-store";
+import { revalidateRecapCaches } from "@/lib/recaps-store";
 
 export const runtime = "nodejs";
 
@@ -125,58 +122,6 @@ export async function POST(req: NextRequest) {
       { status: 201 },
     );
   } catch (err) {
-    const msg = err instanceof Error ? err.message : "Unexpected server error";
-    return NextResponse.json({ error: msg }, { status: 500 });
-  }
-}
-
-export async function GET(req: NextRequest) {
-  try {
-    const rl = await enforceReadRateLimit(req);
-    if (!rl.allowed) {
-      return NextResponse.json(
-        { error: "Too many requests. Please slow down." },
-        {
-          status: 429,
-          headers: { "Retry-After": "60" },
-        },
-      );
-    }
-
-    const sp = req.nextUrl.searchParams;
-    const sort = (sp.get("sort") || "featured") as GallerySort;
-    const harness = sp.get("harness");
-    const archetype = sp.get("archetype");
-    const hasQuote = sp.get("hasQuote") === "1" || sp.get("hasQuote") === "true";
-    const verifiedOnly = sp.get("verified") === "1" || sp.get("verified") === "true";
-    const limit = Math.min(50, Math.max(1, Number(sp.get("limit")) || 24));
-    const cursor = sp.get("cursor");
-
-    const feed = await getCachedGalleryFeed({
-      sort,
-      harness,
-      archetype,
-      hasQuote,
-      verifiedOnly,
-      limit,
-      cursor,
-    });
-
-    return NextResponse.json(
-      {
-        items: feed.items,
-        nextCursor: feed.nextCursor,
-      },
-      {
-        headers: {
-          "Cache-Control": "public, s-maxage=30, stale-while-revalidate=300",
-        },
-      },
-    );
-  } catch (err) {
-    if (err instanceof AtprotoUpstreamUnavailableError) {
-      return NextResponse.json({ error: err.message }, { status: 503 });
-    }
     const msg = err instanceof Error ? err.message : "Unexpected server error";
     return NextResponse.json({ error: msg }, { status: 500 });
   }

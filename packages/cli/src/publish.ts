@@ -1,4 +1,4 @@
-import { execFile } from "node:child_process";
+import { spawn } from "node:child_process";
 import fsp from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -157,10 +157,8 @@ export function openInBrowser(url: string): void {
   const platform = process.platform;
   const cmd = platform === "darwin" ? "open" : platform === "win32" ? "cmd" : "xdg-open";
   const args = platform === "win32" ? ["/c", "start", "", url] : [url];
-  try {
-    const child = execFile(cmd, args);
-    child.unref();
-  } catch {
-    // non-fatal
-  }
+  // Fully detached: some openers stay alive as long as the browser does, and the CLI should not.
+  const child = spawn(cmd, args, { detached: true, stdio: "ignore" });
+  child.on("error", () => {});
+  child.unref();
 }

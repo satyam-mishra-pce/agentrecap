@@ -1,94 +1,55 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
-import { formatTokens, formatUsd, getArchetype } from "@agentrecap/shared";
-import { RecapStoryClient } from "@/components/RecapStoryClient";
-import { getAppOrigin } from "@/lib/security";
-import { fetchGlobalStatsRow } from "@/lib/stats";
+import { cache } from "react";
+import { getArchetype } from "@agentrecap/shared";
+import { Show } from "@/components/show/Show";
 import { getCachedRecapBySlug, hydrateLoadedRecap } from "@/lib/recaps-store";
+import { getAppOrigin } from "@/lib/security";
 
 export const revalidate = 3600;
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+/** None up front. Each recap is built on its first visit and cached, so a poster opens instantly. */
+export function generateStaticParams() {
+  return [];
+}
+
+const load = cache(async (slug: string) => getCachedRecapBySlug(slug));
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  let loaded = await getCachedRecapBySlug(slug);
-  let effectiveSlug = slug;
+  const loaded = await load(slug);
+  if (!loaded || loaded.kind === "moved") return { title: "AgentRecap" };
 
-  if (loaded?.kind === "moved") {
-    effectiveSlug = loaded.movedToSlug;
-    loaded = await getCachedRecapBySlug(loaded.movedToSlug);
-  }
-
-  if (!loaded || loaded.kind === "moved") {
-    return { title: "Recap Not Found — AgentRecap" };
-  }
-
-  const origin = getAppOrigin();
-  const isPublic = loaded.kind === "public";
-  const archetypeId =
-    loaded.kind === "public"
-      ? loaded.record.archetypeId
-      : loaded.envelope.payload.archetypeId;
-  const displayName =
-    loaded.kind === "public"
-      ? loaded.record.displayName
-      : loaded.envelope.displayName;
-  const totalTokens =
-    loaded.kind === "public"
-      ? loaded.record.totalTokens
-      : loaded.envelope.payload.totals.totalTokens;
-  const estimatedUsd =
-    loaded.kind === "public"
-      ? loaded.record.estimatedUsdCents / 100
-      : loaded.envelope.payload.totals.estimatedUsd;
-
-  const archetype = getArchetype(archetypeId);
-  const who = displayName ? `${displayName}'s` : "2026";
-  const title = `${who} AgentRecap: ${archetype.title}`;
-  const description = `${archetype.roast} (${formatTokens(totalTokens)} tokens · ${formatUsd(estimatedUsd)} API value)`;
-  const ogImageUrl = `${origin}/api/og/${effectiveSlug}?format=landscape`;
-
+  const recap = hydrateLoadedRecap(loaded, null);
+  const archetype = getArchetype(recap.payload.archetypeId);
+  const title = `${recap.display.displayName ?? "Somebody"} is ${archetype.title}`;
+  const image = `/api/og/${slug}?format=landscape`;
   return {
     title,
-    description,
-    robots: {
-      index: isPublic,
-      follow: isPublic,
-    },
+    description: archetype.roast,
+    robots: { index: loaded.kind === "public", follow: loaded.kind === "public" },
     openGraph: {
       title,
-      description,
-      url: `${origin}/r/${effectiveSlug}`,
-      images: [{ url: ogImageUrl, width: 1200, height: 630, alt: title }],
+      description: archetype.roast,
+      url: `/r/${slug}`,
+      images: [{ url: image, width: 1200, height: 630, alt: title }],
     },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [ogImageUrl],
-    },
+    twitter: { card: "summary_large_image", title, description: archetype.roast, images: [image] },
   };
 }
 
-export default async function RecapPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function RecapPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const loaded = await getCachedRecapBySlug(slug);
+  const loaded = await load(slug);
   if (!loaded) notFound();
+  if (loaded.kind === "moved") redirect(`/r/${loaded.movedToSlug}`);
 
-  if (loaded.kind === "moved") {
-    redirect(`/r/${loaded.movedToSlug}`);
-  }
-
-  const stats = await fetchGlobalStatsRow(loaded.year);
-  const hydrated = hydrateLoadedRecap(loaded, stats);
-  const origin = getAppOrigin();
-
-  return <RecapStoryClient initialRecap={hydrated} shareOrigin={origin} />;
+  const recap = hydrateLoadedRecap(loaded, null);
+  return (
+    <Show
+      payload={recap.payload}
+      name={recap.display.displayName}
+      live={{ slug, url: `${getAppOrigin()}/r/${slug}`, visibility: recap.visibility }}
+    />
+  );
 }

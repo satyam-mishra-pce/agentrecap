@@ -1,27 +1,23 @@
 import type { Metadata } from "next";
-import { LeaderboardClient } from "@/components/LeaderboardClient";
-import { getCachedGalleryFeed } from "@/lib/recaps-store";
+import { Header } from "@/components/Header";
+import { Skyline } from "@/components/board/Skyline";
+import { BOARDS, toEntry } from "@/lib/boards";
+import { getCachedFeed } from "@/lib/recaps-store";
 
 export const revalidate = 30;
 
 export const metadata: Metadata = {
-  title: "2026 Hall of Fame — AgentRecap Leaderboard",
-  description: "Yearbook superlatives across tokens, curses, politeness, harness hopping, streaks, and 3 AM coding.",
+  title: "Leaderboard, AgentRecap",
+  description: "Who burned the most tokens, swore the most, and slept the least with their coding agents in 2026.",
 };
 
 export default async function LeaderboardPage() {
-  const feed = await getCachedGalleryFeed({ sort: "tokens", limit: 25 }).catch(() => ({
-    items: [],
-    nextCursor: null,
-  }));
-
+  const boards = await Promise.all(
+    BOARDS.map(async (board) => (await getCachedFeed(board.key, 15)).map((card) => toEntry(board.key, card))),
+  );
   return (
-    <div>
-      <h1>2026 AI Coding Hall of Fame</h1>
-      <p className="muted">
-        Yearbook superlatives across public, plausibility-checked recaps.
-      </p>
-      <LeaderboardClient initialRows={feed.items} />
-    </div>
+    <Skyline boards={boards}>
+      <Header at="leaderboard" />
+    </Skyline>
   );
 }

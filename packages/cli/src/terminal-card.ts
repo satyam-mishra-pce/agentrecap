@@ -48,7 +48,7 @@ export function renderTerminalCard(payload: RecapPayloadV1): string {
 
 export function renderAgentMarkdown(
   payload: RecapPayloadV1,
-  cliCommand = "npx agentrecap-cli",
+  handoff?: { opened: boolean; opener: string | null; url: string },
 ): string {
   const archetype = getArchetype(payload.archetypeId);
   const agi = AGI_VERDICTS[payload.agiVerdictId] ?? AGI_VERDICTS.probation;
@@ -94,10 +94,20 @@ export function renderAgentMarkdown(
     "",
     `**Verdict:** **${review.verdictTitle}** ${review.verdictBody}`,
     "",
-    "## Next Steps (Explicit Opt-In)",
-    `- Publish an unlisted shareable link + OG card: \`${cliCommand} --publish\``,
-    `- Publish to the Public Gallery: \`${cliCommand} --publish --public --name "Your Name"\``,
-    `- Save zero-upload local HTML preview: \`${cliCommand} --local-html\``,
+    ...(handoff
+      ? [
+          "## Next step",
+          ...(handoff.opened
+            ? [
+                "The animated recap just opened in the user's browser. Nothing is uploaded until they publish it there.",
+                ...(handoff.opener ? [`If they do not see it, open this file in a browser: \`${handoff.opener}\``] : []),
+              ]
+            : [
+                `Open this in a browser to see the animated recap: ${handoff.opener ? `\`${handoff.opener}\`` : handoff.url}`,
+                "Nothing is uploaded until the user publishes it there.",
+              ]),
+        ]
+      : []),
     "",
   ];
   return lines.join("\n");
