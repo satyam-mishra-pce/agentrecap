@@ -1073,6 +1073,321 @@
   height: var(--size);
 }
 
+/* Finale 1: the zip --------------------------------------------------------- */
+
+.finale--1 {
+  flex-direction: row-reverse;
+  background: #cfe9ff;
+}
+
+.finale--1 .key:not(.key--quiet) {
+  background: #ff3b30;
+}
+
+.finale--1 .finale__side .key--big {
+  border-radius: 999px;
+}
+
+.zip,
+.zip__inside,
+.zip__half,
+.zip__teeth {
+  position: absolute;
+  inset: 0;
+}
+
+.zip {
+  z-index: 7;
+  overflow: hidden;
+}
+
+.zip__half {
+  background: #ffd21f;
+  color: var(--ink);
+}
+
+.zip__suit,
+.zip__who {
+  --size: min(74dvh, 92vw);
+  position: absolute;
+  left: calc(50% - var(--size) / 2);
+  bottom: 3dvh;
+  width: var(--size);
+  height: var(--size);
+}
+
+.zip__who {
+  transform-origin: 50% 100%;
+}
+
+.zip__cue {
+  position: absolute;
+  inset: 10.5dvh 0 auto;
+  text-align: center;
+  font-size: clamp(2.8rem, 8.6vw, 8.6rem);
+  font-weight: 900;
+  font-stretch: 112%;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.zip__teeth {
+  width: 100%;
+  height: 100%;
+  fill: none;
+}
+
+.zip__teeth [data-edge] {
+  stroke: #d8a800;
+  stroke-width: 20;
+}
+
+.zip__teeth [data-tooth] {
+  stroke: #fff;
+  stroke-width: 11;
+  stroke-dasharray: 8 8;
+}
+
+.zip__tab {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60px;
+  transform-origin: 50% 0;
+}
+
+/* Finale 2: the claw -------------------------------------------------------- */
+
+.finale--2 {
+  background: #e2d6ff;
+}
+
+.finale--2 .key:not(.key--quiet) {
+  background: #5a1fd6;
+}
+
+.finale--2 .finale__side .key {
+  border-radius: 12px;
+}
+
+.claw {
+  --toy: min(33dvh, 40vw);
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  overflow: hidden;
+}
+
+.claw__pit,
+.claw__front {
+  position: absolute;
+  inset: 0;
+}
+
+.claw__cue {
+  position: absolute;
+  inset: 11dvh 0 auto;
+  padding: 0 4vw;
+  text-align: center;
+  font-size: clamp(2.4rem, min(5.6vw, 10dvh), 6.6rem);
+  font-weight: 900;
+  font-stretch: 108%;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.claw__heap {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - min(116vw, 150dvh) / 2);
+  width: min(116vw, 150dvh);
+}
+
+.claw__toy {
+  position: absolute;
+  width: var(--toy);
+  height: var(--toy);
+  margin-left: calc(var(--toy) / -2);
+}
+
+.claw__arm {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0;
+}
+
+.claw__swing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 -60dvh;
+}
+
+.claw__cable {
+  position: absolute;
+  bottom: -4px;
+  left: -5px;
+  width: 10px;
+  height: 260dvh;
+  background: var(--ink);
+}
+
+.claw__hand {
+  position: absolute;
+  top: 0;
+  left: calc(var(--toy) * -0.55);
+  width: calc(var(--toy) * 1.1);
+}
+
+.claw__catch {
+  position: absolute;
+  top: calc(var(--toy) * 0.24);
+  left: calc(var(--toy) / -2);
+  width: var(--toy);
+  height: var(--toy);
+}
+
+/* Poster 1: too close ------------------------------------------------------- */
+
+.card--1 .card__star {
+  left: calc(var(--w) * (1 - var(--close)) / 2);
+  top: calc(var(--w) * var(--up));
+  width: calc(var(--w) * var(--close));
+  height: calc(var(--w) * var(--close));
+}
+
+.card--1 .card__slab {
+  position: absolute;
+  z-index: 1;
+  left: -10%;
+  right: -10%;
+  top: calc(var(--w) * 0.675);
+  height: calc(var(--w) * 0.8);
+  background: var(--fg);
+  rotate: -3deg;
+}
+
+.card--1 .card__sign {
+  z-index: 2;
+  top: calc(var(--w) * 0.05);
+  left: calc(var(--w) * 0.05);
+}
+
+.card--1 .card__sign span {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0.34em 0.75em 0.42em;
+  border-radius: 1em;
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.card--1 .card__title,
+.card--1 .card__roast,
+.card--1 .card__stats {
+  z-index: 2;
+  color: var(--bg);
+}
+
+.card--1 .card__title {
+  top: calc(var(--w) * 0.736);
+}
+
+.card--1 .card__line {
+  --fit: calc(var(--w) * 0.098);
+  margin-bottom: calc(var(--w) * 0.024);
+}
+
+.card--1 .card__roast {
+  top: calc(var(--w) * 1.008);
+  font-size: calc(var(--w) * 0.036);
+}
+
+.card--1 .card__stats {
+  height: auto;
+  bottom: calc(var(--w) * 0.045);
+  overflow: visible;
+}
+
+.card--1 .card__stats dd {
+  font-size: calc(var(--w) * 0.058);
+}
+
+/* Poster 2: sideways -------------------------------------------------------- */
+
+.card--2 .card__slab {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 49%;
+  background: var(--fg);
+}
+
+.card--2 .card__title {
+  z-index: 1;
+  top: calc(var(--w) * 1.185);
+  left: calc(var(--w) * 0.062);
+  right: auto;
+  width: calc(var(--w) * 1.12);
+  color: var(--bg);
+  transform: rotate(-90deg);
+  transform-origin: 0 0;
+}
+
+.card--2 .card__line {
+  --fit: calc(var(--w) * 0.168);
+  margin-bottom: calc(var(--w) * 0.03);
+}
+
+.card--2 .card__sign {
+  z-index: 2;
+  top: calc(var(--w) * 0.06);
+  left: calc(var(--w) * 0.545);
+  right: calc(var(--w) * 0.05);
+  font-size: calc(var(--w) * 0.044);
+  line-height: 1.1;
+}
+
+.card--2 .card__sign span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card--2 .card__roast {
+  top: calc(var(--w) * 0.135);
+  left: calc(var(--w) * 0.545);
+  right: calc(var(--w) * 0.05);
+  text-wrap: wrap;
+}
+
+.card--2 .card__star {
+  left: calc(var(--w) * 0.45);
+  top: calc(var(--w) * 0.33);
+  width: calc(var(--w) * 0.66);
+  height: calc(var(--w) * 0.66);
+  rotate: -9deg;
+}
+
+.card--2 .card__stats {
+  left: calc(var(--w) * 0.545);
+  right: calc(var(--w) * 0.05);
+  bottom: calc(var(--w) * 0.055);
+  grid-template-columns: 56% 44%;
+  justify-content: stretch;
+  gap: calc(var(--w) * 0.018) 0;
+  height: auto;
+  padding: 0;
+  overflow: visible;
+}
+
+.card--2 .card__stats dd {
+  font-size: calc(var(--w) * 0.05);
+}
+
 /* Narrow screens ----------------------------------------------------------- */
 
 @media (max-aspect-ratio: 19/20) {
@@ -1463,6 +1778,23 @@
     --size: min(30vw, 15dvh);
     left: auto;
     right: -2vw;
+  }
+
+  .finale--1 {
+    flex-direction: column;
+  }
+
+  .zip__teeth [data-edge] {
+    stroke-width: 13;
+  }
+
+  .zip__teeth [data-tooth] {
+    stroke-width: 7;
+    stroke-dasharray: 5 5;
+  }
+
+  .zip__tab {
+    scale: 0.7;
   }
 }
 
