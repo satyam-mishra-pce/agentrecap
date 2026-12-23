@@ -7,6 +7,10 @@ import { quoteCaption } from "@/lib/show-late";
 import { groundFor } from "@/lib/cast";
 import { INK, note, useScene, type SceneProps } from "../kit";
 import type { Take, Takes } from "../variants";
+import { bill1 } from "./Bill1";
+import { bill2 } from "./Bill2";
+import { exhibit1 } from "./Exhibit1";
+import { exhibit2 } from "./Exhibit2";
 
 export interface ExhibitExtra {
   quote: HighlightQuote;
@@ -133,7 +137,7 @@ const exhibit0: Take<ExhibitExtra> = {
   View: Exhibit,
 };
 
-export const exhibitTakes: Takes<ExhibitExtra> = [exhibit0, exhibit0, exhibit0];
+export const exhibitTakes: Takes<ExhibitExtra> = [exhibit0, exhibit1, exhibit2];
 
 const bill0: Take = {
   color: ({ lead }) => groundFor(lead, ["#8ce0c0", "#ffb4da"]),
@@ -146,4 +150,4 @@ const bill0: Take = {
   View: Bill,
 };
 
-export const billTakes: Takes = [bill0, bill0, bill0];
+export const billTakes: Takes = [bill0, bill1, bill2];

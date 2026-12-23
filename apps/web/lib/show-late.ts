@@ -256,9 +256,9 @@ const RULING: Record<HighlightQuote["category"], [string, string, string]> = {
 
 /** What the owner is asked before anyone else can see the quote. */
 const ASK = [
-  { burn: "Burn it", keep: "Keep it in", hint: "Only you can see this so far." },
-  { burn: "Leave it in the dark", keep: "Show everyone", hint: "Nobody else gets this unless you say so." },
-  { burn: "Shred it", keep: "Let it out", hint: "We have not sent it anywhere." },
+  { cue: "", burn: "Burn it", keep: "Keep it in", hint: "Only you can see this so far." },
+  { cue: "", burn: "Leave it in the dark", keep: "Show everyone", hint: "Nobody else gets this unless you say so." },
+  { cue: "We have your prompt.", burn: "Shred it", keep: "Let it out", hint: "We have not sent it anywhere." },
 ] as const;
 
 export function quoteCaption(quote: HighlightQuote, pick: Pick) {
