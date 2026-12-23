@@ -1,10 +1,12 @@
 "use client";
 
-import { formatHour, formatNumber } from "@agentrecap/shared";
+import { formatHour } from "@agentrecap/shared";
 import { useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
 import { Fit, INK, Words, clamp, fitCanvas, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
 import type { Take, Takes } from "../variants";
+import { hours1 } from "./Hours1";
+import { hours2 } from "./Hours2";
 
 type Rgb = [number, number, number];
 
@@ -92,7 +94,7 @@ export function Hours({ data, lead }: SceneProps) {
       if (at !== shown) {
         shown = at;
         if (label.current) label.current.textContent = formatHour(at);
-        if (tally.current) tally.current.textContent = `${formatNumber(clock24.hours[at]!)} prompts`;
+        if (tally.current) tally.current.textContent = clock24.tally(clock24.hours[at]!);
       }
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -187,4 +189,4 @@ const hours0: Take = {
   View: Hours,
 };
 
-export const hoursTakes: Takes = [hours0, hours0, hours0];
+export const hoursTakes: Takes = [hours0, hours1, hours2];

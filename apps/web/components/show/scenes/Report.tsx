@@ -62,7 +62,7 @@ export function ReportCard({ data, lead }: SceneProps) {
           <Words>{`${report.verdict}.`}</Words>
         </h2>
         <p className="note report__remark">
-          {report.remark} <span>Signed, {report.signed}</span>
+          {report.remark} <span>{report.signed}</span>
         </p>
       </div>
       <div className="report__lead">

@@ -51,12 +51,12 @@ export function Exhibit({ data, quote, lead, choice }: SceneProps & ExhibitExtra
         {choice ? (
           <div className="exhibit__ruling choice" data-solid="">
             <button type="button" className="key key--quiet" aria-pressed={!choice.kept} onClick={() => choice.decide(false)}>
-              Burn it
+              {caption.burn}
             </button>
             <button type="button" className="key" aria-pressed={choice.kept} onClick={() => choice.decide(true)}>
-              Keep it in
+              {caption.keep}
             </button>
-            <p>Only you can see this so far.</p>
+            <p>{caption.hint}</p>
           </div>
         ) : (
           <p className="note exhibit__ruling">{caption.ruling}</p>
@@ -98,7 +98,7 @@ export function Bill({ data, lead }: SceneProps) {
   return (
     <section ref={root} className="scene bill-scene">
       <div className="bill">
-        <h2 className="hush">Itemized receipt</h2>
+        <h2 className="hush">{receipt.heading}</h2>
         <ul>
           {receipt.items.map((item) => (
             <li key={item.name}>
@@ -109,7 +109,7 @@ export function Bill({ data, lead }: SceneProps) {
           ))}
         </ul>
         <p className="bill__total">
-          <span>Total</span>
+          <span>{receipt.label}</span>
           <span>{receipt.total}</span>
         </p>
         <p className="bill__note">{receipt.note}</p>

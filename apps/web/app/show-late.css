@@ -1,1 +1,415 @@
-/* Second and third takes: hours, manners, exhibit, bill, report, finale. */
+/* Second and third takes of the last six slides. The first takes live in show.css. */
+
+/* Hours 1: the duvet ------------------------------------------------------- */
+
+.hours1__lead {
+  --size: min(37dvh, 25vw);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--size);
+  height: var(--size);
+  transform-origin: 50% 80%;
+}
+
+.hours1__copy {
+  width: 43vw;
+}
+
+.hours1__copy[data-side="right"] {
+  left: auto;
+}
+
+.hours1__copy[data-side="left"] {
+  right: auto;
+}
+
+.hours1__time {
+  --fit: clamp(44px, 15dvh, 170px);
+}
+
+.hours1__tally {
+  display: block;
+  margin: 1.4dvh 0 2.6dvh;
+  font-size: clamp(1rem, 1.5vw, 1.45rem);
+  font-weight: 800;
+}
+
+.hours1__line {
+  display: block;
+  font-size: clamp(1.7rem, 3.4vw, 3.7rem);
+}
+
+.hours1__marks {
+  position: absolute;
+  inset: auto 0 calc(1.6dvh + env(safe-area-inset-bottom));
+  height: 2em;
+  font-size: clamp(0.82rem, 1.1vw, 1.1rem);
+  font-weight: 900;
+}
+
+.hours1__marks span {
+  position: absolute;
+  left: 0;
+  padding: 0.28em 0.6em;
+  border-radius: 0 1em 1em 0;
+  background: var(--ink);
+  color: #fff;
+}
+
+.hours1__marks span:nth-child(2) {
+  left: 25%;
+}
+
+.hours1__marks span:nth-child(3) {
+  left: 50%;
+}
+
+.hours1__marks span:nth-child(4) {
+  left: 75%;
+}
+
+/* Hours 2: the squeeze ----------------------------------------------------- */
+
+.hours2__wall {
+  position: absolute;
+  top: var(--top);
+  bottom: 1.6dvh;
+  left: calc(var(--edge) * 1.4);
+  width: 47vw;
+}
+
+.hours2__row {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--row, 30dvh);
+  padding: calc(var(--row, 30dvh) * 0.035) 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.hours2__row .fit {
+  --fit: calc(var(--row, 30dvh) * 0.93);
+}
+
+.hours2__row .fit__text {
+  transform: scaleY(var(--fill, 1));
+  transform-origin: 0 0;
+}
+
+.hours2__row[data-on] {
+  color: #ff3b30;
+}
+
+.hours2__shaft {
+  position: absolute;
+  top: var(--top);
+  bottom: 1.6dvh;
+  left: calc(47vw + var(--edge) * 2);
+  width: min(19vw, 34dvh);
+}
+
+.hours2__lead {
+  width: 100%;
+  aspect-ratio: 1;
+  transform-origin: 50% 90%;
+}
+
+.hours2__copy {
+  position: absolute;
+  bottom: 6dvh;
+  right: calc(var(--edge) * 1.4);
+  width: calc(53vw - min(19vw, 34dvh) - var(--edge) * 5);
+}
+
+.hours2__tally {
+  margin-bottom: 1em;
+  font-size: clamp(1rem, 1.5vw, 1.45rem);
+  font-weight: 800;
+}
+
+.hours2__line {
+  display: block;
+  font-size: clamp(1.7rem, 3.6vw, 3.9rem);
+}
+
+/* Manners 1: halo and horns ------------------------------------------------- */
+
+.manners1__cue {
+  position: absolute;
+  top: var(--top);
+  left: calc(var(--edge) * 1.4);
+}
+
+.manners1__lead {
+  --size: min(58dvh, 46vw);
+  position: absolute;
+  left: calc(50% - var(--size) / 2);
+  bottom: 3dvh;
+  width: var(--size);
+  height: var(--size);
+}
+
+.manners1__lead > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.manners1__count {
+  position: absolute;
+  top: 37dvh;
+  left: calc(var(--edge) * 1.4);
+  width: 24vw;
+  font-size: clamp(1rem, 1.6vw, 1.5rem);
+  font-weight: 800;
+}
+
+.manners1__count--rude {
+  left: auto;
+  right: calc(var(--edge) * 1.4);
+  text-align: right;
+}
+
+.manners1__count span {
+  display: block;
+  font-size: clamp(3rem, 6.6vw, 6.8rem);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+
+.manners1__sash {
+  position: absolute;
+  left: -4vw;
+  right: -4vw;
+  bottom: 13.5dvh;
+}
+
+.manners1__sash > div {
+  padding: 2.4dvh 7vw;
+  background: var(--ink);
+  color: #fff;
+}
+
+.manners1__sash .fit {
+  --fit: 12dvh;
+}
+
+.manners1__note {
+  position: absolute;
+  bottom: calc(2.6dvh + env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  max-width: none;
+  padding: 0 calc(var(--edge) * 1.4);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Manners 2: the front line ------------------------------------------------- */
+
+.manners2__lead {
+  --size: min(36dvh, 34vw);
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--size) * -0.13);
+  width: var(--size);
+  height: var(--size);
+  transform-origin: 50% 100%;
+}
+
+.manners2__count {
+  position: absolute;
+  bottom: 34dvh;
+  left: calc(var(--edge) * 1.4);
+  width: min(17vw, 18rem);
+  color: var(--ink);
+  font-size: clamp(0.95rem, 1.5vw, 1.45rem);
+  font-weight: 800;
+  line-height: 1.05;
+  transform-origin: 0 100%;
+}
+
+.manners2__count--rude {
+  left: auto;
+  right: calc(var(--edge) * 1.4);
+  color: #fff;
+  text-align: right;
+  transform-origin: 100% 100%;
+}
+
+.manners2__count span {
+  display: block;
+  font-size: calc(clamp(1.9rem, 5.4vw, 5.6rem) * var(--squeeze, 1));
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.manners2__sign {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(88vw, 900px);
+  margin-left: calc(min(88vw, 900px) / -2);
+  transform-origin: 50% -30dvh;
+}
+
+/* Two ropes, tied off above the screen. */
+.manners2__sign::before,
+.manners2__sign::after {
+  content: "";
+  position: absolute;
+  bottom: 50%;
+  left: 12%;
+  width: 7px;
+  height: 120dvh;
+  background: #ffd21f;
+}
+
+.manners2__sign::after {
+  left: auto;
+  right: 12%;
+}
+
+.manners2__board {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(var(--top) + 2dvh);
+  padding: 2.6dvh clamp(18px, 2.6vw, 44px) 3dvh;
+  border-radius: clamp(18px, 2vw, 32px);
+  background: #ffd21f;
+  color: var(--ink);
+  text-align: center;
+}
+
+.manners2__board h2 {
+  margin-top: 0.12em;
+  font-size: calc(clamp(2.4rem, 6.4vw, 6.4rem) * var(--squeeze, 1));
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.manners2__board .note {
+  margin: 0.6em auto 0;
+  text-wrap: balance;
+}
+
+/* Narrow screens ----------------------------------------------------------- */
+
+@media (max-aspect-ratio: 19/20) {
+  .hours1__lead {
+    --size: min(38vw, 20dvh);
+  }
+
+  .hours1__copy[data-side] {
+    left: calc(var(--edge) * 1.4);
+    right: calc(var(--edge) * 1.4);
+    width: auto;
+  }
+
+  .hours1__time {
+    --fit: 10dvh;
+  }
+
+  .hours1__tally {
+    margin-bottom: 1.6dvh;
+  }
+
+  .show .hours1__line,
+  .show .hours2__line {
+    font-size: min(4.6dvh, 7.6vw);
+  }
+
+  .hours2__wall {
+    bottom: 29dvh;
+    width: 66vw;
+  }
+
+  .hours2__shaft {
+    bottom: 29dvh;
+    left: auto;
+    right: 3vw;
+    width: 23vw;
+  }
+
+  .hours2__copy {
+    top: 73dvh;
+    bottom: auto;
+    left: calc(var(--edge) * 1.4);
+    width: auto;
+  }
+
+  .hours2__tally {
+    margin-bottom: 0.5em;
+  }
+
+  .manners1__lead {
+    --size: min(82vw, 44dvh);
+    bottom: 17dvh;
+  }
+
+  .manners1__count {
+    top: 18dvh;
+    width: 42vw;
+  }
+
+  .manners1__sash {
+    bottom: 15dvh;
+  }
+
+  .manners1__sash .fit {
+    --fit: 8dvh;
+  }
+
+  .manners1__note {
+    bottom: calc(3dvh + env(safe-area-inset-bottom));
+  }
+
+  .manners2__count {
+    bottom: 25dvh;
+    width: 24vw;
+  }
+
+  .manners2__lead {
+    --size: min(40vw, 22dvh);
+  }
+
+  .manners2__board h2 {
+    font-size: clamp(2.2rem, 10.6vw, 4.8rem);
+  }
+}
+
+/* A phone on its side ------------------------------------------------------- */
+
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .hours1__time {
+    --fit: 13dvh;
+  }
+
+  .show .hours1__line,
+  .show .hours2__line {
+    font-size: 8.4dvh;
+  }
+
+  .manners1__count {
+    top: 30dvh;
+  }
+
+  .manners1__sash {
+    bottom: 15dvh;
+  }
+
+  .manners2__board {
+    margin-top: 52px;
+    padding: 6px 24px 10px;
+  }
+
+  .manners2__board h2 {
+    font-size: calc(12dvh * var(--squeeze, 1));
+  }
+}
