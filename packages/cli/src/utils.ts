@@ -4,6 +4,8 @@ import fsp from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import readline from "node:readline";
+import { StringDecoder } from "node:string_decoder";
+import { Decompress } from "fzstd";
 
 export function expandHome(p: string): string {
   if (p === "~") return os.homedir();
@@ -96,6 +98,55 @@ export async function* streamJsonl<T = Record<string, unknown>>(
     rl.close();
     stream.destroy();
   }
+}
+
+/**
+ * Decompressed chunks of a .zst file. Node's own zstd stream is not used: it silently stops after the
+ * first frame and accepts truncated files, and it does not exist before Node 22.15.
+ */
+async function* readZstd(filePath: string): AsyncGenerator<Uint8Array> {
+  let ready: Uint8Array[] = [];
+  const decoder = new Decompress((chunk) => {
+    if (chunk.length > 0) ready.push(chunk.slice());
+  });
+  for await (const chunk of fs.createReadStream(filePath)) {
+    decoder.push(chunk as Uint8Array);
+    yield* ready;
+    ready = [];
+  }
+  decoder.push(new Uint8Array(0), true);
+  yield* ready;
+}
+
+/** Like streamJsonl, for zstd-compressed files. Throws if the file cannot be decompressed. */
+export async function* streamJsonlZst<T = Record<string, unknown>>(
+  filePath: string,
+): AsyncGenerator<T> {
+  const decoder = new StringDecoder("utf8");
+  const parse = (line: string): T | null => {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed[0] !== "{") return null;
+    try {
+      return JSON.parse(trimmed) as T;
+    } catch {
+      return null;
+    }
+  };
+  // Hold a long line as pieces, so a multi-megabyte line is not rescanned on every chunk
+  let pending: string[] = [];
+  for await (const chunk of readZstd(filePath)) {
+    const lines = decoder.write(Buffer.from(chunk.buffer, chunk.byteOffset, chunk.byteLength)).split("\n");
+    for (let i = 0; i < lines.length - 1; i++) {
+      pending.push(lines[i]);
+      const row = parse(pending.join(""));
+      pending = [];
+      if (row) yield row;
+    }
+    pending.push(lines[lines.length - 1]);
+  }
+  pending.push(decoder.end());
+  const last = parse(pending.join(""));
+  if (last) yield last;
 }
 
 export async function collectFiles(

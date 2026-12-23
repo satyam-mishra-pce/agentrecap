@@ -12,7 +12,7 @@ export default defineConfig({
   minify: true,
   splitting: false,
   sourcemap: false,
-  noExternal: ["@agentrecap/shared", "@clack/prompts", "picocolors", "zod"],
+  noExternal: ["@agentrecap/shared", "@clack/prompts", "picocolors", "zod", "fzstd"],
   external: ["node:sqlite", "sql.js"],
   banner: {
     js: "#!/usr/bin/env node",

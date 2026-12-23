@@ -1,6 +1,6 @@
 {
   "name": "agentrecap-cli",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Your 2026 coding agents, exposed. 100% local analytics across Claude Code, Codex, Antigravity, Cursor, Pi, OpenCode, and more.",
   "license": "MIT",
   "homepage": "https://agentrecap.vercel.app",
@@ -33,6 +33,7 @@
     "@agentrecap/shared": "workspace:*",
     "@clack/prompts": "^0.10.1",
     "@types/node": "^22.13.10",
+    "fzstd": "0.1.1",
     "picocolors": "^1.1.1",
     "tsup": "^8.4.0",
     "tsx": "^4.19.3",

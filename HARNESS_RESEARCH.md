@@ -69,6 +69,7 @@ export interface HarnessAdapter {
 ### 2.2 OpenAI Codex — CLI & Desktop App (`codex`) — Verified Empirically
 - **Paths (all OSes):**
   - Rollout transcripts: `~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl` (and `~/.codex/sessions/rollout-*.jsonl` for older layouts)
+  - Codex compresses older rollouts to `rollout-*.jsonl.zst` in place, and moves archived ones to `~/.codex/archived_sessions/`. Read all of them, once per rollout name. `CODEX_HOME` overrides `~/.codex`.
   - Thread metadata DB (optional enrichment): `~/.codex/state_5.sqlite` (`threads` table: `id`, `rollout_path`, `model`, `tokens_used`, `reasoning_effort`, `cwd`, `git_branch`, `created_at_ms`)
   - Prompt history (fallback only): `~/.codex/history.jsonl` (`session_id`, `text`, `ts`)
 - **Verified JSONL Record Shapes:**
@@ -84,7 +85,9 @@ export interface HarnessAdapter {
     - `payload.type === "task_complete"` → `duration_ms`, `time_to_first_token_ms`
 - **CRITICAL DEDUP GOTCHA:** Both `token_usage_record` AND `event_msg/token_count` appear in the same rollout file!
   - Prefer `token_usage_record` deduplicated by `payload.response_id`.
-  - Only if a rollout has **zero** `token_usage_record` events (older Codex versions), fall back to the **final** `event_msg` where `payload.type === "token_count"` and read `payload.info.total_token_usage` once per session.
+  - Older Codex versions only write `token_count`. Until a rollout's first `token_usage_record`, count the growth in `total_token_usage`; a session continued after an upgrade has both.
+  - Forks and subagents open with their parent's running total (written as the file is created). Treat it as a baseline, not as usage.
+  - `output_tokens` already includes `reasoning_output_tokens`, and `input_tokens` includes `cached_input_tokens`.
 
 ### 2.3 Antigravity (`antigravity`) — Verified Empirically
 - **Paths (all OSes):**

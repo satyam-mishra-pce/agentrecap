@@ -198,9 +198,9 @@ describe("CLI adapters + deduplication + analytics pipeline", () => {
     const claudeH = payload.harnesses.find((h) => h.id === "claude_code")!;
     expect(claudeH.tokens).toBe(6300);
 
-    // Codex used token_usage_record (2600 total) and ignored 999999 token_count fallback
+    // Codex used token_usage_record (2000 in + 400 out; the 200 reasoning tokens are part of output) and ignored 999999 token_count fallback
     const codexH = payload.harnesses.find((h) => h.id === "codex")!;
-    expect(codexH.tokens).toBe(2600);
+    expect(codexH.tokens).toBe(2400);
     expect(payload.behavior.abortedTurns).toBe(1);
 
     // Same-repo switch detected between Claude Code & Codex on /tmp/repo-alpha within 5 min

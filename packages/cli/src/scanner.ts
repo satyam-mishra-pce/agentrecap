@@ -53,7 +53,7 @@ async function runAdapterWithTimeout(
 
     for await (const ev of adapter.parse(sources, ctx)) {
       if (timedOut) {
-        ctx.onWarn(`${adapter.displayName} timed out after ${Math.round(timeoutMs / 1000)}s (partial scan used).`);
+        ctx.onWarn(`${adapter.displayName} timed out after ${Math.round(timeoutMs / 1000)}s (partial scan used, so usage may be low).`);
         break;
       }
       events.push(ev);
@@ -114,7 +114,7 @@ export async function runLocalScan(options: {
   };
 
   const adapters = options.adapters ?? ALL_ADAPTERS;
-  const timeoutMs = options.adapterTimeoutMs ?? 20_000;
+  const timeoutMs = options.adapterTimeoutMs ?? 180_000;
 
   const [adapterResults, orchestratorsDetected] = await Promise.all([
     Promise.all(

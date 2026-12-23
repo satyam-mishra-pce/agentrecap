@@ -19,7 +19,7 @@ import {
   renderTerminalCard,
 } from "./terminal-card.js";
 
-const CLI_VERSION = "1.1.0";
+const CLI_VERSION = "1.1.1";
 const DEFAULT_API_URL = process.env.AGENTRECAP_API_URL || "https://agentrecap.vercel.app";
 
 interface CliFlags {
@@ -248,6 +248,11 @@ async function main() {
   }
 
   spinner?.stop(`Scan finished in ${(scan.durationMs / 1000).toFixed(1)}s`);
+
+  // stdout is the report itself in these modes, so warnings go to stderr
+  if (flags.json || flags.agent) {
+    for (const w of scan.warnings) console.error(`Warning: ${w}`);
+  }
 
   if (!flags.json && !flags.agent) {
     const detected = scan.adapterSummaries.filter((a) => a.detected);
