@@ -2,8 +2,12 @@
 
 import { useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
-import { Fit, Words, fitCanvas, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
+import { Fit, INK, Words, fitCanvas, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
+import { groundFor } from "@/lib/cast";
 import { Pile } from "../pile";
+import type { Take, Takes } from "../variants";
+import { damage1 } from "./Damage1";
+import { damage2 } from "./Damage2";
 
 /** It rains tokens. Every ball is a real number of them, in the colour of whoever burned them. */
 export function Damage({ data, lead }: SceneProps) {
@@ -77,3 +81,13 @@ export function Damage({ data, lead }: SceneProps) {
     </section>
   );
 }
+
+const damage0: Take = {
+  color: ({ lead }) => groundFor(lead, [INK, "#1c1ad8"]),
+  ink: () => "#ffffff",
+  hold: () => 8,
+  said: ({ data: { damage } }) => `${damage.value} ${damage.unit}. ${damage.line} ${damage.note}`,
+  View: Damage,
+};
+
+export const damageTakes: Takes = [damage0, damage1, damage2];

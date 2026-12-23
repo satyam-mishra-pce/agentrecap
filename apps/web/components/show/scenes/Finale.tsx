@@ -9,7 +9,8 @@ import { Go } from "@/components/stage/Stage";
 import { AGENT, CAST } from "@/lib/cast";
 import { possessive } from "@/lib/text";
 import { Card } from "../Card";
-import { useScene, type SceneProps } from "../kit";
+import { INK, useScene, type SceneProps } from "../kit";
+import type { Take, Takes } from "../variants";
 
 export interface LiveRecap {
   slug: string;
@@ -19,17 +20,21 @@ export interface LiveRecap {
   ownerKey: string | null;
 }
 
-interface FinaleProps extends SceneProps {
+export interface FinaleExtra {
   payload: RecapPayloadV1;
   live: LiveRecap | null;
   /** The character is still a secret, so reveal it. */
   reveal: boolean;
+  /** Fewer moves were asked for, so there is no reveal to stand on. */
+  reduced: boolean;
   onName: (name: string) => void;
   onPublish: (visibility: "public" | "unlisted") => Promise<string | null>;
   onVisibility: (visibility: "public" | "unlisted") => Promise<string | null>;
   onDelete: () => Promise<string | null>;
   onReplay: () => void;
 }
+
+type FinaleProps = SceneProps & FinaleExtra;
 
 const REEL = 17;
 /** Ground for the line-up. Every character reads against it, the ghost included. */
@@ -337,3 +342,13 @@ function VisitorSide({ live, name, data, onReplay }: FinaleProps & { live: LiveR
     </>
   );
 }
+
+const finale0: Take<FinaleExtra> = {
+  color: ({ reveal, reduced }) => (reveal && !reduced ? LINEUP : "#ffffff"),
+  ink: () => INK,
+  hold: () => Infinity,
+  said: () => null,
+  View: Finale,
+};
+
+export const finaleTakes: Takes<FinaleExtra> = [finale0, finale0, finale0];

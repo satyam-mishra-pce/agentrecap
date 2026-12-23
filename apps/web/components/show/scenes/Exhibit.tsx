@@ -3,17 +3,21 @@
 import type { HighlightQuote } from "@agentrecap/shared";
 import { useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
-import { quoteCaption } from "@/lib/show";
-import { note, useScene, type SceneProps } from "../kit";
+import { quoteCaption } from "@/lib/show-late";
+import { groundFor } from "@/lib/cast";
+import { INK, note, useScene, type SceneProps } from "../kit";
+import type { Take, Takes } from "../variants";
+
+export interface ExhibitExtra {
+  quote: HighlightQuote;
+  /** Present while the owner is still deciding whether anyone else gets to see it. */
+  choice?: { kept: boolean; decide: (keep: boolean) => void };
+}
 
 /** The worst thing you said, read back to you. Before publishing, you decide whether anyone else sees it. */
-export function Exhibit({
-  quote,
-  lead,
-  choice,
-}: SceneProps & { quote: HighlightQuote; choice?: { kept: boolean; decide: (keep: boolean) => void } }) {
+export function Exhibit({ data, quote, lead, choice }: SceneProps & ExhibitExtra) {
   const actor = useRef<ActorHandle>(null);
-  const caption = quoteCaption(quote);
+  const caption = quoteCaption(quote, data.mix.exhibit);
   const words = `“${quote.text}”`.split(" ");
   const pace = Math.min(0.13, 2.2 / words.length);
 
@@ -116,3 +120,30 @@ export function Bill({ data, lead }: SceneProps) {
     </section>
   );
 }
+
+const exhibit0: Take<ExhibitExtra> = {
+  color: ({ lead }) => groundFor(lead, ["#ff3b30", "#3350ff"]),
+  ink: () => "#ffffff",
+  hold: ({ choice }) => (choice ? 14 : 7.4),
+  said: ({ data, quote, choice }) => {
+    if (choice) return null;
+    const caption = quoteCaption(quote, data.mix.exhibit);
+    return `"${quote.text}" ${caption.said}. ${caption.ruling}`;
+  },
+  View: Exhibit,
+};
+
+export const exhibitTakes: Takes<ExhibitExtra> = [exhibit0, exhibit0, exhibit0];
+
+const bill0: Take = {
+  color: ({ lead }) => groundFor(lead, ["#8ce0c0", "#ffb4da"]),
+  ink: () => INK,
+  hold: () => 7.4,
+  said: ({ data }) => {
+    const { items, total, note: remark } = data.receipt!;
+    return `${items.map((i) => `${i.name}, ${i.qty}, ${i.price}`).join(". ")}. Total ${total}. ${remark}`;
+  },
+  View: Bill,
+};
+
+export const billTakes: Takes = [bill0, bill0, bill0];

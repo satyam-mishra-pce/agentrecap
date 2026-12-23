@@ -5,6 +5,8 @@ import { createContext, useContext, useEffect, useLayoutEffect, useRef, type Rea
 import type { CastMember } from "@/lib/cast";
 import type { ShowData } from "@/lib/show";
 
+export const INK = "#17110f";
+
 export interface SceneProps {
   data: ShowData;
   /** Whoever is on stage: the neutral Agent before the reveal, the owner's character after. */
@@ -76,6 +78,13 @@ export function loop(clock: SceneClock, frame: (dt: number, time: number) => voi
   return () => cancelAnimationFrame(raf);
 }
 
+/** A short timeline started from inside a frame or a callback. It freezes with the rest and clears up after itself. */
+export function beat(clock: SceneClock): gsap.core.Timeline {
+  const tl = gsap.timeline({ paused: clock.paused, onComplete: () => void clock.timelines.delete(tl) });
+  clock.timelines.add(tl);
+  return tl;
+}
+
 const CAP = 0.675;
 
 /**
@@ -90,6 +99,8 @@ export function Fit({ children, sizer, className = "" }: { children: ReactNode; 
     const el = box.current;
     const ruler = probe.current;
     if (!el || !ruler) return;
+    // Reduced motion gives everything a very short transition, and a ruler in transition lies.
+    ruler.style.transition = "none";
     let live = true;
     const fit = () => {
       if (!live) return;
@@ -114,10 +125,13 @@ export function Fit({ children, sizer, className = "" }: { children: ReactNode; 
     };
     fit();
     void document.fonts.ready.then(fit);
+    // `ready` can come and go before the first letter has asked for its font.
+    document.fonts.addEventListener("loadingdone", fit);
     const watch = new ResizeObserver(fit);
     watch.observe(el);
     return () => {
       live = false;
+      document.fonts.removeEventListener("loadingdone", fit);
       watch.disconnect();
     };
   }, [sizer]);

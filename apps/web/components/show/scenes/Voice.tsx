@@ -4,7 +4,10 @@ import { formatNumber } from "@agentrecap/shared";
 import { useMemo, useRef, type CSSProperties } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
 import { groundFor } from "@/lib/cast";
-import { Words, clamp, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
+import { INK, Words, clamp, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
+import type { Take, Takes } from "../variants";
+import { voice1 } from "./Voice1";
+import { voice2 } from "./Voice2";
 
 const WARM = ["#ffd21f", "#ffb51c", "#ff9a1a", "#ff7f1a"];
 const COOL = ["#8fe3ff", "#6bd0ff", "#4abaff", "#2ba2ff"];
@@ -95,3 +98,13 @@ export function Voice({ data, lead }: SceneProps) {
     </section>
   );
 }
+
+const voice0: Take = {
+  color: ({ lead }) => voiceTones(lead)[0]!,
+  ink: () => INK,
+  hold: () => 7,
+  said: ({ data }) => `${data.voice!.line} ${data.voice!.note}`,
+  View: Voice,
+};
+
+export const voiceTakes: Takes = [voice0, voice1, voice2];

@@ -5,7 +5,9 @@ import gsap from "gsap";
 import { useMemo, useRef, type CSSProperties } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
 import { niceUnit } from "@/lib/show";
-import { clamp, loop, note, useScene, type SceneProps } from "../kit";
+import { groundFor } from "@/lib/cast";
+import { INK, clamp, loop, note, useScene, type SceneProps } from "../kit";
+import type { Take, Takes } from "../variants";
 
 /** Where ball `i` of a tidy heap sits, in ball widths, with the origin at the middle of the base. */
 function heap(count: number): Array<{ x: number; y: number }> {
@@ -119,3 +121,16 @@ export function Manners({ data, lead }: SceneProps) {
     </section>
   );
 }
+
+const manners0: Take = {
+  color: ({ lead }) => groundFor(lead, ["#cdbdff", "#b8f0c8"]),
+  ink: () => INK,
+  hold: () => 8,
+  said: ({ data }) => {
+    const { verdict, polite, curses, note: ruling } = data.manners!;
+    return `The machines have voted. ${verdict}. ${polite} kind words, ${curses} curses. ${ruling}`;
+  },
+  View: Manners,
+};
+
+export const mannersTakes: Takes = [manners0, manners0, manners0];

@@ -3,13 +3,15 @@
 import gsap from "gsap";
 import { useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
-import { possessive } from "@/lib/text";
 import { Fit, useScene, type SceneProps } from "../kit";
+import type { Take, TitleExtra, Takes } from "../variants";
+import { title1 } from "./Title1";
+import { title2 } from "./Title2";
 
 /** Opening shot. If a poster just swallowed the screen, its character is already standing here. */
-export function Title({ data, lead, name, landed }: SceneProps & { landed: boolean }) {
+export function Title({ data, lead, name, landed }: SceneProps & TitleExtra) {
   const actor = useRef<ActorHandle>(null);
-  const who = possessive(name ?? "Somebody");
+  const who = data.hello.who(name);
 
   const root = useScene((tl) => {
     actor.current?.mood(landed ? "rest" : "shut", true);
@@ -40,7 +42,17 @@ export function Title({ data, lead, name, landed }: SceneProps & { landed: boole
       <div className="star">
         <Actor ref={actor} member={lead} />
       </div>
-      <p className="title__bubble">We need to talk.</p>
+      <p className="title__bubble">{data.hello.bubble}</p>
     </section>
   );
 }
+
+const title0: Take<TitleExtra> = {
+  color: ({ lead, landed }) => landed?.bg ?? lead.paper[0]![0],
+  ink: ({ lead, landed }) => landed?.ink ?? lead.paper[0]![1],
+  hold: () => 5.2,
+  said: ({ data, name }) => `${data.hello.who(name)} ${data.year}. ${data.hello.bubble}`,
+  View: Title,
+};
+
+export const titleTakes: Takes<TitleExtra> = [title0, title1, title2];

@@ -2,21 +2,12 @@
 
 import { useMemo, useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
-import { AGENT, type CastMember } from "@/lib/cast";
-import { Fit, Words, clamp, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
-
-function headOf(color: string, id: string): CastMember {
-  return {
-    ...AGENT,
-    id,
-    body: `<circle cx="120" cy="120" r="118" fill="${color}"/>`,
-    skin: color,
-    eyes: [
-      { x: 80, y: 98, r: 32 },
-      { x: 160, y: 98, r: 32 },
-    ],
-  };
-}
+import { groundFor } from "@/lib/cast";
+import { Fit, INK, Words, clamp, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
+import { headOf } from "../heads";
+import type { Take, Takes } from "../variants";
+import { affair1 } from "./Affair1";
+import { affair2 } from "./Affair2";
 
 interface Body {
   x: number;
@@ -201,3 +192,13 @@ export function Affair({ data, lead }: SceneProps) {
     </section>
   );
 }
+
+const affair0: Take = {
+  color: ({ lead }) => groundFor(lead, ["#ff9ad2", "#8fe3ff"]),
+  ink: () => INK,
+  hold: ({ data }) => (data.affair!.hops > 6 ? 8.6 : 7.4),
+  said: ({ data }) => `${data.affair!.line} ${data.affair!.note}`,
+  View: Affair,
+};
+
+export const affairTakes: Takes = [affair0, affair1, affair2];

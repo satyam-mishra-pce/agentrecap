@@ -1,0 +1,1483 @@
+/* Second and third takes: title, intake, damage, affair, voice, trust. */
+
+/* Title 1: the stand-off --------------------------------------------------- */
+
+.title1__drift,
+.title1__lens {
+  position: absolute;
+  inset: 0;
+}
+
+.title1 .star svg {
+  position: absolute;
+  inset: 0;
+}
+
+.title1 text {
+  font-family: var(--font-anybody), sans-serif;
+  font-weight: 900;
+  font-stretch: 78%;
+  letter-spacing: -0.03em;
+  text-anchor: middle;
+}
+
+.title1__dated [data-pupil] circle,
+.title1__dated,
+.title1[data-stare] .title1__plain {
+  visibility: hidden;
+}
+
+.title1[data-stare] .title1__dated {
+  visibility: visible;
+}
+
+.title1__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  padding: 0 calc(var(--edge) * 1.4);
+  background: var(--ground);
+}
+
+.title1__bar--top {
+  top: 0;
+  height: calc(var(--top) + 19.5dvh);
+  align-items: flex-end;
+  /* Room for a tail on the last letter. */
+  padding-bottom: 5dvh;
+}
+
+.title1__bar--bottom {
+  bottom: 0;
+  height: 21dvh;
+  align-items: center;
+  text-align: center;
+}
+
+.title1__who {
+  --fit: 14dvh;
+}
+
+/* Title 2: moving into the zero -------------------------------------------- */
+
+.title2__who {
+  --fit: 11dvh;
+  position: absolute;
+  top: var(--top);
+  left: calc(var(--edge) * 1.4);
+  width: calc(100% - var(--edge) * 2.8);
+}
+
+.title2__grid {
+  position: absolute;
+  inset: calc(var(--top) + 15.5dvh) calc(var(--edge) * 1.4) calc(var(--edge) * 1.4);
+}
+
+.title2__cell {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 50%;
+}
+
+.title2__rise {
+  height: 100%;
+}
+
+.title2__cell .fit {
+  --fit: 100%;
+}
+
+.title2__zero {
+  --rim: clamp(22px, 5vw, 80px);
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border: var(--rim) solid currentColor;
+  border-radius: calc(var(--rim) * 2.2);
+}
+
+.title2__tenant {
+  position: absolute;
+  left: 50%;
+  bottom: -5%;
+  width: min(100%, 44dvh);
+  aspect-ratio: 1;
+  margin-left: calc(min(100%, 44dvh) / -2);
+}
+
+.title2__tenant svg {
+  width: 100%;
+  height: 100%;
+}
+
+.title2__note {
+  position: absolute;
+  z-index: 2;
+  right: 6vw;
+  bottom: 8dvh;
+  width: 7.4em;
+  padding: 0.9em 0.8em 1.1em;
+  background: #fff;
+  color: var(--ink);
+  font-size: clamp(1.35rem, 2.3vw, 2.3rem);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+@media (max-aspect-ratio: 19/20) {
+  .title1__bar--top {
+    height: calc(var(--top) + 15dvh);
+  }
+
+  .title1__who {
+    --fit: 11dvh;
+  }
+}
+
+/* Intake 1: security -------------------------------------------------------- */
+
+.xray {
+  --floor: 21dvh;
+  --pane: min(46dvh, 34vw);
+}
+
+.xray__rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--floor) - 5dvh);
+  height: 5dvh;
+  background: radial-gradient(circle at 50% 50%, #a6efc4 0 0.8dvh, transparent 0.85dvh) 50% 50% / 5.6dvh 100% repeat-x, var(--ink);
+}
+
+.xray__belt {
+  position: absolute;
+  left: 0;
+  bottom: var(--floor);
+  display: flex;
+  align-items: flex-end;
+  gap: calc(var(--pane) * 0.24);
+  width: max-content;
+}
+
+.bag__body {
+  position: relative;
+  min-width: calc(var(--pane) * 0.86);
+  padding: calc(var(--pane) * 0.3) 0.36em 0.32em;
+  border-radius: 0.3em;
+  background: var(--shell);
+  color: var(--on-shell);
+  font-size: calc(var(--pane) * 0.24);
+  transform-origin: 50% 100%;
+}
+
+.bag__grip {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 1em;
+  height: 0.3em;
+  margin-left: -0.5em;
+  border: 0.09em solid var(--shell);
+  border-bottom: 0;
+  border-radius: 0.16em 0.16em 0 0;
+}
+
+.bag b {
+  display: block;
+  font-weight: 900;
+  font-stretch: 92%;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.bag span {
+  display: block;
+  font-size: 0.32em;
+  font-weight: 800;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.xray__agent {
+  --size: 34dvh;
+  position: absolute;
+  left: calc(50% - var(--size) / 2);
+  bottom: calc(var(--floor) + var(--pane) * 0.88);
+  width: var(--size);
+  height: var(--size);
+}
+
+.xray__machine {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--floor) - 9dvh);
+  width: calc(var(--pane) * 1.42);
+  height: calc(var(--pane) + 13dvh);
+  margin-left: calc(var(--pane) * -0.71);
+  border-radius: 4.5dvh;
+  background: #ff5f3c;
+}
+
+.xray__lamp {
+  position: absolute;
+  top: 1.5dvh;
+  right: 3.4dvh;
+  width: 2dvh;
+  height: 2dvh;
+  border-radius: 50%;
+  background: #ffd9a0;
+}
+
+.xray__window {
+  --glass: #101a5c;
+  --ray: #7df3ff;
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 9dvh;
+  height: calc(var(--pane) - 1dvh);
+  overflow: hidden;
+  border-radius: 2.4dvh;
+  background: var(--glass);
+}
+
+.xray__window .xray__belt {
+  bottom: 0;
+}
+
+.xray__window .bag__body {
+  background: color-mix(in srgb, var(--ray) 14%, transparent);
+  color: var(--ray);
+  box-shadow: inset 0 0 0 0.05em var(--ray);
+}
+
+.xray__window .bag__grip {
+  border-color: var(--ray);
+}
+
+.xray__window .bag svg {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--pane) * 0.03);
+  width: calc(var(--pane) * 0.27);
+  height: calc(var(--pane) * 0.27);
+  margin-left: calc(var(--pane) * -0.135);
+  opacity: 0.75;
+  fill: none;
+  stroke: var(--ray);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.xray__scan {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  background: var(--ray);
+}
+
+.xray__say,
+.load__say {
+  position: absolute;
+  z-index: 3;
+  padding: 0.5em 0.75em 0.58em;
+  border-radius: 0.5em;
+  background: #fff;
+  color: var(--ink);
+  font-size: clamp(1.35rem, 2.6vw, 2.7rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.xray__say {
+  left: calc(50% + 15dvh);
+  bottom: calc(var(--floor) + var(--pane) * 0.88 + 19dvh);
+  transform-origin: 0 100%;
+}
+
+/* Intake 2: the load -------------------------------------------------------- */
+
+.load {
+  --body: 36dvh;
+  --slab: min(19dvh, calc((100dvh - var(--top) - 22dvh) / var(--rows)));
+}
+
+.load__lift {
+  position: absolute;
+  inset: 0;
+}
+
+.load__agent {
+  position: absolute;
+  left: calc(50% - var(--body) / 2);
+  bottom: 2.4dvh;
+  width: var(--body);
+  height: var(--body);
+}
+
+.load__stack {
+  position: absolute;
+  left: 50%;
+  bottom: calc(2.4dvh + var(--body) * 0.85);
+  width: min(90vw, 1060px);
+  margin-left: calc(min(90vw, 1060px) / -2);
+}
+
+.slab {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--slab);
+}
+
+.slab__sway {
+  height: 100%;
+  padding: calc(var(--slab) * 0.17) 0.9em;
+  border-radius: calc(var(--slab) * 0.16);
+  transform-origin: 50% 100%;
+}
+
+.slab .fit {
+  --fit: 100%;
+}
+
+.load__say {
+  left: calc(50% + var(--body) * 1.02);
+  bottom: 2.6dvh;
+  background: var(--ink);
+  color: #fff;
+  transform-origin: 0 60%;
+}
+
+@media (max-aspect-ratio: 19/20) {
+  .xray {
+    --floor: 26dvh;
+    --pane: min(30dvh, 62vw);
+  }
+
+  .bag__body {
+    font-size: calc(var(--pane) * 0.25);
+  }
+
+  .xray__agent {
+    --size: 24dvh;
+  }
+
+  .xray__say {
+    left: auto;
+    right: 5vw;
+    bottom: calc(var(--floor) + var(--pane) * 0.88 + 23dvh);
+  }
+
+  .load {
+    --body: 24dvh;
+    --slab: min(13dvh, calc((100dvh - var(--top) - 27dvh) / var(--rows)));
+  }
+
+  .load__say {
+    left: auto;
+    right: 5vw;
+    bottom: auto;
+    top: calc(var(--top) + 0.6dvh);
+    transform-origin: 50% 100%;
+  }
+}
+
+/* Damage 1: the fire --------------------------------------------------------- */
+
+.blaze__value {
+  --fit: 25dvh;
+  position: absolute;
+  left: calc(var(--edge) * 1.4);
+  bottom: 13dvh;
+  width: 62vw;
+  color: var(--ink);
+}
+
+.blaze__label {
+  position: absolute;
+  left: calc(var(--edge) * 1.4);
+  bottom: 5dvh;
+}
+
+.blaze__lead {
+  --size: 46dvh;
+  position: absolute;
+  right: 3vw;
+  bottom: -5dvh;
+  width: var(--size);
+  height: var(--size);
+  transform-origin: 50% 100%;
+}
+
+.blaze__stick {
+  position: absolute;
+  right: 50%;
+  top: 62%;
+  height: 1.1dvh;
+  border-radius: 1dvh;
+  background: #5a2a06;
+  transform-origin: 100% 50%;
+}
+
+.blaze__lead svg {
+  position: relative;
+}
+
+.blaze__mallow {
+  position: absolute;
+  left: -2dvh;
+  top: 50%;
+  width: 8dvh;
+  height: 6.6dvh;
+  margin-top: -3.3dvh;
+  border-radius: 2dvh;
+  background: #fff;
+}
+
+/* Damage 2: the hole --------------------------------------------------------- */
+
+.shaft__world {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+.shaft__band {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+.shaft__edge {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  width: 100%;
+  height: 5dvh;
+  margin-bottom: -1px;
+}
+
+.shaft__mark {
+  position: absolute;
+  right: 0;
+  top: 0;
+  padding: 0 var(--edge) 0.12em 0.5em;
+  border-bottom: 0.1em solid;
+  font-size: clamp(2rem, 4.6vw, 4.8rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.shaft__find {
+  position: absolute;
+  color: #fff;
+  opacity: 0.16;
+  font-size: 24dvh;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.shaft__beam {
+  position: absolute;
+  left: calc(var(--seat) - 34dvh);
+  top: -20dvh;
+  width: 68dvh;
+  height: 114dvh;
+  background: rgb(255 255 255 / 0.1);
+  clip-path: polygon(41% 0, 59% 0, 100% 100%, 0 100%);
+  transform-origin: 50% 0;
+}
+
+.shaft {
+  --seat: 73vw;
+  --body: 40dvh;
+}
+
+.shaft__pool {
+  position: absolute;
+  left: calc(var(--seat) - 34dvh);
+  bottom: 1dvh;
+  width: 68dvh;
+  height: 11dvh;
+  border-radius: 50%;
+  background: var(--pool);
+}
+
+.shaft__lead {
+  position: absolute;
+  left: calc(var(--seat) - var(--body) / 2);
+  bottom: 2dvh;
+  width: var(--body);
+  height: var(--body);
+}
+
+.shaft__puff {
+  position: absolute;
+  left: var(--seat);
+  bottom: 4dvh;
+  width: 7dvh;
+  height: 7dvh;
+  margin: 0 0 0 -3.5dvh;
+  border-radius: 50%;
+  background: var(--pool);
+}
+
+.shaft__value {
+  --fit: 27dvh;
+  position: absolute;
+  top: var(--top);
+  left: calc(var(--edge) * 1.4);
+  width: calc(100% - var(--edge) * 2.8);
+}
+
+.shaft__copy {
+  position: absolute;
+  left: calc(var(--edge) * 1.4);
+  top: calc(var(--top) + 31dvh);
+  width: 46vw;
+}
+
+.shaft__line {
+  margin-top: 0.45em;
+}
+
+@media (max-aspect-ratio: 19/20) {
+  .blaze__value {
+    --fit: 15dvh;
+    width: calc(100% - var(--edge) * 2.8);
+    bottom: 33dvh;
+  }
+
+  .blaze__label {
+    bottom: 28dvh;
+  }
+
+  .blaze__lead {
+    --size: 28dvh;
+    right: 2vw;
+    bottom: -3dvh;
+  }
+
+  .shaft {
+    --seat: 50vw;
+    --body: 32dvh;
+  }
+
+  .shaft__value {
+    --fit: 17dvh;
+  }
+
+  .shaft__copy {
+    top: calc(var(--top) + 20dvh);
+    width: calc(100% - var(--edge) * 2.8);
+  }
+}
+
+.shaft__shake {
+  position: absolute;
+  inset: 0;
+}
+
+/* Affair 1: caught on camera --------------------------------------------------- */
+
+.snaps__spread {
+  position: absolute;
+  inset: var(--top) calc(var(--edge) * 1.4) 31dvh;
+}
+
+.shot {
+  position: absolute;
+  inset: 0 calc(100% - var(--main)) 0 0;
+}
+
+.shot[data-side] {
+  inset: var(--from) 0 auto calc(var(--main) + 10px);
+  height: calc(var(--size) - 10px);
+}
+
+.shot[data-side]:last-of-type {
+  height: var(--size);
+}
+
+.shot__photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--tone) 34%, #fff);
+  container-type: size;
+}
+
+.shot__face {
+  --face: max(112cqh, 62cqw);
+  position: absolute;
+  left: 44%;
+  top: min(26cqh, 68cqh - var(--face) * 0.4);
+  width: var(--face);
+  aspect-ratio: 1;
+  margin-left: calc(var(--face) / -2);
+  transform-origin: 50% 70%;
+}
+
+.shot[data-side] .shot__face {
+  --face: max(100cqh, 40cqw);
+  left: 60%;
+  /* However thin the strip, the eyes are in it. */
+  top: calc(56cqh - var(--face) * 0.4);
+}
+
+.shot__face svg,
+.snaps__you svg {
+  width: 100%;
+  height: 100%;
+}
+
+.shot__name {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0.3em 0.5em 0.36em;
+  background: var(--ink);
+  color: #fff;
+  font-size: clamp(1rem, 1.9vw, 1.9rem);
+  font-weight: 900;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.shot[data-side] .shot__name {
+  font-size: clamp(0.9rem, 1.35vw, 1.35rem);
+}
+
+.shot__name b {
+  margin-left: 0.3em;
+  color: #ffe94a;
+}
+
+.shot__flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+}
+
+.snaps__you {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  visibility: hidden;
+  /* Cut out with scissors. */
+  filter: drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff);
+}
+
+.snaps__tally {
+  position: absolute;
+  z-index: 3;
+  right: 1.5vw;
+  top: -2.4dvh;
+  min-width: 2.3em;
+  padding: 0.62em 0.4em;
+  border-radius: 50%;
+  background: #ff2f4e;
+  color: #fff;
+  font-size: clamp(1.7rem, 3.7vw, 3.8rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-align: center;
+}
+
+.snaps__copy {
+  position: absolute;
+  left: calc(var(--edge) * 1.4);
+  right: calc(var(--edge) * 1.4);
+  top: 72.5dvh;
+}
+
+.snaps__copy .note {
+  max-width: none;
+}
+
+/* Affair 2: the group chat ----------------------------------------------------- */
+
+.chat__copy {
+  left: 58vw;
+}
+
+.chat__phone {
+  position: absolute;
+  inset: var(--top) 48vw 0 calc(var(--edge) * 1.4);
+}
+
+.thread__buzz {
+  position: absolute;
+  inset: auto 0 4.5dvh;
+}
+
+.thread {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(1.1rem, 4.3dvh, 2.9rem);
+}
+
+.thread[data-long] {
+  font-size: clamp(1rem, 3.5dvh, 2.3rem);
+}
+
+.msg {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.55em;
+  margin-top: 0.5em;
+}
+
+.msg--mine {
+  justify-content: flex-end;
+}
+
+.msg__avatar {
+  flex: none;
+  width: 2.75em;
+  height: 2.75em;
+}
+
+.msg__bubble {
+  padding: 0.5em 0.85em 0.62em;
+  border-radius: 1.05em 1.05em 1.05em 0.22em;
+  background: var(--tone);
+  color: var(--on);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  transform-origin: 0 100%;
+}
+
+.msg__bubble span {
+  display: block;
+  margin-bottom: 0.1em;
+  font-size: 0.62em;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.msg__dots {
+  display: flex;
+  gap: 0.36em;
+  padding: 0.95em 1.05em;
+  border-radius: 1.05em 1.05em 0.22em 1.05em;
+  background: #fff;
+  transform-origin: 100% 100%;
+}
+
+.msg__dots i {
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.chat__you {
+  --size: 46dvh;
+  position: absolute;
+  right: 7vw;
+  bottom: -7dvh;
+  width: var(--size);
+  height: var(--size);
+}
+
+@media (max-aspect-ratio: 19/20) {
+  .snaps__spread {
+    bottom: 30dvh;
+  }
+
+  .shot {
+    inset: 0 0 calc(100% - var(--main));
+  }
+
+  .shot[data-side],
+  .shot[data-side]:last-of-type {
+    inset: calc(var(--main) + 8px) auto 0 var(--from);
+    width: calc(var(--size) - 8px);
+    height: auto;
+  }
+
+  .shot[data-side]:last-of-type {
+    width: var(--size);
+  }
+
+  .shot[data-side] .shot__name {
+    font-size: clamp(0.78rem, 3.2vw, 1rem);
+    white-space: normal;
+  }
+
+  .shot[data-side] .shot__name b {
+    display: block;
+    margin: 0.1em 0 0;
+  }
+
+  .shot[data-side] .shot__face {
+    --face: max(64cqh, 100cqw);
+    left: 50%;
+    top: calc(66cqh - var(--face) * 0.4);
+  }
+
+  .snaps__copy {
+    top: 73dvh;
+  }
+
+  .chat__copy {
+    left: calc(var(--edge) * 1.4);
+  }
+
+  .chat__phone {
+    right: calc(var(--edge) * 1.4);
+  }
+
+  .thread,
+  .thread[data-long] {
+    font-size: clamp(0.95rem, 2.35dvh, 1.5rem);
+  }
+
+  .thread[data-long] {
+    font-size: clamp(0.85rem, 1.9dvh, 1.2rem);
+  }
+
+  .thread__buzz {
+    bottom: 13dvh;
+  }
+
+  .chat__you {
+    --size: 19dvh;
+    right: 4vw;
+    bottom: -5dvh;
+  }
+}
+
+/* Voice 1: the broken record ----------------------------------------------------- */
+
+.vinyl {
+  --disc: min(128dvh, 82vw);
+  --cx: 75vw;
+  --cy: 74dvh;
+}
+
+.vinyl__slide {
+  position: absolute;
+  inset: 0;
+  transform-origin: var(--cx) var(--cy);
+}
+
+.vinyl__disc {
+  position: absolute;
+  left: calc(var(--cx) - var(--disc) / 2);
+  top: calc(var(--cy) - var(--disc) / 2);
+  width: var(--disc);
+  height: var(--disc);
+  will-change: transform;
+}
+
+.vinyl__disc svg,
+.vinyl__lead svg {
+  width: 100%;
+  height: 100%;
+}
+
+.vinyl__disc text {
+  font-weight: 900;
+  font-stretch: 92%;
+}
+
+.vinyl__lead {
+  position: absolute;
+  left: var(--cx);
+  top: var(--cy);
+  width: calc(var(--disc) * 0.3);
+  height: calc(var(--disc) * 0.3);
+  transform: translate(-50%, -50%);
+}
+
+.vinyl__pop {
+  width: 100%;
+  height: 100%;
+}
+
+.vinyl__arm {
+  position: absolute;
+  right: 3vw;
+  top: 13dvh;
+  width: 20dvh;
+  height: 70dvh;
+  transform-origin: 75% 8.6%;
+  filter: drop-shadow(-6px 8px 0 rgb(23 17 15 / 0.28));
+}
+
+.vinyl__arm svg {
+  width: 100%;
+  height: 100%;
+}
+
+.vinyl__copy {
+  right: auto;
+  width: 32vw;
+}
+
+.vinyl__line {
+  margin-top: 0.5em;
+}
+
+/* Voice 2: the eye test ------------------------------------------------------------ */
+
+.chart__card {
+  position: absolute;
+  right: 5vw;
+  top: calc(var(--top) + 1dvh);
+  bottom: 5dvh;
+  width: 47vw;
+  color: var(--ink);
+}
+
+.chart__card::before {
+  /* The string it hangs from. */
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 6px;
+  height: 60dvh;
+  margin-left: -3px;
+  background: var(--ink);
+}
+
+.chart__paper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 2dvh;
+  background: #fff;
+}
+
+.chart__sheet {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3.4dvh;
+  padding: 6.4dvh 2.6vw 6dvh;
+  background: #fff;
+}
+
+.chart__sheet--far {
+  filter: blur(1.7dvh);
+}
+
+.chart__sheet--near {
+  filter: blur(0.7dvh);
+}
+
+.chart__card[data-focus="0"] :is(.chart__sheet--near, .chart__sheet--clear),
+.chart__card[data-focus="1"] :is(.chart__sheet--far, .chart__sheet--clear),
+.chart__card[data-focus="2"] :is(.chart__sheet--far, .chart__sheet--near) {
+  visibility: hidden;
+}
+
+.chart__sheet--sharp {
+  /* Same as ZOOM in the scene. */
+  scale: 1.45;
+}
+
+.chart__row {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 1vw;
+}
+
+.chart__row:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2.1dvh;
+  height: 0.8dvh;
+  background: #12b886;
+}
+
+.chart__row:nth-child(even)::after {
+  background: #ff3b30;
+}
+
+.chart__row .fit {
+  --fit: 100%;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.chart__row > span:last-child {
+  align-self: flex-end;
+  width: 3.3em;
+  font-size: clamp(1.05rem, 2vw, 2.1rem);
+  font-weight: 900;
+  line-height: 0.8;
+  text-align: right;
+}
+
+.chart__lens {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 33dvh;
+  height: 33dvh;
+  border: 1.5dvh solid var(--ink);
+  border-radius: 50%;
+}
+
+.chart__lens i {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 3.4dvh;
+  height: 18dvh;
+  margin: 1dvh 0 0 -1.7dvh;
+  /* Held from the lower right. */
+  rotate: -48deg;
+  transform-origin: 50% -16dvh;
+  border-radius: 1.7dvh;
+  background: var(--ink);
+}
+
+.chart__copy {
+  position: absolute;
+  left: calc(var(--edge) * 1.4);
+  top: calc(var(--top) + 1dvh);
+  width: 40vw;
+}
+
+.chart__line {
+  margin-top: 0.4em;
+}
+
+.chart__lead {
+  --size: 44dvh;
+  position: absolute;
+  left: 9vw;
+  bottom: -6dvh;
+  width: var(--size);
+  height: var(--size);
+}
+
+@media (max-aspect-ratio: 19/20) {
+  .vinyl {
+    --disc: min(150vw, 82dvh);
+    --cx: 50vw;
+    --cy: 71dvh;
+  }
+
+  .vinyl__copy {
+    width: auto;
+    right: calc(var(--edge) * 1.4);
+  }
+
+  .vinyl__arm {
+    right: -1vw;
+    top: 38dvh;
+    width: 11dvh;
+    height: 38dvh;
+  }
+
+  .chart__card {
+    left: calc(var(--edge) * 1.4);
+    right: calc(var(--edge) * 1.4);
+    bottom: 42dvh;
+    width: auto;
+  }
+
+  .chart__sheet {
+    gap: 2.4dvh;
+    padding: 4dvh 4vw 3.6dvh;
+  }
+
+  .chart__row:not(:last-child)::after {
+    bottom: -1.5dvh;
+    height: 0.6dvh;
+  }
+
+  .chart__lens {
+    width: 18dvh;
+    height: 18dvh;
+    border-width: 1dvh;
+  }
+
+  .chart__lens i {
+    width: 2.2dvh;
+    height: 9dvh;
+    margin-left: -1.1dvh;
+    transform-origin: 50% -9dvh;
+  }
+
+  .chart__copy {
+    top: 61dvh;
+    width: auto;
+    right: calc(var(--edge) * 1.4);
+  }
+
+  .chart__lead {
+    --size: 20dvh;
+    left: auto;
+    right: 4vw;
+    bottom: -4dvh;
+  }
+}
+
+/* Trust 1: yes to all -------------------------------------------------------------- */
+
+.allow__window {
+  position: absolute;
+  left: 50%;
+  top: 28dvh;
+  width: min(86vw, 860px);
+  margin-left: calc(min(86vw, 860px) / -2);
+  color: var(--ink);
+}
+
+.allow__perch {
+  height: 17dvh;
+  margin-top: -16.8dvh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+.allow__lead {
+  flex: none;
+  width: 25dvh;
+  height: 25dvh;
+  filter: drop-shadow(5px 0 0 var(--ground)) drop-shadow(-5px 0 0 var(--ground)) drop-shadow(0 -5px 0 var(--ground));
+}
+
+.allow__sheet {
+  position: relative;
+  overflow: hidden;
+  border: 6px solid var(--ink);
+  border-radius: 30px;
+  background: #fff;
+}
+
+.allow__bar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 1.7dvh 22px;
+  border-bottom: 6px solid var(--ink);
+  background: #ffd21f;
+  font-size: clamp(1rem, 1.5vw, 1.4rem);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.allow__bar i {
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.allow__bar span {
+  margin-left: 0.5em;
+}
+
+.allow__value {
+  --fit: 21dvh;
+  width: auto;
+  /* Commas hang below the line. */
+  margin: 3.4dvh clamp(18px, 2.6vw, 38px) 5.6dvh;
+}
+
+.allow__line {
+  display: block;
+  margin: 0 clamp(18px, 2.6vw, 38px);
+}
+
+.allow__foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0.8dvh clamp(18px, 2.6vw, 38px) 2.6dvh;
+}
+
+.allow__foot .note {
+  margin-top: 0;
+}
+
+.allow__keys {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 1.1em;
+  font-size: clamp(1.1rem, 1.8vw, 1.7rem);
+  font-weight: 900;
+}
+
+.allow__keys span {
+  opacity: 0.45;
+}
+
+.allow__yes {
+  padding: 0.5em 1.3em 0.58em;
+  border-radius: 0.7em;
+  background: var(--ink);
+  color: #fff;
+}
+
+/* Trust 2: the leash ---------------------------------------------------------------- */
+
+.leash {
+  --road: 17dvh;
+  --dim: color-mix(in srgb, var(--ground) 80%, #a03000);
+}
+
+.leash__copy {
+  position: absolute;
+  top: var(--top);
+  left: calc(var(--edge) * 1.4);
+  right: calc(var(--edge) * 1.4);
+}
+
+.leash__value {
+  --fit: 25dvh;
+  margin-bottom: 6.4dvh;
+}
+
+.leash__line {
+  display: block;
+}
+
+.leash__copy .note {
+  margin-top: 0.4em;
+}
+
+.leash__strip {
+  position: absolute;
+  left: 0;
+  display: flex;
+  will-change: transform;
+}
+
+.leash__strip svg {
+  display: block;
+  width: max(100vw, 1000px);
+  height: 100%;
+}
+
+.leash__strip--hills {
+  bottom: var(--road);
+  height: 25dvh;
+  fill: color-mix(in srgb, var(--ground) 90%, #a03000);
+}
+
+.leash__strip--posts {
+  bottom: var(--road);
+  height: 15dvh;
+  fill: var(--dim);
+}
+
+.leash__road {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--road);
+  background: var(--ink);
+}
+
+.leash__strip--dashes {
+  bottom: calc(var(--road) * 0.36);
+  height: 1.6dvh;
+  fill: #fff;
+}
+
+.leash__rope {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.leash__you,
+.leash__dog {
+  position: absolute;
+  bottom: calc(var(--road) - 2.4dvh);
+  width: var(--size);
+  height: var(--size);
+  transform-origin: 50% 90%;
+}
+
+.leash__you {
+  --size: 31dvh;
+  left: 9vw;
+}
+
+.leash__dog {
+  --size: 35dvh;
+  right: 8vw;
+}
+
+.leash__dog svg {
+  position: relative;
+}
+
+.leash__leg {
+  position: absolute;
+  top: 74%;
+  width: 9%;
+  height: 25%;
+  border-radius: 99px;
+  background: var(--ink);
+  transform-origin: 50% 12%;
+}
+
+.leash__tail {
+  position: absolute;
+  left: 1%;
+  top: 12%;
+  width: 8%;
+  height: 26%;
+  background: #5cf08c;
+  box-shadow: 0 0 0 0.7dvh var(--ink);
+  transform-origin: 50% 100%;
+}
+
+.leash__tongue {
+  position: absolute;
+  left: 54%;
+  top: 68%;
+  width: 9%;
+  height: 24%;
+  border-radius: 0 0 99px 99px;
+  background: #ff5a7a;
+  transform-origin: 50% 0;
+}
+
+.leash__puff {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 6dvh;
+  height: 6dvh;
+  border-radius: 50%;
+  background: #fff;
+}
+
+@media (max-aspect-ratio: 19/20) {
+  .allow__window {
+    top: 30dvh;
+  }
+
+  .allow__value {
+    --fit: 14dvh;
+  }
+
+  .allow__foot {
+    flex-wrap: wrap;
+  }
+
+  .allow__keys {
+    margin-left: auto;
+  }
+
+  .leash {
+    --road: 18dvh;
+  }
+
+  .leash__strip--hills {
+    height: 31dvh;
+  }
+
+  .leash__value {
+    --fit: 17dvh;
+  }
+
+  .leash__you {
+    --size: min(22dvh, 35vw);
+    left: 2vw;
+  }
+
+  .leash__dog {
+    --size: min(25dvh, 43vw);
+    right: 3vw;
+  }
+}
+
+/* A phone on its side ---------------------------------------------------------------- */
+
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .vinyl__cue,
+  .chart__cue {
+    margin-top: 0.5em;
+  }
+
+  .thread[data-long] {
+    font-size: 3.2dvh;
+  }
+
+  .thread__buzz {
+    bottom: 2dvh;
+  }
+
+  .chart__lead {
+    --size: 34dvh;
+    left: 25vw;
+  }
+
+  .xray__say {
+    bottom: calc(var(--floor) + var(--pane) * 0.88 + 5dvh);
+  }
+
+  .load__stack {
+    width: 580px;
+    margin-left: -290px;
+  }
+
+  .allow__value {
+    --fit: 18dvh;
+    margin-bottom: 7dvh;
+  }
+
+  .load .intake__foot {
+    padding-left: calc(var(--edge) * 1.4);
+    text-align: left;
+  }
+
+  .leash {
+    --road: 14dvh;
+  }
+
+  .leash__value {
+    --fit: 19dvh;
+    margin-bottom: 7dvh;
+  }
+
+  /* Clear of the words, which end before the middle. */
+  .leash__you {
+    --size: 29dvh;
+    left: 46vw;
+  }
+
+  .leash__dog {
+    --size: 31dvh;
+  }
+}
