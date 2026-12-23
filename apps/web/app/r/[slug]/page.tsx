@@ -49,6 +49,8 @@ export default async function RecapPage({ params }: { params: Promise<{ slug: st
     <Show
       payload={recap.payload}
       name={recap.display.displayName}
+      links={recap.display.promoLinks}
+      verified={recap.display.githubVerified}
       live={{ slug, url: `${getAppOrigin()}/r/${slug}`, visibility: recap.visibility }}
     />
   );

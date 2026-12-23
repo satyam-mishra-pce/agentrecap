@@ -1060,6 +1060,53 @@
   text-underline-offset: 4px;
 }
 
+/* One to a line, except on a phone on its side, where there is no height for it. */
+@media (min-height: 481px) {
+  .finale__small--stack {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.finale__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.finale__socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 0;
+  overflow-wrap: anywhere;
+}
+
+.finale__socials a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.finale__socials svg {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.check {
+  display: inline-block;
+  width: 1.05em;
+  height: 1.05em;
+  margin-left: 0.25em;
+  vertical-align: -0.16em;
+}
+
 .finale__small > *:hover {
   font-stretch: 110%;
 }
@@ -1368,6 +1415,22 @@
   /* Whatever the buttons and the top bar leave over. */
   .finale__card {
     --w: max(170px, min(80vw, (100dvh - 372px) * 0.8));
+  }
+
+  /* Published, the options are a list and there may be links, so the poster gives up some height. */
+  .finale:has(.finale__small--stack) .finale__card {
+    --w: max(170px, min(80vw, (100dvh - 530px) * 0.8));
+  }
+
+  .finale__small--stack {
+    align-items: center;
+    gap: 0;
+  }
+
+  .finale__socials {
+    justify-content: center;
+    margin-top: 8px;
+    font-size: 15px;
   }
 
   .finale__side {

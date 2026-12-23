@@ -1,6 +1,6 @@
 "use client";
 
-import { buildShareTweet, type RecapPayloadV1 } from "@agentrecap/shared";
+import { buildShareTweet, type PromoLink, type RecapPayloadV1 } from "@agentrecap/shared";
 import gsap from "gsap";
 import { useEffect, useLayoutEffect, useRef, useState, type ComponentType, type CSSProperties, type FormEvent, type RefObject } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
@@ -23,6 +23,10 @@ export interface LiveRecap {
 export interface FinaleExtra {
   payload: RecapPayloadV1;
   live: LiveRecap | null;
+  /** Where else to find them, as given when publishing. */
+  links: PromoLink[];
+  /** They signed in with GitHub, so the name gets a blue check. */
+  verified: boolean;
   /** The character is still a secret, so reveal it. */
   reveal: boolean;
   /** Fewer moves were asked for, so there is no reveal to stand on. */
@@ -104,7 +108,12 @@ export function FinaleStage({ staging, ...props }: FinaleProps & { staging: Stag
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [live]);
 
-  const signature = `${name ? possessive(name) : live ? "Somebody's" : "Your"} ${data.year}`;
+  const signature = (
+    <>
+      {`${name ? possessive(name) : live ? "Somebody's" : "Your"} ${data.year}`}
+      {live && props.verified ? <BlueCheck /> : null}
+    </>
+  );
 
   return (
     <section ref={root} className={staging.className}>
@@ -131,6 +140,48 @@ export function FinaleStage({ staging, ...props }: FinaleProps & { staging: Stag
         </div>
       ) : null}
     </section>
+  );
+}
+
+function BlueCheck() {
+  return (
+    <svg className="check" viewBox="0 0 24 24" role="img" aria-label="Verified on GitHub">
+      <path fill="#1d9bf0" d="M12 1l2.900 2.200 3.600-.300 1 3.500 3.100 1.900L21.300 12l1.300 3.700-3.100 1.900-1 3.500-3.600-.300L12 23l-2.900-2.200-3.600.300-1-3.500-3.100-1.900L2.700 12 1.400 8.300l3.100-1.900 1-3.500 3.600.300z" />
+      <path fill="none" stroke="#fff" strokeWidth="2.600" strokeLinecap="round" strokeLinejoin="round" d="M7.500 12.300l3 3 6-6.300" />
+    </svg>
+  );
+}
+
+const SOCIALS: Record<PromoLink["platform"], { label: string; icon: string }> = {
+  x: { label: "X", icon: "M18.901 1.153h3.680l-8.040 9.190L24 22.846h-7.406l-5.800-7.584-6.638 7.584H.474l8.600-9.830L0 1.154h7.594l5.243 6.932ZM17.610 20.644h2.039L6.486 3.240H4.298Z" },
+  github: { label: "GitHub", icon: "M12 .297c-6.630 0-12 5.373-12 12 0 5.303 3.438 9.800 8.205 11.385.600.113.820-.258.820-.577 0-.285-.010-1.040-.015-2.040-3.338.724-4.042-1.610-4.042-1.610C4.422 18.070 3.633 17.700 3.633 17.700c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.070 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.760-1.605-2.665-.300-5.466-1.332-5.466-5.930 0-1.310.465-2.380 1.235-3.220-.135-.303-.540-1.523.105-3.176 0 0 1.005-.322 3.300 1.230.960-.267 1.980-.399 3-.405 1.020.006 2.040.138 3 .405 2.280-1.552 3.285-1.230 3.285-1.230.645 1.653.240 2.873.120 3.176.765.840 1.230 1.910 1.230 3.220 0 4.610-2.805 5.625-5.475 5.920.420.360.810 1.096.810 2.220 0 1.606-.015 2.896-.015 3.286 0 .315.210.690.825.570C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" },
+  linkedin: { label: "LinkedIn", icon: "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.900 1.637-1.850 3.370-1.850 3.601 0 4.267 2.370 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.200 24 24 23.227 24 22.271V1.729C24 .774 23.200 0 22.222 0z" },
+  producthunt: { label: "Product Hunt", icon: "M13.604 8.400h-3.405V12h3.405a1.800 1.800 0 0 0 0-3.600ZM12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm1.604 14.400h-3.405V18H7.801V6h5.804a4.200 4.200 0 0 1 0 8.400Z" },
+  website: { label: "Website", icon: "M10.600 13.400a1 1 0 0 1 0-1.400l3.500-3.500a1 1 0 0 1 1.400 1.400L12 13.400a1 1 0 0 1-1.400 0ZM11 17.800l-1.600 1.600a3.400 3.400 0 0 1-4.800-4.800l3.200-3.200a1.200 1.200 0 0 0-1.700-1.700l-3.200 3.200a5.800 5.800 0 0 0 8.200 8.200l1.600-1.600a1.200 1.200 0 0 0-1.700-1.700ZM21.100 2.900a5.800 5.800 0 0 0-8.200 0l-1.600 1.600A1.200 1.200 0 0 0 13 6.200l1.600-1.600a3.400 3.400 0 0 1 4.800 4.800l-3.200 3.200a1.200 1.200 0 0 0 1.700 1.700l3.200-3.200a5.800 5.800 0 0 0 0-8.200Z" },
+};
+
+/** "@ada" for a profile. A website, or an address with no name in it, goes by its domain. */
+function handle({ platform, url }: PromoLink): string {
+  const { hostname, pathname } = new URL(url);
+  const last = pathname.split("/").filter(Boolean).pop();
+  return platform === "website" || !last ? hostname.replace(/^www\./, "") : `@${last.replace(/^@/, "")}`;
+}
+
+function Socials({ links }: { links: PromoLink[] }) {
+  if (links.length === 0) return null;
+  return (
+    <ul className="finale__socials">
+      {links.map((link) => (
+        <li key={link.url}>
+          <a href={link.url} target="_blank" rel="noopener nofollow ugc" aria-label={`${SOCIALS[link.platform].label}: ${handle(link)}`}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d={SOCIALS[link.platform].icon} />
+            </svg>
+            {handle(link)}
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -233,7 +284,7 @@ function useCopied(): [boolean, (text: string) => void] {
 
 const tweet = (text: string) => `https://x.com/intent/tweet?text=${encodeURIComponent(text)}`;
 
-function OwnerSide({ words, live, payload, onVisibility, onDelete, onReplay }: FinaleProps & { live: LiveRecap; words: FinaleWords }) {
+function OwnerSide({ words, live, links, verified, payload, onVisibility, onDelete, onReplay }: FinaleProps & { live: LiveRecap; words: FinaleWords }) {
   const [copied, copy] = useCopied();
   const [sure, setSure] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -249,6 +300,7 @@ function OwnerSide({ words, live, payload, onVisibility, onDelete, onReplay }: F
   return (
     <>
       <h2 className="line">{live.visibility === "public" ? words.wall : words.link}</h2>
+      <Socials links={links} />
       <div className="finale__keys">
         <a className="key key--big" href={tweet(buildShareTweet(payload, live.url))} target="_blank" rel="noopener">
           {words.post}
@@ -260,13 +312,18 @@ function OwnerSide({ words, live, payload, onVisibility, onDelete, onReplay }: F
           Save image
         </a>
       </div>
-      <p className="finale__small">
+      <p className="finale__small finale__small--stack">
         <button type="button" onClick={onReplay}>
           Replay
         </button>
         <Go href="/" color="#ffffff" prefetch={false}>
           {words.see}
         </Go>
+        {verified ? null : (
+          <a href={`/api/auth/github/start?slug=${encodeURIComponent(live.slug)}&token=${encodeURIComponent(live.ownerKey ?? "")}`} rel="noreferrer">
+            Get the blue check
+          </a>
+        )}
         <button type="button" disabled={busy} onClick={() => run(() => onVisibility(live.visibility === "public" ? "unlisted" : "public"))}>
           {live.visibility === "public" ? words.takeDown : words.putUp}
         </button>
@@ -283,14 +340,15 @@ function OwnerSide({ words, live, payload, onVisibility, onDelete, onReplay }: F
   );
 }
 
-function VisitorSide({ words, live, name, data, onReplay }: FinaleProps & { live: LiveRecap; words: FinaleWords }) {
+function VisitorSide({ words, live, links, name, data, onReplay }: FinaleProps & { live: LiveRecap; words: FinaleWords }) {
   const [copied, copy] = useCopied();
   const [reported, setReported] = useState(false);
   return (
     <>
       <h2 className="line">{words.visitor}</h2>
+      <Socials links={links} />
       <Command />
-      <p className="finale__small">
+      <p className="finale__small finale__small--stack">
         <button type="button" onClick={onReplay}>
           Replay
         </button>

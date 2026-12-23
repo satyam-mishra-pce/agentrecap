@@ -1,6 +1,6 @@
 "use client";
 
-import { type HighlightQuote, type HydratedRecapResponse, type RecapPayloadV1 } from "@agentrecap/shared";
+import { type HighlightQuote, type HydratedRecapResponse, type PromoLink, type RecapPayloadV1 } from "@agentrecap/shared";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { Actor } from "@/components/Actor";
 import { Lids, type LidsHandle } from "@/components/stage/Lids";
@@ -27,6 +27,8 @@ export interface ShowProps {
   payload: RecapPayloadV1;
   name: string | null;
   live?: { slug: string; url: string; visibility: "public" | "unlisted" };
+  links?: PromoLink[];
+  verified?: boolean;
   /** Straight from the terminal. Nothing has been uploaded and the ending is still a surprise. */
   draft?: { quote: HighlightQuote | null; cliVersion: string };
   /** The lab: takes chosen by hand, one scene held if asked for, and nothing leaves the page. */
@@ -48,7 +50,7 @@ async function readError(res: Response): Promise<string> {
   return body.error ?? "That did not work. Try again.";
 }
 
-export function Show({ payload: given, name: givenName, live: givenLive, draft, rehearsal }: ShowProps) {
+export function Show({ payload: given, name: givenName, live: givenLive, links = [], verified = false, draft, rehearsal }: ShowProps) {
   const stage = useStage();
   const lids = useRef<LidsHandle>(null);
   const root = useRef<HTMLDivElement>(null);
@@ -169,6 +171,8 @@ export function Show({ payload: given, name: givenName, live: givenLive, draft, 
   add("finale", finaleTakes, {
     payload,
     live,
+    links,
+    verified,
     reveal: Boolean(draft),
     reduced,
     onName: setName,

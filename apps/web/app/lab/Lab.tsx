@@ -62,6 +62,8 @@ export function Lab({ payload, name, quote, draft, mix, only, stopAt, poster }: 
       payload={payload}
       name={name}
       live={draft ? undefined : { slug: "lab", url: "https://agentrecap.vercel.app/r/lab", visibility: "public" }}
+      links={[{ platform: "github", url: "https://github.com/satyam-mishra-pce" }, { platform: "x", url: "https://x.com/satyam" }, { platform: "linkedin", url: "https://www.linkedin.com/in/satyam/" }, { platform: "producthunt", url: "https://www.producthunt.com/@satyam" }, { platform: "website", url: "https://satyam.blr" }]}
+      verified
       draft={draft ? { quote, cliVersion: "lab" } : undefined}
       rehearsal={rehearsal}
     />
