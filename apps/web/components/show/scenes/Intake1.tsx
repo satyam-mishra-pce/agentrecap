@@ -3,10 +3,10 @@
 import gsap from "gsap";
 import { useRef, type CSSProperties } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
-import { INK, useScene, type SceneProps } from "../kit";
+import { INK, hear, useScene, type SceneProps } from "../kit";
 import type { Take } from "../variants";
 
-const PACE = 0.62;
+const PACE = 0.6;
 const SHELLS = ["#3350ff", "#ff5fa2", "#ffd21f", "#ffffff", "#8d6bff", "#ff8a3d"];
 const DARK = new Set(["#3350ff", "#8d6bff"]);
 
@@ -82,6 +82,14 @@ function Intake1({ data, lead }: SceneProps) {
         actor.current?.mood("sly");
       }, [], end + 1)
       .fromTo(".xray__say", { scale: 0, rotate: 18 }, { scale: 1, rotate: 3, duration: 0.8, ease: "elastic.out(1, 0.5)" }, end + 0.95);
+    hear(tl, "thud", 0.12);
+    stops.forEach((_, i) => {
+      const at = 0.6 + i * PACE;
+      hear(tl, "slide", at, { gain: 0.6 });
+      hear(tl, "latch", at + 0.4);
+    });
+    // The sniffer dog has an opinion.
+    for (const again of [0.1, 0.48]) hear(tl, "bark", end + again, { duck: 0.2 });
     if (clock.reduced) return;
     // Waiting for an answer, the belt nudges the bag back and forth.
     const idle = gsap.timeline({ repeat: -1, paused: clock.paused, delay: end + 2.4 });

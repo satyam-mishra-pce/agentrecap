@@ -3,7 +3,8 @@
 import { useMemo, useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
 import { groundFor } from "@/lib/cast";
-import { Fit, INK, Words, clamp, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
+import { sound } from "@/lib/sound";
+import { Fit, INK, Words, clamp, hear, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
 import { headOf } from "../heads";
 import type { Take, Takes } from "../variants";
 import { affair1 } from "./Affair1";
@@ -119,6 +120,7 @@ export function Affair({ data, lead }: SceneProps) {
       if (k > landed) {
         landed = k;
         from.body.dentV += 2.6;
+        sound.sfx("ball", { pan: (from.x / W - 0.5) * 1.2 });
         if (tally.current) tally.current.textContent = String(k);
       }
       const at = { x, y };
@@ -142,6 +144,7 @@ export function Affair({ data, lead }: SceneProps) {
         bodies[0]!.dentV += 3;
         faces.current[0]?.mood("happy");
       }, [], 0.98);
+    affair.lovers.forEach((_, i) => hear(tl, "pop", 0.12 + i * 0.12, { gain: 0.7 }));
     if (affair.hops > 0) {
       const time = clamp(affair.hops * 0.42, 0.6, 3);
       tl.to(run, { hop: affair.hops, duration: time, ease: affair.hops > 3 ? "power1.in" : "none" }, 1.75)

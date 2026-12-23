@@ -4,7 +4,7 @@ import gsap from "gsap";
 import { Actor } from "@/components/Actor";
 import { AGENT } from "@/lib/cast";
 import { posterPaper } from "@/lib/poster";
-import { INK } from "../kit";
+import { INK, hear } from "../kit";
 import type { Take } from "../variants";
 import { FinaleStage, type FinaleExtra, type Staging } from "./FinaleStage";
 
@@ -96,6 +96,11 @@ const zip: Staging = {
     tl.fromTo(inside, { clipPath: "inset(0px 0px 0px 0px round 0px)" }, { clipPath: `inset(${frame.top}px ${w - frame.right}px ${h - frame.bottom}px ${frame.left}px round ${radius}px)`, duration: 0.62, ease: "power4.inOut" }, 3.55)
       .to(who, { x: star.left + star.width / 2 - (from.left + from.width / 2), y: star.top + star.height - (who.offsetTop + who.offsetHeight), scale: star.width / size, duration: 0.62, ease: "power4.inOut" }, 3.55)
       .set(".zip", { display: "none" }, 4.2);
+    hear(tl, "zip", 0.86);
+    hear(tl, "stuck", 1.42);
+    hear(tl, "zip", 1.86);
+    hear(tl, "whoosh", 2.5);
+    hear(tl, "swish", 3.7);
     return 4.18;
   },
   arrive(tl, _el, at, star, reveal) {
@@ -112,6 +117,9 @@ const zip: Staging = {
       .call(() => star.current?.mood("sly"), [], go + 0.7)
       .call(() => star.current?.mood("rest"), [], go + 2)
       .fromTo(".finale__side", { autoAlpha: 0, x: -50 }, { autoAlpha: 1, x: 0, duration: 0.8, ease: "elastic.out(1, 0.75)" }, go + 0.65);
+    hear(tl, "bang", go, { duck: 0.2 });
+    hear(tl, "swish", go + 0.3);
+    hear(tl, "sparkle", go + 0.5);
   },
 };
 

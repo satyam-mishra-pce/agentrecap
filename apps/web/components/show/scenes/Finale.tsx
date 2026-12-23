@@ -4,7 +4,7 @@ import gsap from "gsap";
 import { useMemo } from "react";
 import { Actor } from "@/components/Actor";
 import { AGENT, CAST } from "@/lib/cast";
-import { INK, type SceneProps } from "../kit";
+import { INK, hear, type SceneProps } from "../kit";
 import type { Take, Takes } from "../variants";
 import { finale1 } from "./Finale1";
 import { finale2 } from "./Finale2";
@@ -53,6 +53,12 @@ const lineup: Staging = {
       // The line-up irises out on the culprit.
       .fromTo(".lineup", { clipPath: "circle(120% at 50% 62%)" }, { clipPath: "circle(0% at 50% 48%)", duration: 0.42, ease: "power3.in" }, 3.56)
       .set(".lineup", { display: "none" });
+    // A card for every face that goes by, slowing down like a wheel that has nearly decided.
+    for (let i = 1; i < REEL; i++) {
+      const gone = (i / (REEL - 1) + 0.06) / 1.06;
+      hear(tl, "flip", 0.15 + 3 * (1 - (1 - gone) ** 0.25));
+    }
+    hear(tl, "swish", 3.2);
     return 3.86;
   },
   arrive(tl, _el, at, star) {
@@ -64,6 +70,8 @@ const lineup: Staging = {
       .fromTo(".card__stats > div", { yPercent: 130 }, { yPercent: 0, duration: 0.6, ease: "back.out(1.7)", stagger: 0.07 }, at + 0.75)
       .fromTo(".card__roast", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, at + 0.9)
       .fromTo(".finale__side", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: "elastic.out(1, 0.7)" }, at + 1);
+    hear(tl, "bang", at, { duck: 0.2 });
+    hear(tl, "sparkle", at + 0.72);
   },
 };
 

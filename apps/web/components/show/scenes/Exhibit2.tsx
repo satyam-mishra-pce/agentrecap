@@ -5,7 +5,7 @@ import { useRef, type CSSProperties } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
 import { groundFor } from "@/lib/cast";
 import { quoteCaption } from "@/lib/show-late";
-import { INK, loop, note, usePointer, useScene, type SceneProps } from "../kit";
+import { INK, hear, loop, note, usePointer, useScene, type SceneProps } from "../kit";
 import type { Take } from "../variants";
 import type { ExhibitExtra } from "./Exhibit";
 import { useFill } from "./fill";
@@ -112,6 +112,9 @@ function Ransom({ data, quote, lead, choice }: SceneProps & ExhibitExtra) {
       .call(() => {
         boxes = scraps.map((s) => s.getBoundingClientRect());
       }, [], end + 0.6);
+    hear(tl, "slide", 0.05);
+    hear(tl, "thud", 0.55, { gain: 0.6 });
+    scraps.forEach((_, i) => hear(tl, "paper", 1.02 + i * pace, { pan: scatter(i, 21) * 0.6, gain: 0.7 }));
     note(tl, ".exhibit2__said", end + 0.45);
     note(tl, ".exhibit2__ruling", end + 0.8);
     return stop;

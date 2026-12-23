@@ -5,7 +5,7 @@ import { useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
 import { quoteCaption } from "@/lib/show-late";
 import { groundFor } from "@/lib/cast";
-import { INK, note, useScene, type SceneProps } from "../kit";
+import { INK, hear, note, useScene, type SceneProps } from "../kit";
 import type { Take, Takes } from "../variants";
 import { bill1 } from "./Bill1";
 import { bill2 } from "./Bill2";
@@ -23,7 +23,7 @@ export function Exhibit({ data, quote, lead, choice }: SceneProps & ExhibitExtra
   const actor = useRef<ActorHandle>(null);
   const caption = quoteCaption(quote, data.mix.exhibit);
   const words = `“${quote.text}”`.split(" ");
-  const pace = Math.min(0.13, 2.2 / words.length);
+  const pace = Math.min(0.12, 2.2 / words.length);
 
   const root = useScene((tl) => {
     tl.fromTo(".exhibit__lead", { yPercent: 100 }, { yPercent: 0, duration: 0.7, ease: "back.out(1.6)" }, 0.1)
@@ -37,6 +37,7 @@ export function Exhibit({ data, quote, lead, choice }: SceneProps & ExhibitExtra
       .to(".exhibit__lead", { keyframes: { scaleY: [1, 0.94, 1.02, 1] }, transformOrigin: "50% 100%", duration: pace * 2, repeat: Math.max(1, Math.floor(words.length / 2)), ease: "none" }, 0.8)
       .call(() => actor.current?.mood("shut"), [], 0.9 + words.length * pace)
       .call(() => actor.current?.mood("sad"), [], 2 + words.length * pace);
+    words.forEach((_, i) => hear(tl, i === words.length - 1 ? "carriage" : "typing", 0.84 + i * pace));
     note(tl, ".exhibit__said", 1 + words.length * pace);
     note(tl, ".exhibit__ruling", 1.5 + words.length * pace);
   });
@@ -96,6 +97,8 @@ export function Bill({ data, lead }: SceneProps) {
         actor.current?.look(null);
         actor.current?.mood("sad");
       }, [], end);
+    for (let i = 0; i <= lines; i++) hear(tl, "print", 0.36 + i * 0.36);
+    hear(tl, "kaching", end + 0.02, { duck: 0.3 });
     note(tl, ".bill__note", end + 0.1);
   });
 

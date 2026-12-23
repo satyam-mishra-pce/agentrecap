@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import type { CastMember } from "@/lib/cast";
 import type { ShowData } from "@/lib/show";
+import { sound, type Held, type How, type Sfx } from "@/lib/sound";
 
 export const INK = "#17110f";
 
@@ -42,7 +43,7 @@ export function useScene(build: Build) {
     const el = root.current;
     if (!el) return;
     let cleanup: void | (() => void);
-    const tl = gsap.timeline({ paused: clock.paused });
+    const tl = gsap.timeline({ paused: clock.paused, data: clock });
     const ctx = gsap.context(() => {
       cleanup = build(tl, el, clock);
     }, el);
@@ -83,6 +84,41 @@ export function beat(clock: SceneClock): gsap.core.Timeline {
   const tl = gsap.timeline({ paused: clock.paused, onComplete: () => void clock.timelines.delete(tl) });
   clock.timelines.add(tl);
   return tl;
+}
+
+/** Sounds are booked this much early, so they start on the dot and not on the next frame. */
+const EARLY = 0.05;
+
+/**
+ * Puts a sound on a scene's timeline, next to the move that makes it. It freezes with the scene, and
+ * where the scene jumps to its last frame it stays quiet. Goes after any call that has no time of its own.
+ */
+export function hear(tl: gsap.core.Timeline, name: Sfx, at: number, how: How = {}) {
+  if ((tl.data as SceneClock | undefined)?.reduced) return;
+  tl.call(() => sound.sfx(name, { ...how, in: at - tl.time() }), [], Math.max(0, at - EARLY));
+}
+
+/** Something else the sound does at a given moment. */
+export function when(tl: gsap.core.Timeline, at: number, run: () => void) {
+  if (!(tl.data as SceneClock | undefined)?.reduced) tl.call(run, [], at);
+}
+
+/** A sound that lasts as long as the scene does, or until it is stopped. Starts as soon as sound can. */
+export function drone(clock: SceneClock, name: Sfx) {
+  let held: Held | null = null;
+  let now = 0;
+  return {
+    level(gain: number) {
+      if (clock.reduced || (held && Math.abs(gain - now) < 0.03)) return;
+      held ??= gain > 0.01 ? sound.hold(name) : null;
+      held?.level(gain);
+      now = gain;
+    },
+    stop() {
+      held?.stop();
+      held = null;
+    },
+  };
 }
 
 const CAP = 0.675;
@@ -168,6 +204,7 @@ export function say(tl: gsap.core.Timeline, target: string, at: number | string,
     at,
   );
 }
+
 
 export function note(tl: gsap.core.Timeline, target: string, at: number | string) {
   tl.fromTo(target, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: "power3.out" }, at);

@@ -5,7 +5,7 @@ import { useMemo, useRef, type CSSProperties } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
 import { groundFor } from "@/lib/cast";
 import { climb } from "@/lib/show";
-import { Fit, Words, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
+import { Fit, Words, hear, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
 import type { Take } from "../variants";
 
 /** Topsoil first. */
@@ -83,6 +83,10 @@ function Damage2({ data, lead }: SceneProps) {
         actor.current?.mood("sad");
       }, [], end + 0.9);
     gsap.set(".shaft__puff", { autoAlpha: 0 });
+    hear(tl, "gulp", 0.46, { gain: 0.7 });
+    hear(tl, "fall", 0.82);
+    hear(tl, "bang", end, { duck: 0.5 });
+    hear(tl, "spring", end + 0.14);
     note(tl, ".shaft__label", end + 0.25);
     say(tl, ".shaft__line", end + 0.45);
     note(tl, ".shaft__note", end + 1);

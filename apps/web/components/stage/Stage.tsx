@@ -16,6 +16,7 @@ import {
 } from "react";
 import { Actor } from "@/components/Actor";
 import type { Opening } from "@/components/wall/engine";
+import { sound } from "@/lib/sound";
 import { Lids, type LidsHandle } from "./Lids";
 
 interface StageApi {
@@ -58,6 +59,7 @@ export function Stage({ children }: { children: ReactNode }) {
     (href: string, color: string) => {
       if (busy.current) return;
       busy.current = true;
+      sound.sfx("whoosh", { gain: 0.5 });
       router.prefetch(href);
       void lids.current?.shut(color).then(() => {
         shut.current = true;
@@ -78,6 +80,8 @@ export function Stage({ children }: { children: ReactNode }) {
     (href: string, opening: Opening) => {
       if (busy.current) return;
       busy.current = true;
+      sound.sfx("whoosh", { gain: 0.9, semi: -5 });
+      sound.sfx("slam", { in: 0.5 });
       router.prefetch(href);
       posterRef.current = opening;
       setPoster(opening);
@@ -96,6 +100,19 @@ export function Stage({ children }: { children: ReactNode }) {
 
   const prefetch = useCallback((href: string) => router.prefetch(href), [router]);
   const api = useMemo(() => ({ blink, open, prefetch, land }), [blink, open, prefetch, land]);
+
+  // The effects are fetched at the first sign of life, never for a visitor who only loads the page.
+  useEffect(() => {
+    const signs = ["pointermove", "pointerdown", "keydown"] as const;
+    const warm = () => {
+      for (const s of signs) window.removeEventListener(s, warm);
+      sound.warm();
+    };
+    for (const s of signs) window.addEventListener(s, warm, { passive: true });
+    return () => {
+      for (const s of signs) window.removeEventListener(s, warm);
+    };
+  }, []);
 
   // Back button while a poster is up.
   useEffect(() => {

@@ -3,12 +3,13 @@
 import gsap from "gsap";
 import { useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
-import { INK, useScene, type SceneProps } from "../kit";
+import { INK, hear, useScene, type SceneProps } from "../kit";
 import type { Take, Takes } from "../variants";
 import { intake1 } from "./Intake1";
 import { intake2 } from "./Intake2";
 
-const PACE = 0.56;
+/** Five sixteenths at 125 BPM, so every bite lands on the beat. */
+const PACE = 0.6;
 
 /** Your year arrives from the terminal and gets eaten, one number at a time. */
 export function Intake({ data, lead }: SceneProps) {
@@ -54,6 +55,13 @@ export function Intake({ data, lead }: SceneProps) {
         .call(() => actor.current?.blink(), [], at + 0.7);
     });
     const end = 0.75 + foods.length * PACE;
+    foods.forEach((_, i) => {
+      const at = 0.75 + i * PACE;
+      const last = i === foods.length - 1;
+      hear(tl, "swish", at, { gain: 0.7, pan: i % 2 ? 0.6 : -0.6 });
+      hear(tl, "chomp", at + 0.69, { gain: last ? 1 : 0.8 });
+    });
+    hear(tl, "gulp", end + 0.4);
     tl.call(() => {
       actor.current?.look(null);
       actor.current?.mood("shut");

@@ -3,10 +3,10 @@
 import gsap from "gsap";
 import { useRef, type CSSProperties } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
-import { Fit, INK, loop, usePointer, useScene, type SceneProps } from "../kit";
+import { Fit, INK, hear, loop, usePointer, useScene, type SceneProps } from "../kit";
 import type { Take } from "../variants";
 
-const PACE = 0.5;
+const PACE = 0.48;
 const SLABS: Array<[string, string]> = [
   ["#ffffff", INK],
   ["#ffd21f", INK],
@@ -44,7 +44,7 @@ function Intake2({ data, lead }: SceneProps) {
 
     tl.fromTo(".load__lift", { y: H * 0.6 }, { y: 0, duration: 0.8, ease: "elastic.out(1, 0.6)" }, 0);
     slabs.forEach((slab, i) => {
-      const at = 0.55 + i * PACE;
+      const at = 0.5 + i * PACE;
       const last = i === count - 1;
       tl.call(() => actor.current?.look({ x: W / 2, y: -H }), [], at - 0.1)
         .fromTo(slab, { y: -H * 1.1, rotate: i % 2 ? 7 : -7 }, { y: 0, rotate: 0, duration: 0.34, ease: "power2.in" }, at)
@@ -54,12 +54,17 @@ function Intake2({ data, lead }: SceneProps) {
       // The ones already there jump a little when company arrives.
       if (i > 0) tl.to(slabs.slice(0, i), { keyframes: { y: [0, -H * 0.012, 0] }, duration: 0.22, ease: "power1.out", stagger: { each: 0.02, from: "end" } }, at + 0.36);
     });
-    const end = 0.55 + count * PACE;
+    const end = 0.5 + count * PACE;
     tl.call(() => {
       actor.current?.look(null);
       actor.current?.mood("sad");
     }, [], end + 0.5)
       .fromTo(".load__say", { scale: 0, rotate: 20 }, { scale: 1, rotate: -3, duration: 0.8, ease: "elastic.out(1, 0.5)" }, end + 0.85);
+    slabs.forEach((_, i) => {
+      const at = 0.5 + i * PACE + 0.34;
+      hear(tl, "thud", at, { duck: 0.15 });
+    });
+    hear(tl, "squeak", end + 0.3);
     if (clock.reduced) return;
 
     // A tower this tall never quite stands still.

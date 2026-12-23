@@ -5,7 +5,8 @@ import gsap from "gsap";
 import { useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
 import { groundFor } from "@/lib/cast";
-import { Fit, Words, clamp, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
+import { sound } from "@/lib/sound";
+import { Fit, Words, clamp, hear, loop, note, say, usePointer, useScene, when, type SceneProps } from "../kit";
 import type { Take } from "../variants";
 
 const ZOOM = 1.45;
@@ -69,6 +70,8 @@ function Voice2({ data, lead }: SceneProps) {
       }
     };
     const focus = (step: number) => {
+      // The music is as sharp as the letters are.
+      sound.muffle([480, 1700, null][step] ?? null, 0.09);
       card.dataset.focus = String(step);
     };
     if (clock.reduced) {
@@ -83,6 +86,8 @@ function Voice2({ data, lead }: SceneProps) {
       .fromTo(".chart__lead", { yPercent: 110 }, { yPercent: 0, duration: 0.8, ease: "elastic.out(1, 0.6)" }, 0.35)
       .call(() => actor.current?.mood("sly"), [], 0.8);
     note(tl, ".chart__cue", 0.5);
+    hear(tl, "swish", 0.05);
+    hear(tl, "thud", 0.24);
     if (!clock.reduced) {
       // Left to right, one line at a time, squinting.
       const pace = Math.min(0.62, 1.9 / rows.length);
@@ -96,6 +101,10 @@ function Voice2({ data, lead }: SceneProps) {
           .call(() => focus(step), [], at)
           .fromTo(".chart__card", { scale: 1.025 }, { scale: 1, duration: 0.4, ease: "back.out(3)", immediateRender: false }, at)
           .call(() => actor.current?.blink(), [], at);
+      when(tl, 0.01, () => sound.muffle(480, 0.05));
+      lines.forEach((_, i) => hear(tl, "slide", 1 + i * pace, { gain: 0.4 }));
+      for (const at of [0.1, 0.45, 0.85]) hear(tl, "latch", end + at, { duck: 0.2 });
+      hear(tl, "good", end + 0.95);
       click(1, end + 0.1);
       click(0, end + 0.45);
       click(2, end + 0.85);

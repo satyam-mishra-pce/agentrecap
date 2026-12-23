@@ -2,6 +2,7 @@
 
 import gsap from "gsap";
 import { useLayoutEffect, useRef, useState } from "react";
+import { sound } from "@/lib/sound";
 
 const METHODS = {
   terminal: {
@@ -32,6 +33,7 @@ export function Command({ onCopy, light }: { onCopy?: () => void; light?: boolea
     if (el) before.current = { w: el.offsetWidth, h: el.offsetHeight };
     window.clearTimeout(timer.current);
     setCopied(false);
+    sound.sfx("flip");
     setMethod(method === "terminal" ? "agent" : "terminal");
   }
 
@@ -65,6 +67,10 @@ export function Command({ onCopy, light }: { onCopy?: () => void; light?: boolea
     }
     setCopied(true);
     onCopy?.();
+    // Under a finale this is also what brings the beat back.
+    sound.sfx("cork", { duck: 0.3 });
+    sound.sfx("tada", { in: 0.25 });
+    sound.lift();
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setCopied(false), 3200);
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {

@@ -1,7 +1,7 @@
 "use client";
 
 import { type HighlightQuote, type HydratedRecapResponse, type PromoLink, type RecapPayloadV1 } from "@agentrecap/shared";
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type PointerEvent, type ReactNode } from "react";
 import { Actor } from "@/components/Actor";
 import { Lids, type LidsHandle } from "@/components/stage/Lids";
 import { Go, useStage } from "@/components/stage/Stage";
@@ -9,6 +9,7 @@ import type { Opening } from "@/components/wall/engine";
 import { AGENT } from "@/lib/cast";
 import { dropOwnerKey, pointOut, readOwnerKey, saveOwnerKey } from "@/lib/owner";
 import { buildShow } from "@/lib/show";
+import { holdFor, sectionFor, sound, type Section, type SoundStatus } from "@/lib/sound";
 import { ClockContext, createClock, pauseClock, type SceneProps } from "./kit";
 import { affairTakes } from "./scenes/Affair";
 import { damageTakes } from "./scenes/Damage";
@@ -163,6 +164,7 @@ export function Show({ payload: given, name: givenName, live: givenLive, links =
   if (quote) {
     const decide = (keep: boolean) => {
       setKept(keep);
+      sound.sfx(keep ? "good" : (["paper", "switch", "shred"] as const)[data.mix.exhibit]);
       window.setTimeout(next, 420);
     };
     add("exhibit", exhibitTakes, { quote, choice: draft && !live ? { kept, decide } : undefined });
@@ -187,12 +189,35 @@ export function Show({ payload: given, name: givenName, live: givenLive, links =
   const scene = scenes[at]!;
   const count = scenes.length;
 
+  const heard = useSyncExternalStore(sound.subscribe, sound.status, () => "on" as SoundStatus);
+  const unmasks = Boolean(draft) && !reduced;
+  /** The music of scene `i`. A finale with somebody to unmask starts its own. */
+  const music = (i: number): Section | null => {
+    const slide = scenes[i]?.id;
+    return slide ? sectionFor(slide, unmasks) : null;
+  };
+  const upNext = (i: number): Section | null => (scenes[i + 1]?.id === "finale" && unmasks ? "reveal" : music(i + 1));
+  const musicRef = useRef({ music, upNext });
+  musicRef.current = { music, upNext };
+
+  useEffect(() => {
+    const { music: of, upNext: after } = musicRef.current;
+    const first = scenesRef.current.findIndex((s) => s.id === rehearsal?.only);
+    const from = Math.max(0, first);
+    const rest = scenesRef.current.slice(from).map((_, i) => of(from + i));
+    const leave = sound.enter([...rest.filter((s) => s !== null), ...(unmasks ? (["reveal", "finale"] as const) : [])]);
+    if (of(from)) sound.scene(of(from), after(from));
+    return leave;
+  }, [rehearsal, unmasks]);
+
   const cut = useCallback(
     (to: number) => {
       const target = scenesRef.current[to];
       if (busy.current || !target) return;
       busy.current = true;
-      void lids.current?.shut(target.color, 340).then(() => {
+      // With sound on, the lids take as long as it is to the next beat, and the scene opens on it.
+      const ms = sound.cut(musicRef.current.music(to), musicRef.current.upNext(to));
+      void lids.current?.shut(target.color, ms).then(() => {
         setIndex(to);
         setTake((n) => n + 1);
       });
@@ -218,6 +243,7 @@ export function Show({ payload: given, name: givenName, live: givenLive, links =
   const frozen = held || paused;
   useEffect(() => {
     pauseClock(clock, frozen);
+    sound.freeze(frozen);
   }, [clock, frozen, take]);
 
   const stopAt = rehearsal?.stopAt;
@@ -233,13 +259,14 @@ export function Show({ payload: given, name: givenName, live: givenLive, links =
     let raf = 0;
     let spent = 0;
     let last = performance.now();
+    const hold = heard === "on" ? holdFor(scene.hold) : scene.hold;
     const fill = root.current?.querySelector<HTMLElement>(`[data-tick="${at}"]`);
     const run = (now: number) => {
       const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
       if (!clock.paused && !busy.current) spent += dt;
-      if (fill) fill.style.transform = `scaleX(${Math.min(1, spent / scene.hold)})`;
-      if (spent >= scene.hold) next();
+      if (fill) fill.style.transform = `scaleX(${Math.min(1, spent / hold)})`;
+      if (spent >= hold) next();
       else raf = requestAnimationFrame(run);
     };
     raf = requestAnimationFrame(run);
@@ -247,6 +274,8 @@ export function Show({ payload: given, name: givenName, live: givenLive, links =
       cancelAnimationFrame(raf);
       if (fill) fill.style.transform = "";
     };
+    // Turning sound on or off halfway does not restart the bar.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [at, take, clock, next, reduced, rehearsal, scene.hold]);
 
   useEffect(() => {
@@ -255,6 +284,7 @@ export function Show({ payload: given, name: givenName, live: givenLive, links =
       if (el.closest("input,textarea,dialog[open]")) return;
       if (e.key === "ArrowRight" || e.key === "PageDown") next();
       else if (e.key === "ArrowLeft" || e.key === "PageUp") back();
+      else if (e.key === "m" && !e.metaKey && !e.ctrlKey && !e.altKey) sound.toggle();
       else if (e.key === " " && !el.closest("button,a")) {
         e.preventDefault();
         setPaused((p) => !p);
@@ -340,6 +370,26 @@ export function Show({ payload: given, name: givenName, live: givenLive, links =
               </button>
             ))}
           </div>
+          <button
+            type="button"
+            className="show__sound"
+            data-waiting={heard === "waiting" ? "" : undefined}
+            aria-label={heard === "waiting" ? undefined : heard === "off" ? "Turn sound on" : "Turn sound off"}
+            onClick={() => {
+              // Whoever asks for sound on the first scene gets that scene again, this time with it.
+              if (sound.toggle() && at === 0 && !frozen) cut(0);
+            }}
+          >
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+              <path fill="currentColor" d="M3 9.200v5.600a1 1 0 0 0 1 1h3.200l4.700 4a.900.900 0 0 0 1.500-.700V4.900a.900.900 0 0 0-1.500-.700l-4.700 4H4a1 1 0 0 0-1 1Z" />
+              {heard === "off" ? (
+                <path d="M17 9.500l5 5m0-5l-5 5" fill="none" stroke="currentColor" strokeWidth="2.600" strokeLinecap="round" />
+              ) : (
+                <path className="show__waves" d="M16.800 9.200a4 4 0 0 1 0 5.600M19.400 6.600a7.600 7.600 0 0 1 0 10.800" fill="none" stroke="currentColor" strokeWidth="2.600" strokeLinecap="round" />
+              )}
+            </svg>
+            {heard === "waiting" ? <span><i>Tap for </i>sound</span> : null}
+          </button>
           <button type="button" className="show__pause" onClick={() => setPaused((p) => !p)} aria-label={paused ? "Play" : "Pause"} data-hidden={last ? "" : undefined}>
             <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
               {paused ? <path fill="currentColor" d="M7 4.5v15a1.2 1.2 0 0 0 1.8 1l12-7.500a1.200 1.200 0 0 0 0-2l-12-7.500A1.200 1.200 0 0 0 7 4.500Z" /> : <path fill="currentColor" d="M6 4h4.500v16H6zM13.500 4H18v16h-4.500z" />}

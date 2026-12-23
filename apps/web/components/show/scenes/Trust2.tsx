@@ -4,7 +4,8 @@ import { formatNumber } from "@agentrecap/shared";
 import { useRef, type ReactNode } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
 import { AGENT, groundFor, type CastMember } from "@/lib/cast";
-import { Fit, INK, clamp, loop, note, usePointer, useScene, type SceneProps } from "../kit";
+
+import { Fit, INK, clamp, drone, hear, loop, note, usePointer, useScene, type SceneProps } from "../kit";
 import type { Take } from "../variants";
 
 /** A terminal, off the desk and very pleased about it. */
@@ -51,6 +52,7 @@ function Trust2({ data, lead }: SceneProps) {
     /** speed 0 to 1; in: how far off stage both of them still are; gap: slack in the lead. */
     const run = { speed: 0, in: 1, gap: 0.34, share: 0 };
     const nodes = Array.from({ length: LINKS }, () => ({ x: b.x, y: b.y, px: b.x, py: b.y }));
+    const paws = drone(clock, "gallop");
     let road = 0;
     let stride = 0;
     let first = true;
@@ -59,6 +61,7 @@ function Trust2({ data, lead }: SceneProps) {
       const v = run.speed;
       road += dt * W * 0.95 * v;
       stride += dt * (3 + 17 * v);
+      paws.level(v * 0.8);
       for (const l of layers) l.node.style.transform = `translateX(${-((road * l.pace) % l.unit)}px)`;
 
       const bound = Math.abs(Math.sin(stride)) * v;
@@ -151,13 +154,22 @@ function Trust2({ data, lead }: SceneProps) {
       .to(run, { gap: 0, duration: 0.42, ease: "power3.in" }, 1.35)
       .to(run, { speed: 1, duration: 0.75, ease: "power2.in" }, 1.3)
       .call(() => you.current?.mood("wide"), [], 1.72)
-      .to(run, { share: 1, duration: 2.7, ease: "power1.in", onUpdate: show, onComplete: show }, 1.35)
-      .fromTo(".leash__value", { scaleX: 1.05, scaleY: 0.88 }, { scaleX: 1, scaleY: 1, duration: 0.7, ease: "elastic.out(1, 0.35)", immediateRender: false }, 4.05)
+      .to(run, { share: 1, duration: 2.49, ease: "power1.in", onUpdate: show, onComplete: show }, 1.35)
+      .fromTo(".leash__value", { scaleX: 1.05, scaleY: 0.88 }, { scaleX: 1, scaleY: 1, duration: 0.7, ease: "elastic.out(1, 0.35)", immediateRender: false }, 3.84)
       .call(() => it.current?.mood("happy"), [], 2.4)
       .call(() => you.current?.mood("sad"), [], 5);
+    hear(tl, "thud", 0.24);
+    hear(tl, "bark", 1.08, { pan: 0.4 });
+    hear(tl, "bark", 1.32, { pan: 0.4 });
+    hear(tl, "twang", 1.7);
+    hear(tl, "bang", 3.84, { gain: 0.8, duck: 0.3 });
+    for (const at of [4.36, 6.2]) hear(tl, "bark", at, { pan: 0.4, gain: 0.7 });
     note(tl, ".leash__line", 1);
     note(tl, ".leash__note", 4.2);
-    return stop;
+    return () => {
+      stop();
+      paws.stop();
+    };
   });
 
   const strip = (pace: number, name: string, unit: ReactNode) => (

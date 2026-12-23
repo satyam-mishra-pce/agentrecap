@@ -3,7 +3,7 @@
 import { formatHour } from "@agentrecap/shared";
 import { useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
-import { Fit, INK, Words, clamp, fitCanvas, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
+import { Fit, INK, Words, clamp, hear, fitCanvas, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
 import type { Take, Takes } from "../variants";
 import { hours1 } from "./Hours1";
 import { hours2 } from "./Hours2";
@@ -156,6 +156,7 @@ export function Hours({ data, lead }: SceneProps) {
       .call(() => {
         free = true;
       });
+    hear(tl, "good", 3.25 + clamp(0.25 + clock24.peak * 0.055, 0.4, 1.4), { duck: 0.15 });
     say(tl, ".hours__line", 3.9);
     note(tl, ".hours__note", 4.5);
     return stop;

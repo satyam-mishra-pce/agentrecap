@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
 import { groundFor } from "@/lib/cast";
-import { Words, note, say, useScene, type SceneProps } from "../kit";
+import { Words, hear, note, say, useScene, type SceneProps } from "../kit";
 import type { Take, Takes } from "../variants";
 import { report1 } from "./Report1";
 import { report2 } from "./Report2";
@@ -20,7 +20,7 @@ export function ReportCard({ data, lead }: SceneProps) {
   const root = useScene((tl) => {
     tl.fromTo(".report__lead", { yPercent: 100 }, { yPercent: 0, duration: 0.7, ease: "back.out(1.6)" }, 0.1);
     report.grades.forEach((g, i) => {
-      const at = 0.3 + i * 0.5;
+      const at = 0.3 + i * 0.48;
       tl.fromTo(`.subject:nth-child(${i + 1}) .subject__name`, { xPercent: -40, autoAlpha: 0 }, { xPercent: 0, autoAlpha: 1, duration: 0.45, ease: "power4.out" }, at)
         .fromTo(`.subject:nth-child(${i + 1}) .subject__note`, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, at + 0.12)
         .fromTo(
@@ -35,8 +35,14 @@ export function ReportCard({ data, lead }: SceneProps) {
           actor.current?.blink();
         }, [], at + 0.42);
     });
-    const end = 0.3 + report.grades.length * 0.5;
+    const end = 0.3 + report.grades.length * 0.48;
     tl.fromTo(".subject__ring path", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.inOut" }, end + 0.1);
+    report.grades.forEach((g, i) => {
+      hear(tl, "stamp", 0.72 + i * 0.48, { gain: 0.75, duck: 0.2 });
+      hear(tl, FAIL.test(g.grade) ? "honk" : "good", 0.84 + i * 0.48, { gain: 0.7 });
+    });
+    if (ring !== -1) hear(tl, "slide", end + 0.1, {});
+    hear(tl, report.grades.filter((g) => FAIL.test(g.grade)).length > 1 ? "aww" : "ooh", end + 0.42);
     say(tl, ".report__verdict", end + 0.5);
     note(tl, ".report__remark", end + 1);
   });

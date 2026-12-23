@@ -4,7 +4,8 @@ import { formatHour } from "@agentrecap/shared";
 import { useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
 import { groundFor } from "@/lib/cast";
-import { Fit, INK, Words, clamp, fitCanvas, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
+
+import { Fit, INK, Words, clamp, hear, fitCanvas, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
 import type { Take } from "../variants";
 
 /** Knots of cloth per hour. */
@@ -134,6 +135,8 @@ function Duvet({ data, lead }: SceneProps) {
         free = true;
         actor.current?.mood(clock24.peak < 6 || clock24.peak > 21 ? "drowsy" : "rest");
       }, [], 5.1);
+    for (const [at, pan] of [[0.15, -0.6], [0.9, -0.2], [1.7, 0.3], [2.85, 0.3]] as const) hear(tl, "rustle", at, { pan });
+    hear(tl, "thud", 3.84);
     say(tl, ".hours1__line", 4);
     note(tl, ".hours1__note", 4.6);
     return stop;

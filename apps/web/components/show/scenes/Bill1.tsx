@@ -3,7 +3,7 @@
 import { useRef, type CSSProperties } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
 import { groundFor } from "@/lib/cast";
-import { Words, clamp, loop, say, usePointer, useScene, type SceneProps } from "../kit";
+import { Words, clamp, hear, loop, say, usePointer, useScene, type SceneProps } from "../kit";
 import type { Take } from "../variants";
 import { scatter } from "./scatter";
 
@@ -93,7 +93,7 @@ function Cab({ data, lead }: SceneProps) {
       .to(run, { brake: 1, duration: 0.25 }, 0.5)
       .to(run, { brake: 0, duration: 0.3 }, 0.95)
       .to(run, { speed: 700, duration: 1.2, ease: "power1.in" }, 0.9)
-      .to(run, { meter: 1, duration: 1.1 + n * 0.45, ease: "none" }, 1.1)
+      .to(run, { meter: 1, duration: 1.1 + n * 0.48, ease: "none" }, 1.1)
       .call(() => actor.current?.look({ x: w, y: el.clientHeight * 0.6 }), [], 0.2);
     for (let i = 0; i < n; i++) {
       tl.call(() => {
@@ -101,9 +101,15 @@ function Cab({ data, lead }: SceneProps) {
         rock -= 26;
         actor.current?.mood("wide");
         actor.current?.blink();
-      }, [], 1.25 + i * 0.45);
+      }, [], 1.2 + i * 0.48);
     }
-    const end = 1.4 + n * 0.45;
+    const end = 1.4 + n * 0.48;
+    hear(tl, "horn", 0.24, { pan: -0.4 });
+    for (let i = 0; i < n; i++) {
+      hear(tl, "pop", 1.2 + i * 0.48, { gain: 0.8 });
+    }
+    hear(tl, "kaching", end + 0.28, { duck: 0.3 });
+    hear(tl, "horn", end + 1.2, { gain: 0.7 });
     say(tl, ".bill1__note", end + 0.35);
     tl.call(() => {
       actor.current?.look(null);
@@ -181,7 +187,7 @@ function Cab({ data, lead }: SceneProps) {
 export const bill1: Take = {
   color: ({ lead }) => groundFor(lead, ["#3d7dff", "#0f9d74"]),
   ink: () => "#ffffff",
-  hold: ({ data }) => 7 + data.receipt!.items.length * 0.45,
+  hold: ({ data }) => 7 + data.receipt!.items.length * 0.48,
   said: ({ data }) => {
     const { items, label, total, note } = data.receipt!;
     return `${items.map((i) => `${i.name}, ${i.qty}, ${i.price}`).join(". ")}. ${label}: ${total}. ${note}`;

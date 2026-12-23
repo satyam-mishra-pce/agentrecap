@@ -3,7 +3,7 @@
 import { useRef, type CSSProperties } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
 import { groundFor } from "@/lib/cast";
-import { INK, Words, clamp, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
+import { INK, Words, clamp, hear, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
 import type { Take } from "../variants";
 import { scatter } from "./scatter";
 
@@ -66,7 +66,7 @@ function Fridge({ data, lead }: SceneProps) {
 
     tl.fromTo(".report1__lead", { yPercent: 105 }, { yPercent: 0, duration: 0.7, ease: "back.out(1.6)" }, 0.1);
     letters.forEach((letter, i) => {
-      const at = 0.35 + i * 0.44;
+      const at = 0.44 + i * 0.48;
       const g = report.grades[i]!;
       tl.fromTo(`.magnet:nth-child(${i + 1}) .magnet__slip`, { yPercent: -60, rotate: scatter(i, 4) * 30, autoAlpha: 0 }, { yPercent: 0, rotate: scatter(i, 6) * 2.4, autoAlpha: 1, duration: 0.3, ease: "power3.out" }, at - 0.1);
       if (!clock.reduced) {
@@ -83,7 +83,12 @@ function Fridge({ data, lead }: SceneProps) {
       // The whole door feels each one land.
       tl.fromTo(".report1__shake", { x: 0 }, { keyframes: { x: [0, 5, -4, 2, 0] }, duration: 0.24, ease: "none" }, at + 0.28);
     });
-    const end = 0.5 + letters.length * 0.44;
+    const end = 0.6 + letters.length * 0.48;
+    letters.forEach((_, i) => {
+      hear(tl, "latch", 0.72 + i * 0.48);
+      if (slips[i]! > 0.3) hear(tl, "squeak", 1.32 + i * 0.48, { gain: slips[i]! });
+    });
+    hear(tl, slips.filter((s) => s > 0.3).length > 1 ? "aww" : "ooh", end + 0.4);
     say(tl, ".report1__verdict", end + 0.45);
     note(tl, ".report1__remark", end + 0.95);
     tl.call(() => {

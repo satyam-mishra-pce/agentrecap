@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
-import { Fit, INK, Words, fitCanvas, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
+import { Fit, INK, Words, hear, fitCanvas, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
 import { groundFor } from "@/lib/cast";
 import { Pile } from "../pile";
 import type { Take, Takes } from "../variants";
@@ -52,6 +52,8 @@ export function Damage({ data, lead }: SceneProps) {
         actor.current?.look(null);
         actor.current?.mood("sad");
       }, [], 3.7);
+    hear(tl, "pour", 0.9);
+    hear(tl, "bang", 3.36, { duck: 0.3 });
     note(tl, ".damage__each", 0.9);
     say(tl, ".damage__line", 3.6);
     note(tl, ".damage__note", 4.2);

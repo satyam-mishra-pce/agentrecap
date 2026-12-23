@@ -3,7 +3,7 @@
 import { formatNumber } from "@agentrecap/shared";
 import { useRef, type CSSProperties } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
-import { clamp, fitCanvas, loop, note, usePointer, useScene, type SceneProps } from "../kit";
+import { clamp, hear, fitCanvas, loop, note, usePointer, useScene, type SceneProps } from "../kit";
 import type { Take } from "../variants";
 
 const NODES = 30;
@@ -131,14 +131,22 @@ function Front({ data, lead }: SceneProps) {
       .to(run, { at: 0.5 - over * 0.17, duration: 0.7, ease: "power2.inOut" }, 0.5)
       .to(run, { at: 0.5 + over * 0.12, duration: 0.6, ease: "power3.inOut" }, 1.25)
       .to(run, { at: 0.5 - over * 0.05, duration: 0.45, ease: "power2.inOut" }, 1.9)
-      .to(run, { at: goal, duration: 0.55, ease: "power4.in" }, 2.4)
+      .to(run, { at: goal, duration: 0.55, ease: "power4.in" }, 2.33)
       .to(run, { shove: 0, duration: 0.7, ease: "power2.out" }, 2.9)
       .call(() => {
         swing.v = over * 46;
-      }, [], 3.25)
-      .to(run, { sign: 0, duration: 0.95, ease: "bounce.out" }, 3.2)
-      .call(() => actor.current?.mood(manners.curses > manners.polite ? "sad" : "happy"), [], 3.7);
-    note(tl, ".manners2__note", 4.2);
+      }, [], 3.54)
+      .to(run, { sign: 0, duration: 0.95, ease: "bounce.out" }, 3.49)
+      .call(() => actor.current?.mood(manners.curses > manners.polite ? "sad" : "happy"), [], 4);
+    // One side pushes, the other pushes back.
+    for (const [at, side] of [[0.6, -over], [1.44, over], [2.04, -over]] as const) {
+      hear(tl, "slide", at, { pan: side * 0.6 });
+      hear(tl, side < 0 ? "honk" : "ball", at + 0.12, { pan: side * 0.5 });
+    }
+    hear(tl, "bang", 2.88, { gain: 0.8, pan: over * 0.4, duck: 0.3 });
+    hear(tl, "clank", 3.84, { duck: 0.3 });
+    hear(tl, "clank", 4.18, { gain: 0.45 });
+    note(tl, ".manners2__note", 4.5);
     return stop;
   });
 

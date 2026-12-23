@@ -4,7 +4,7 @@ import { formatNumber } from "@agentrecap/shared";
 import { useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
 import { groundFor } from "@/lib/cast";
-import { Fit, INK, clamp, loop, note, usePointer, useScene, type SceneProps } from "../kit";
+import { Fit, INK, clamp, hear, loop, note, usePointer, useScene, type SceneProps } from "../kit";
 import type { Take } from "../variants";
 
 /** A tapered horn as an outline, `grown` 0 to 1. Drawn for the right-hand side, root at the origin, one unit tall. */
@@ -89,17 +89,22 @@ function Halo({ data, lead }: SceneProps) {
       .call(() => actor.current?.mood("wide"), [], 1.1)
       .to(run, { t: 1, duration: 2.3, ease: "none", onUpdate: show, onComplete: show }, 0.9)
       // Each spurt is felt.
-      .to(".manners1__lead", { keyframes: { scaleX: [1, 1.045, 1], scaleY: [1, 0.955, 1] }, transformOrigin: "50% 100%", duration: 0.23, repeat: 9, ease: "none" }, 0.95)
-      .fromTo(".manners1__sash", { xPercent: -125, rotate: -14 }, { xPercent: 0, rotate: -3.5, duration: 0.42, ease: "power4.in" }, 3.35)
-      .to(".manners1__lead", { keyframes: { x: [0, 34, -16, 7, 0], rotate: [0, 7, -4, 1.5, 0] }, duration: 0.75, ease: "none" }, 3.74)
+      .to(".manners1__lead", { keyframes: { scaleX: [1, 1.045, 1], scaleY: [1, 0.955, 1] }, transformOrigin: "50% 100%", duration: 0.24, repeat: 9, ease: "none" }, 0.96)
+      .fromTo(".manners1__sash", { xPercent: -125, rotate: -14 }, { xPercent: 0, rotate: -3.5, duration: 0.42, ease: "power4.in" }, 3.42)
+      .to(".manners1__lead", { keyframes: { x: [0, 34, -16, 7, 0], rotate: [0, 7, -4, 1.5, 0] }, duration: 0.75, ease: "none" }, 3.81)
       .call(() => {
         speed[0]! -= 3;
         speed[1]! += 3;
         turn += 160;
         actor.current?.look(null);
         actor.current?.mood(manners.curses > manners.polite ? "angry" : manners.curses > manners.polite * 0.4 ? "sly" : "happy");
-      }, [], 3.76)
-      .fromTo(".manners1__sash > div", { scaleX: 1.12, scaleY: 0.72 }, { scaleX: 1, scaleY: 1, duration: 0.8, ease: "elastic.out(1, 0.4)" }, 3.77);
+      }, [], 3.83)
+      .fromTo(".manners1__sash > div", { scaleX: 1.12, scaleY: 0.72 }, { scaleX: 1, scaleY: 1, duration: 0.8, ease: "elastic.out(1, 0.4)" }, 3.84);
+    for (const i of [0, 3, 6, 9]) hear(tl, "squeak", 0.96 + i * 0.24, { pan: i % 2 ? 0.4 : -0.4 });
+    if (manners.polite > 0) hear(tl, "sparkle", 2.4, { gain: 0.6 });
+    hear(tl, "swish", 3.6, { pan: -0.4 });
+    hear(tl, "stamp", 3.84, { duck: 0.35 });
+    hear(tl, manners.curses > manners.polite ? "aww" : "ooh", 4.08, { gain: 0.8 });
     note(tl, ".manners1__note", 4.3);
     return stop;
   });

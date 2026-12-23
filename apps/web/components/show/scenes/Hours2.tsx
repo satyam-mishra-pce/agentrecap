@@ -4,7 +4,7 @@ import { formatHour } from "@agentrecap/shared";
 import { useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
 import { groundFor } from "@/lib/cast";
-import { Fit, INK, Words, clamp, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
+import { Fit, INK, Words, clamp, hear, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
 import type { Take } from "../variants";
 
 /** Twenty-four hours in one stack of lettering. The busy ones sit on the quiet ones until they are flat. */
@@ -117,6 +117,10 @@ function Squeeze({ data, lead }: SceneProps) {
         free = true;
         actor.current?.mood("sly");
       }, [], 4.3);
+    hear(tl, "whoosh", 0, { pan: -0.5 });
+    hear(tl, "thud", 0.24);
+    hear(tl, "pop", 0.4);
+    hear(tl, "good", 3.2 + clamp(0.35 + (24 - clock24.peak) * 0.035, 0.35, 1.1), { duck: 0.15 });
     say(tl, ".hours2__line", 3.9);
     note(tl, ".hours2__note", 4.5);
     return () => {

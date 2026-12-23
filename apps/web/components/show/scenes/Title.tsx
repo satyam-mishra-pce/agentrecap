@@ -3,7 +3,7 @@
 import gsap from "gsap";
 import { useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
-import { Fit, useScene, type SceneProps } from "../kit";
+import { Fit, hear, useScene, type SceneProps } from "../kit";
 import type { Take, TitleExtra, Takes } from "../variants";
 import { title1 } from "./Title1";
 import { title2 } from "./Title2";
@@ -27,6 +27,8 @@ export function Title({ data, lead, name, landed }: SceneProps & TitleExtra) {
       .call(() => actor.current?.mood("rest"), [], 1.7)
       .fromTo(".title__bubble", { scale: 0, rotate: -24 }, { scale: 1, rotate: -4, duration: 0.8, ease: "elastic.out(1, 0.5)" }, 1.55);
     gsap.set(".star", { transformOrigin: "50% 100%" });
+    hear(tl, "thud", 0.28);
+    hear(tl, "bang", 0.5, { gain: 0.8, duck: 0.3 });
   });
 
   return (
