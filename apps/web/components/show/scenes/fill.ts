@@ -23,6 +23,8 @@ export function useFill<T extends HTMLElement>(most: (width: number) => number) 
         else hi = mid;
       }
       el.style.fontSize = `${lo}px`;
+      // What follows may close up on a short text.
+      el.style.setProperty("--used", `${inner.offsetHeight}px`);
     };
     fit();
     let live = true;

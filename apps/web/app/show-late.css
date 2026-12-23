@@ -311,9 +311,11 @@
   inset: 0;
 }
 
+/* Over the tap zone, or the owner could never reach the buttons. Taps fall through everything else. */
 .exhibit1__copy {
   position: absolute;
-  z-index: 1;
+  z-index: 5;
+  pointer-events: none;
   top: calc(var(--top) + 3dvh);
   left: calc(var(--edge) * 1.4);
   width: min(86vw, 1300px);
@@ -321,8 +323,10 @@
 }
 
 .exhibit1__quote {
-  height: 50dvh;
+  --room: 50dvh;
+  height: var(--room);
   max-width: 78vw;
+  margin-bottom: calc(var(--used, var(--room)) - var(--room));
   font-weight: 900;
   font-stretch: 62%;
   line-height: 0.94;
@@ -345,7 +349,7 @@
 .exhibit1__night {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 6;
   width: 100%;
   height: 100%;
   pointer-events: none;
@@ -354,7 +358,7 @@
 .exhibit1__lead {
   --size: min(42dvh, 54vw);
   position: absolute;
-  z-index: 3;
+  z-index: 6;
   right: 5vw;
   bottom: calc(var(--size) * -0.2);
   width: var(--size);
@@ -1314,7 +1318,7 @@
 }
 
 .card--1 .card__stats dd {
-  font-size: calc(var(--w) * 0.058);
+  font-size: calc(var(--w) * 0.058 * var(--squeeze, 1));
 }
 
 /* Poster 2: sideways -------------------------------------------------------- */
@@ -1385,7 +1389,7 @@
 }
 
 .card--2 .card__stats dd {
-  font-size: calc(var(--w) * 0.05);
+  font-size: calc(var(--w) * 0.05 * var(--squeeze, 1));
 }
 
 /* Narrow screens ----------------------------------------------------------- */
@@ -1409,8 +1413,8 @@
     margin-bottom: 1.6dvh;
   }
 
-  .show .hours1__line,
-  .show .hours2__line {
+  .show .line.hours1__line,
+  .show .line.hours2__line {
     font-size: min(4.6dvh, 7.6vw);
   }
 
@@ -1473,7 +1477,7 @@
   }
 
   .exhibit1__quote {
-    height: 38dvh;
+    --room: 38dvh;
     max-width: 88vw;
   }
 
@@ -1481,9 +1485,9 @@
     --size: min(30dvh, 66vw);
   }
 
+  /* The cord would hang through the pause button. */
   .exhibit1__lamp {
-    right: 1vw;
-    width: 9dvh;
+    display: none;
   }
 
   .exhibit2__slide {
@@ -1706,8 +1710,8 @@
     right: -3vw;
   }
 
-  .show .report1__verdict,
-  .show .report2__verdict {
+  .show .line.report1__verdict,
+  .show .line.report2__verdict {
     font-size: min(4.4dvh, 8vw);
   }
 
@@ -1805,8 +1809,8 @@
     --fit: 13dvh;
   }
 
-  .show .hours1__line,
-  .show .hours2__line {
+  .show .line.hours1__line,
+  .show .line.hours2__line {
     font-size: 8.4dvh;
   }
 
@@ -1828,7 +1832,7 @@
   }
 
   .exhibit1__quote {
-    height: 44dvh;
+    --room: 44dvh;
   }
 
   .exhibit2__slide {
@@ -1849,7 +1853,7 @@
     font-size: 15px;
   }
 
-  .show .bill1__note {
+  .show .line.bill1__note {
     width: 50vw;
     font-size: 7.6dvh;
   }
@@ -1909,8 +1913,8 @@
     font-size: 11px;
   }
 
-  .show .report1__verdict,
-  .show .report2__verdict {
+  .show .line.report1__verdict,
+  .show .line.report2__verdict {
     font-size: 6.6dvh;
   }
 
@@ -1922,5 +1926,21 @@
   .show .report1__remark {
     font-size: 4.2dvh;
     line-height: 1.15;
+  }
+}
+
+/* Fewer moves asked for ----------------------------------------------------- */
+
+/*
+ * globals.css gives everything a 0.01ms transition here, which is enough for lettering to be measured
+ * before its new width or size has taken hold. Text that sizes itself has to change at once.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .fit__probe,
+  .exhibit1__quote,
+  .exhibit1__quote *,
+  .exhibit2__quote,
+  .exhibit2__quote * {
+    transition-property: none !important;
   }
 }

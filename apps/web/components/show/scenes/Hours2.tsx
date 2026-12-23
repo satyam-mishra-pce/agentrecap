@@ -153,7 +153,7 @@ function Squeeze({ data, lead }: SceneProps) {
 }
 
 export const hours2: Take = {
-  color: ({ lead }) => groundFor(lead, ["#d8f53c", "#ff8ac9"]),
+  color: ({ lead }) => groundFor(lead, ["#d8f53c", "#7fd3ff"]),
   ink: () => INK,
   hold: () => 8.4,
   said: ({ data }) => `${formatHour(data.clock!.peak)} won the day. ${data.clock!.line} ${data.clock!.note}`,

@@ -33,12 +33,14 @@ function Duvet({ data, lead }: SceneProps) {
     const size = sleeper.offsetWidth;
     const copy = el.querySelector(".hours1__copy")!.getBoundingClientRect();
     const tall = w < h * 0.95;
+    // Far enough out for both eyes to clear the hem, wherever this one keeps them.
+    const out = Math.max(...lead.eyes.map((eye) => eye.y + eye.r + 14)) / 240 + (tall ? 0.15 : 0);
     const most = Math.max(...clock24.hours);
     const share = clock24.hours.map((n) => n / most);
     const floor = h * (tall ? 0.12 : 0.15);
     // Nothing under the copy may rise into it, and the sleeper needs head room of their own.
     const under = Math.max(0.2, ...share.filter((_, i) => ((i + 1) / 24) * w > copy.left && (i / 24) * w < copy.right));
-    const room = Math.max(24, Math.min(h * 0.43, (h - floor - copy.bottom - 26 - (tall ? size * 0.66 : 0)) / under));
+    const room = Math.max(24, Math.min(h * 0.43, (h - floor - copy.bottom - 26 - (tall ? size * out : 0)) / under));
     const y = new Float32Array(KNOTS).fill(floor * 0.8);
     const v = new Float32Array(KNOTS);
     const raised = new Float32Array(24);
@@ -119,7 +121,7 @@ function Duvet({ data, lead }: SceneProps) {
     if (clock.reduced) {
       at.hour = 24;
       for (let i = 0; i < 60; i++) frame(1 / 60, 0);
-      Object.assign(at, { hour: peak, lump: 0, rise: 0.66 });
+      Object.assign(at, { hour: peak, lump: 0, rise: out });
       for (let i = 0; i < 160; i++) frame(1 / 60, 0);
     }
     const stop = clock.reduced ? () => {} : loop(clock, frame);
@@ -127,7 +129,7 @@ function Duvet({ data, lead }: SceneProps) {
       .to(at, { hour: peak, duration: clamp(0.4 + (24 - clock24.peak) * 0.03, 0.4, 1), ease: "power2.inOut" }, 2.85)
       .call(() => actor.current?.mood("wide"), [], 3.75)
       .to(at, { lump: 0, duration: 0.5, ease: "power2.out" }, 3.8)
-      .to(at, { rise: 0.66, duration: 0.9, ease: "elastic.out(1, 0.45)" }, 3.8)
+      .to(at, { rise: out, duration: 0.9, ease: "elastic.out(1, 0.45)" }, 3.8)
       .call(() => {
         free = true;
         actor.current?.mood(clock24.peak < 6 || clock24.peak > 21 ? "drowsy" : "rest");

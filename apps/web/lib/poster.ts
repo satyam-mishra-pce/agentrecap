@@ -14,3 +14,6 @@ export function closeUpTop(member: CastMember, eyeLine = 0.37): number {
   const y = (member.eyes[0].y + member.eyes[1].y) / 2;
   return eyeLine - (y / 240) * CLOSE;
 }
+
+/** Most figures are figures. Now and then one is the name of a tool, and has to be set smaller to fit its column. */
+export const figureScale = (value: string): number => (/\d/.test(value) ? 1 : Math.min(1, 6 / value.length));

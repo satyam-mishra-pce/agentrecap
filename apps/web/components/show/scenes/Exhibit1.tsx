@@ -99,11 +99,12 @@ function Torch({ data, quote, lead, choice }: SceneProps & ExhibitExtra) {
       .call(() => actor.current?.mood("wide", true), [], 0.1)
       .to(spot, { r: radius, duration: 0.35, ease: "back.out(2.2)" }, 0.65);
     let at = 0.8;
+    const hop = Math.min(0.34, 1.6 / lines.length);
     lines.forEach((line) => {
       const reach = Math.max(0, line.right - line.left - radius * 1.3);
-      const long = Math.max(0.22, ((line.right - line.left) / total) * reading);
-      tl.to(spot, { x: line.left + radius * 0.65, y: line.y, duration: 0.34, ease: "power3.inOut" }, at).to(spot, { x: line.left + radius * 0.65 + reach, duration: long, ease: "sine.inOut" }, at + 0.34);
-      at += 0.34 + long;
+      const long = Math.max(0.2, ((line.right - line.left) / total) * reading);
+      tl.to(spot, { x: line.left + radius * 0.65, y: line.y, duration: hop, ease: "power3.inOut" }, at).to(spot, { x: line.left + radius * 0.65 + reach, duration: long, ease: "sine.inOut" }, at + hop);
+      at += hop + long;
     });
     tl.to(spot, { r: radius * 0.7, duration: 0.16, ease: "power2.in" }, at + 0.05)
       .call(() => {

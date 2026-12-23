@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { castSvg, svgDataUrl, type CastMember, type Pose } from "./cast";
 import widths from "./og-widths.json";
-import { CLOSE, closeUpTop, posterPaper } from "./poster";
+import { CLOSE, closeUpTop, figureScale, posterPaper } from "./poster";
 import type { ShowData } from "./show";
 import { titleLines } from "./title";
 
@@ -184,7 +184,7 @@ function Figures({ data, label, value, width, across = 4, gap = 0 }: { data: Sho
       {data.stats.map((stat, i) => (
         <div key={stat.label} style={{ display: "flex", flexDirection: "column", ...(across === 2 ? { width: i % 2 ? "44%" : "56%" } : {}) }}>
           <span style={{ fontSize: label }}>{stat.label}</span>
-          <span style={{ fontSize: value, fontFamily: "Cut88", lineHeight: 1.1, letterSpacing: value * -0.03 }}>{stat.value}</span>
+          <span style={{ fontSize: value * figureScale(stat.value), fontFamily: "Cut88", lineHeight: 1.1, letterSpacing: value * -0.03 }}>{stat.value}</span>
         </div>
       ))}
     </div>

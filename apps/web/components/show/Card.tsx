@@ -2,7 +2,7 @@
 
 import { forwardRef, type CSSProperties, type ReactNode } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
-import { CLOSE, closeUpTop, posterPaper } from "@/lib/poster";
+import { CLOSE, closeUpTop, figureScale, posterPaper } from "@/lib/poster";
 import type { ShowData } from "@/lib/show";
 import { titleLines } from "@/lib/title";
 import { Fit } from "./kit";
@@ -34,7 +34,7 @@ export const Card = forwardRef<ActorHandle, { data: ShowData; signature: ReactNo
         {data.stats.map((s) => (
           <div key={s.label}>
             <dt>{s.label}</dt>
-            <dd>{s.value}</dd>
+            <dd style={pick === 0 ? undefined : ({ "--squeeze": figureScale(s.value) } as CSSProperties)}>{s.value}</dd>
           </div>
         ))}
       </dl>
