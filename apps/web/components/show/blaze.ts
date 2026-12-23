@@ -15,7 +15,7 @@ uniform float uPower;
 uniform float uReach;
 uniform float uWind;
 uniform vec4 uBox;
-uniform sampler2D uMask;
+uniform sampler2D uHeat;
 out vec4 outColor;
 float rand(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 float noise(vec2 p) {
@@ -23,10 +23,10 @@ float noise(vec2 p) {
   f = f * f * (3.0 - 2.0 * f);
   return mix(mix(rand(i), rand(i + vec2(1, 0)), f.x), mix(rand(i + vec2(0, 1)), rand(i + vec2(1, 1)), f.x), f.y);
 }
-float fuel(vec2 p) {
-  vec2 q = (p - uBox.xy) / uBox.zw;
-  if (q.x < 0.0 || q.x > 1.0 || q.y < 0.0 || q.y > 1.0) return 0.0;
-  return texture(uMask, q).r;
+float field(vec2 p) {
+  vec2 q = vec2((p.x - uBox.x) / uBox.z, (p.y - uBox.y + uReach) / (uBox.w + uReach));
+  if (q.y < 0.0 || q.y > 1.0) return 0.0;
+  return texture(uHeat, q).r;
 }
 void main() {
   vec2 p = vec2(gl_FragCoord.x / uDpr, uView.y - gl_FragCoord.y / uDpr);
@@ -36,14 +36,9 @@ void main() {
   float a = noise(vec2(p.x * s * 1.5, p.y * s * 0.62 + t * 3.1));
   float b = noise(vec2(p.x * s * 3.4 + 9.0, p.y * s * 1.5 + t * 5.2));
   float lick = a * 0.68 + b * 0.32;
-  float heat = 0.0;
-  // Nothing burns below the letters or far above them.
-  if (p.y < uBox.y + uBox.w && p.y > uBox.y - uReach) for (int i = 0; i < 40; i++) {
-    float k = (float(i) + 0.5) / 40.0;
-    float d = k * uReach;
-    vec2 q = p + vec2((a - 0.5) * d * 0.55 - uWind * d * k, d);
-    heat = max(heat, fuel(q) * (1.0 - k));
-  }
+  // Higher up, the air has had longer to push the flame around.
+  float high = 1.0 - field(p);
+  float heat = field(p + vec2((a - 0.5) * 0.5 - uWind * high, 0.0) * high * uReach);
   heat = (heat + (lick - 0.52) * 1.05 * smoothstep(0.0, 0.25, heat)) * smoothstep(0.0, 0.2, heat) * uPower;
   float e = fwidth(heat) + 1e-4;
   float red = smoothstep(0.2 - e, 0.2 + e, heat);
@@ -73,6 +68,8 @@ export class Blaze {
   private gl: WebGL2RenderingContext;
   private u: Record<string, WebGLUniformLocation | null> = {};
   private mask = document.createElement("canvas");
+  private margin = 10;
+  private rows: number;
   private size: { w: number; h: number; dpr: number };
 
   constructor(
@@ -102,7 +99,7 @@ export class Blaze {
     gl.attachShader(program, make(gl.FRAGMENT_SHADER, FRAGMENT));
     gl.linkProgram(program);
     gl.useProgram(program);
-    for (const n of ["uView", "uDpr", "uTime", "uPower", "uReach", "uWind", "uBox", "uMask"]) this.u[n] = gl.getUniformLocation(program, n);
+    for (const n of ["uView", "uDpr", "uTime", "uPower", "uReach", "uWind", "uBox", "uHeat"]) this.u[n] = gl.getUniformLocation(program, n);
     gl.bindVertexArray(gl.createVertexArray());
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
     for (const [k, v] of [
@@ -113,24 +110,40 @@ export class Blaze {
     ] as const)
       gl.texParameteri(gl.TEXTURE_2D, k, v);
     gl.viewport(0, 0, canvas.width, canvas.height);
-    this.mask.width = 640;
-    this.mask.height = Math.max(32, Math.round((640 * box.h) / box.w));
+    // Coarse, because it only has to say how hot it is, and that is a blurry thing to begin with.
+    this.mask.width = 180;
+    this.mask.height = Math.max(16, Math.round(((this.mask.width - this.margin * 2) * box.h) / box.w));
+    this.rows = this.mask.height + Math.round((this.mask.height * reach) / box.h);
   }
 
-  /** Lays the fuel: the same text, over the same width, as the lettering on the page. */
+  /** Lays the fuel, the same text over the same width as the lettering on the page, and lets the heat rise off it. */
   fuel(text: string, width: number) {
-    const { gl, mask, box, family } = this;
-    const ctx = mask.getContext("2d")!;
-    const k = mask.width / box.w;
+    const { gl, mask, box, family, margin, rows } = this;
+    const ctx = mask.getContext("2d", { willReadFrequently: true })!;
+    const [w, h] = [mask.width, mask.height];
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = "#000";
-    ctx.fillRect(0, 0, mask.width, mask.height);
-    ctx.fillStyle = "#fff";
-    ctx.font = `900 ${mask.height / 0.675}px ${family}`;
+    ctx.clearRect(0, 0, w, h);
+    ctx.font = `900 ${h / 0.675}px ${family}`;
     const natural = ctx.measureText(text).width || 1;
-    ctx.setTransform((width * k) / natural, 0, 0, 1, 0, 0);
-    ctx.fillText(text, 0, mask.height);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, mask);
+    ctx.setTransform((width * (w - margin * 2)) / box.w / natural, 0, 0, 1, margin, 0);
+    ctx.fillText(text, 0, h);
+    const letters = ctx.getImageData(0, 0, w, h).data;
+    const out = new Uint8Array(w * rows);
+    const cooling = 1 / (rows - h);
+    let below = new Float32Array(w);
+    // From the bottom row up: a letter is as hot as it gets, air is a little cooler than whatever is under it.
+    for (let y = rows - 1; y >= 0; y--) {
+      const row = new Float32Array(w);
+      const from = (y - (rows - h)) * w;
+      for (let x = 0; x < w; x++) {
+        const rising = below[x]! * 0.5 + (below[x - 1] ?? 0) * 0.25 + (below[x + 1] ?? 0) * 0.25 - cooling;
+        row[x] = Math.max(rising, from >= 0 ? letters[(from + x) * 4 + 3]! / 255 : 0, 0);
+        out[y * w + x] = row[x]! * 255;
+      }
+      below = row;
+    }
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, w, rows, 0, gl.RED, gl.UNSIGNED_BYTE, out);
   }
 
   draw(time: number) {
@@ -143,8 +156,10 @@ export class Blaze {
     gl.uniform1f(u.uPower!, this.power);
     gl.uniform1f(u.uReach!, this.reach);
     gl.uniform1f(u.uWind!, this.wind);
-    gl.uniform4f(u.uBox!, box.x, box.y, box.w, box.h);
-    gl.uniform1i(u.uMask!, 0);
+    // The field is wider than the letters, so the edges have somewhere to lean.
+    const side = (box.w * this.margin) / (this.mask.width - this.margin * 2);
+    gl.uniform4f(u.uBox!, box.x - side, box.y, box.w + side * 2, box.h);
+    gl.uniform1i(u.uHeat!, 0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 

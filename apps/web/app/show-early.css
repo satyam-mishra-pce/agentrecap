@@ -973,7 +973,7 @@
   display: flex;
   flex-direction: column;
   gap: 3.4dvh;
-  padding: 4.4dvh 2.6vw 6dvh;
+  padding: 6.4dvh 2.6vw 6dvh;
   background: #fff;
 }
 
@@ -1108,7 +1108,7 @@
 
   .chart__sheet {
     gap: 2.4dvh;
-    padding: 2.6dvh 4vw 3.6dvh;
+    padding: 4dvh 4vw 3.6dvh;
   }
 
   .chart__row:not(:last-child)::after {
@@ -1400,7 +1400,7 @@
   }
 
   .leash {
-    --road: 21dvh;
+    --road: 18dvh;
   }
 
   .leash__strip--hills {
@@ -1412,12 +1412,12 @@
   }
 
   .leash__you {
-    --size: min(22dvh, 42vw);
+    --size: min(22dvh, 35vw);
     left: 2vw;
   }
 
   .leash__dog {
-    --size: min(25dvh, 49vw);
+    --size: min(25dvh, 43vw);
     right: 3vw;
   }
 }
