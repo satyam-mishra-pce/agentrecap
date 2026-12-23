@@ -6,6 +6,8 @@ import { Actor, type ActorHandle } from "@/components/Actor";
 import { groundFor } from "@/lib/cast";
 import { INK, Words, clamp, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
 import type { Take, Takes } from "../variants";
+import { voice1 } from "./Voice1";
+import { voice2 } from "./Voice2";
 
 const WARM = ["#ffd21f", "#ffb51c", "#ff9a1a", "#ff7f1a"];
 const COOL = ["#8fe3ff", "#6bd0ff", "#4abaff", "#2ba2ff"];
@@ -105,4 +107,4 @@ const voice0: Take = {
   View: Voice,
 };
 
-export const voiceTakes: Takes = [voice0, voice0, voice0];
+export const voiceTakes: Takes = [voice0, voice1, voice2];

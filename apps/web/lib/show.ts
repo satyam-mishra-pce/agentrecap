@@ -88,6 +88,8 @@ export interface Affair {
   /** What they say about you when you are in the room. */
   chat: Message[];
   hops: number;
+  /** Whoever you left the other one for. */
+  settled?: number;
   line: string;
   note: string;
 }
@@ -249,14 +251,15 @@ function buildAffair(p: RecapPayloadV1, pick: Pick): Affair | null {
   const moved = p.behavior.harnessesMigrated;
   const hops = p.behavior.sameRepoSwitches;
 
-  const base = { lovers, chat: gossip(lovers, p.totals.prompts > 0 ? "prompts" : "sessions", hops >= 3) };
+  const what = p.totals.prompts > 0 ? "prompts" : "sessions";
+  const base = { lovers, chat: gossip(lovers, what, hops >= 3) };
   const kept = Math.min(99, share);
 
   if (!second) {
     const [line, note] = (
       [
         [`100% loyal to ${top.name}.`, "All year. Nobody does that."],
-        [`${top.name} had the whole bed.`, "Nobody else got so much as a pillow."],
+        [`Every photo has ${top.name} in it.`, "We looked for somebody else. There is nobody else."],
         [`Just you and ${top.name} in here.`, "One agent, every session. It has started saying “we”."],
       ] as const
     )[pick];
@@ -266,7 +269,7 @@ function buildAffair(p: RecapPayloadV1, pick: Pick): Affair | null {
     const [line, note] = (
       [
         [`You went behind ${top.name}'s back ${formatNumber(hops)} times.`, "Same repo. Same bug. Different agent."],
-        [`${formatNumber(hops)} times, you rolled over to someone else.`, `Without leaving the repo. ${top.name} was awake.`],
+        [`Seen with someone else ${formatNumber(hops)} times.`, `In the repo you share with ${top.name}. You did not even change rooms.`],
         ["They made a group chat about you.", `You swapped agents mid-repo ${formatNumber(hops)} times. They compared notes.`],
       ] as const
     )[pick];
@@ -277,16 +280,17 @@ function buildAffair(p: RecapPayloadV1, pick: Pick): Affair | null {
     const [line, note] = (
       [
         [`You left ${from} for ${to}.`, `It was ${month}. They talk about it.`],
-        [`${from} woke up and you were with ${to}.`, `That was ${month}. The pillow was still warm.`],
+        [`Spotted in ${month}, leaving with ${to}.`, `${from} has been cropped out.`],
         [`${from} found out in the group chat.`, `You moved to ${to} in ${month} and told no one.`],
       ] as const
     )[pick];
-    return { ...base, hops: 1, line, note };
+    const settled = Math.max(0, lovers.findIndex((l) => l.name === to));
+    return { ...base, hops: 1, settled, line, note };
   }
   const [line, note] = (
     [
       [`${top.name} was your main. ${second.name} was on the side.`, `${top.name} got ${kept}%. The rest got scraps.`],
-      [`${top.name} got the middle. ${second.name} got the edge.`, `${kept}% of the blanket was spoken for.`],
+      [`${top.name} for the cameras. ${second.name} for after.`, `${kept}% of your ${what} went to ${top.name}. The rest left by the back door.`],
       [`${top.name} did not know about ${second.name}.`, `It does now. ${kept}% is not all of you.`],
     ] as const
   )[pick];

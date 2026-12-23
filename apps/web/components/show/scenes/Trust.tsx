@@ -7,6 +7,8 @@ import { Dots } from "../dots";
 import { groundFor } from "@/lib/cast";
 import { Fit, loop, note, usePointer, useScene, type SceneProps } from "../kit";
 import type { Take, Takes } from "../variants";
+import { trust1 } from "./Trust1";
+import { trust2 } from "./Trust2";
 
 /** Halfway between the ground and white, so the field stays behind the number. */
 function tint(ground: string): [number, number, number] {
@@ -103,4 +105,4 @@ const trust0: Take = {
   View: Trust,
 };
 
-export const trustTakes: Takes = [trust0, trust0, trust0];
+export const trustTakes: Takes = [trust0, trust1, trust2];
