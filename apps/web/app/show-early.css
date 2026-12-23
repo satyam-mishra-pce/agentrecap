@@ -621,7 +621,7 @@
   --face: max(112cqh, 62cqw);
   position: absolute;
   left: 44%;
-  top: 26%;
+  top: min(26cqh, 68cqh - var(--face) * 0.4);
   width: var(--face);
   aspect-ratio: 1;
   margin-left: calc(var(--face) / -2);
@@ -1447,6 +1447,16 @@
     bottom: calc(var(--floor) + var(--pane) * 0.88 + 5dvh);
   }
 
+  .load__stack {
+    width: 580px;
+    margin-left: -290px;
+  }
+
+  .allow__value {
+    --fit: 18dvh;
+    margin-bottom: 7dvh;
+  }
+
   .load .intake__foot {
     padding-left: calc(var(--edge) * 1.4);
     text-align: left;
@@ -1457,8 +1467,8 @@
   }
 
   .leash__value {
-    --fit: 21dvh;
-    margin-bottom: 5dvh;
+    --fit: 19dvh;
+    margin-bottom: 7dvh;
   }
 
   /* Clear of the words, which end before the middle. */
