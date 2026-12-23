@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import type { Opening } from "@/components/wall/engine";
 import type { SceneProps } from "./kit";
 
 export { FIRST_MIX, SLIDES, mixFor, type Mix, type Pick, type SlideId } from "@/lib/mix";
@@ -16,3 +17,8 @@ export interface Take<X = {}> {
 }
 
 export type Takes<X = {}> = readonly [Take<X>, Take<X>, Take<X>];
+
+/** What a poster was wearing when it handed its character over, if one did. */
+export interface TitleExtra {
+  landed: Opening | null;
+}

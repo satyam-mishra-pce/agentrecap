@@ -6,6 +6,8 @@ import { Fit, INK, Words, fitCanvas, loop, note, say, usePointer, useScene, type
 import { groundFor } from "@/lib/cast";
 import { Pile } from "../pile";
 import type { Take, Takes } from "../variants";
+import { damage1 } from "./Damage1";
+import { damage2 } from "./Damage2";
 
 /** It rains tokens. Every ball is a real number of them, in the colour of whoever burned them. */
 export function Damage({ data, lead }: SceneProps) {
@@ -88,4 +90,4 @@ const damage0: Take = {
   View: Damage,
 };
 
-export const damageTakes: Takes = [damage0, damage0, damage0];
+export const damageTakes: Takes = [damage0, damage1, damage2];

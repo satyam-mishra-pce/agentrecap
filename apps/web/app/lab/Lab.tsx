@@ -14,14 +14,15 @@ interface LabProps {
   draft: boolean;
   mix: Mix;
   only?: SlideId;
+  stopAt?: number;
   /** Start from a stand-in for a wall poster, to watch it hand its character over. */
   poster?: string;
 }
 
-export function Lab({ payload, name, quote, draft, mix, only, poster }: LabProps) {
+export function Lab({ payload, name, quote, draft, mix, only, stopAt, poster }: LabProps) {
   // A visitor's page is rendered on the server, a draft never is. Same here, so mismatches show up.
   const [ready, setReady] = useState(!draft && (!only || only === "title"));
-  const [rehearsal] = useState({ mix, only });
+  const [rehearsal] = useState({ mix, only, stopAt });
   const stage = useStage();
 
   useEffect(() => {

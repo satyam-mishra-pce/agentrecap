@@ -1,1 +1,585 @@
 /* Second and third takes: title, intake, damage, affair, voice, trust. */
+
+/* Title 1: the stand-off --------------------------------------------------- */
+
+.title1__drift,
+.title1__lens {
+  position: absolute;
+  inset: 0;
+}
+
+.title1 .star svg {
+  position: absolute;
+  inset: 0;
+}
+
+.title1 text {
+  font-family: var(--font-anybody), sans-serif;
+  font-weight: 900;
+  font-stretch: 78%;
+  letter-spacing: -0.03em;
+  text-anchor: middle;
+}
+
+.title1__dated [data-pupil] circle,
+.title1__dated,
+.title1[data-stare] .title1__plain {
+  visibility: hidden;
+}
+
+.title1[data-stare] .title1__dated {
+  visibility: visible;
+}
+
+.title1__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  padding: 0 calc(var(--edge) * 1.4);
+  background: var(--ground);
+}
+
+.title1__bar--top {
+  top: 0;
+  height: calc(var(--top) + 19.5dvh);
+  align-items: flex-end;
+  /* Room for a tail on the last letter. */
+  padding-bottom: 5dvh;
+}
+
+.title1__bar--bottom {
+  bottom: 0;
+  height: 21dvh;
+  align-items: center;
+  text-align: center;
+}
+
+.title1__who {
+  --fit: 14dvh;
+}
+
+/* Title 2: moving into the zero -------------------------------------------- */
+
+.title2__who {
+  --fit: 11dvh;
+  position: absolute;
+  top: var(--top);
+  left: calc(var(--edge) * 1.4);
+  width: calc(100% - var(--edge) * 2.8);
+}
+
+.title2__grid {
+  position: absolute;
+  inset: calc(var(--top) + 15.5dvh) calc(var(--edge) * 1.4) calc(var(--edge) * 1.4);
+}
+
+.title2__cell {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 50%;
+}
+
+.title2__rise {
+  height: 100%;
+}
+
+.title2__cell .fit {
+  --fit: 100%;
+}
+
+.title2__zero {
+  --rim: clamp(22px, 5vw, 80px);
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border: var(--rim) solid currentColor;
+  border-radius: calc(var(--rim) * 2.2);
+}
+
+.title2__tenant {
+  position: absolute;
+  left: 50%;
+  bottom: -5%;
+  width: min(100%, 44dvh);
+  aspect-ratio: 1;
+  translate: -50% 0;
+}
+
+.title2__tenant svg {
+  width: 100%;
+  height: 100%;
+}
+
+.title2__note {
+  position: absolute;
+  z-index: 2;
+  right: 6vw;
+  bottom: 8dvh;
+  width: 7.4em;
+  padding: 0.9em 0.8em 1.1em;
+  background: #fff;
+  color: var(--ink);
+  font-size: clamp(1.35rem, 2.3vw, 2.3rem);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+@media (max-aspect-ratio: 19/20) {
+  .title1__bar--top {
+    height: calc(var(--top) + 15dvh);
+  }
+
+  .title1__who {
+    --fit: 11dvh;
+  }
+}
+
+/* Intake 1: security -------------------------------------------------------- */
+
+.xray {
+  --floor: 21dvh;
+  --pane: min(46dvh, 34vw);
+}
+
+.xray__rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--floor) - 5dvh);
+  height: 5dvh;
+  background: radial-gradient(circle at 50% 50%, #a6efc4 0 0.8dvh, transparent 0.85dvh) 50% 50% / 5.6dvh 100% repeat-x, var(--ink);
+}
+
+.xray__belt {
+  position: absolute;
+  left: 0;
+  bottom: var(--floor);
+  display: flex;
+  align-items: flex-end;
+  gap: calc(var(--pane) * 0.24);
+  width: max-content;
+}
+
+.bag__body {
+  position: relative;
+  min-width: calc(var(--pane) * 0.86);
+  padding: calc(var(--pane) * 0.3) 0.36em 0.32em;
+  border-radius: 0.3em;
+  background: var(--shell);
+  color: var(--on-shell);
+  font-size: calc(var(--pane) * 0.24);
+  transform-origin: 50% 100%;
+}
+
+.bag__grip {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 1em;
+  height: 0.3em;
+  margin-left: -0.5em;
+  border: 0.09em solid var(--shell);
+  border-bottom: 0;
+  border-radius: 0.16em 0.16em 0 0;
+}
+
+.bag b {
+  display: block;
+  font-weight: 900;
+  font-stretch: 92%;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.bag span {
+  display: block;
+  font-size: 0.32em;
+  font-weight: 800;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.xray__agent {
+  --size: 34dvh;
+  position: absolute;
+  left: calc(50% - var(--size) / 2);
+  bottom: calc(var(--floor) + var(--pane) * 0.88);
+  width: var(--size);
+  height: var(--size);
+}
+
+.xray__machine {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--floor) - 9dvh);
+  width: calc(var(--pane) * 1.42);
+  height: calc(var(--pane) + 13dvh);
+  margin-left: calc(var(--pane) * -0.71);
+  border-radius: 4.5dvh;
+  background: #ff5f3c;
+}
+
+.xray__lamp {
+  position: absolute;
+  top: 1.5dvh;
+  right: 3.4dvh;
+  width: 2dvh;
+  height: 2dvh;
+  border-radius: 50%;
+  background: #ffd9a0;
+}
+
+.xray__window {
+  --glass: #101a5c;
+  --ray: #7df3ff;
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 9dvh;
+  height: calc(var(--pane) - 1dvh);
+  overflow: hidden;
+  border-radius: 2.4dvh;
+  background: var(--glass);
+}
+
+.xray__window .xray__belt {
+  bottom: 0;
+}
+
+.xray__window .bag__body {
+  background: color-mix(in srgb, var(--ray) 14%, transparent);
+  color: var(--ray);
+  box-shadow: inset 0 0 0 0.05em var(--ray);
+}
+
+.xray__window .bag__grip {
+  border-color: var(--ray);
+}
+
+.xray__window .bag svg {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--pane) * 0.03);
+  width: calc(var(--pane) * 0.27);
+  height: calc(var(--pane) * 0.27);
+  margin-left: calc(var(--pane) * -0.135);
+  opacity: 0.75;
+  fill: none;
+  stroke: var(--ray);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.xray__scan {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  background: var(--ray);
+}
+
+.xray__say,
+.load__say {
+  position: absolute;
+  z-index: 3;
+  padding: 0.5em 0.75em 0.58em;
+  border-radius: 0.5em;
+  background: #fff;
+  color: var(--ink);
+  font-size: clamp(1.35rem, 2.6vw, 2.7rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.xray__say {
+  left: calc(50% + 15dvh);
+  bottom: calc(var(--floor) + var(--pane) * 0.88 + 19dvh);
+  transform-origin: 0 100%;
+}
+
+/* Intake 2: the load -------------------------------------------------------- */
+
+.load {
+  --body: 36dvh;
+  --slab: min(19dvh, calc((100dvh - var(--top) - 22dvh) / var(--rows)));
+}
+
+.load__lift {
+  position: absolute;
+  inset: 0;
+}
+
+.load__agent {
+  position: absolute;
+  left: calc(50% - var(--body) / 2);
+  bottom: 2.4dvh;
+  width: var(--body);
+  height: var(--body);
+}
+
+.load__stack {
+  position: absolute;
+  left: 50%;
+  bottom: calc(2.4dvh + var(--body) * 0.85);
+  width: min(90vw, 1060px);
+  margin-left: calc(min(90vw, 1060px) / -2);
+}
+
+.slab {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--slab);
+}
+
+.slab__sway {
+  height: 100%;
+  padding: calc(var(--slab) * 0.17) 0.9em;
+  border-radius: calc(var(--slab) * 0.16);
+  transform-origin: 50% 100%;
+}
+
+.slab .fit {
+  --fit: 100%;
+}
+
+.load__say {
+  left: calc(50% + var(--body) * 1.02);
+  bottom: 2.6dvh;
+  background: var(--ink);
+  color: #fff;
+  transform-origin: 0 60%;
+}
+
+@media (max-aspect-ratio: 19/20) {
+  .xray {
+    --floor: 26dvh;
+    --pane: min(30dvh, 62vw);
+  }
+
+  .bag__body {
+    font-size: calc(var(--pane) * 0.25);
+  }
+
+  .xray__agent {
+    --size: 24dvh;
+  }
+
+  .xray__say {
+    left: auto;
+    right: 5vw;
+    bottom: calc(var(--floor) + var(--pane) * 0.88 + 23dvh);
+  }
+
+  .load {
+    --body: 24dvh;
+    --slab: min(13dvh, calc((100dvh - var(--top) - 27dvh) / var(--rows)));
+  }
+
+  .load__say {
+    left: auto;
+    right: 5vw;
+    bottom: auto;
+    top: calc(var(--top) + 0.6dvh);
+    transform-origin: 50% 100%;
+  }
+}
+
+/* Damage 1: the fire --------------------------------------------------------- */
+
+.blaze__value {
+  --fit: 25dvh;
+  position: absolute;
+  left: calc(var(--edge) * 1.4);
+  bottom: 13dvh;
+  width: 62vw;
+  color: var(--ink);
+}
+
+.blaze__label {
+  position: absolute;
+  left: calc(var(--edge) * 1.4);
+  bottom: 5dvh;
+}
+
+.blaze__lead {
+  --size: 46dvh;
+  position: absolute;
+  right: 3vw;
+  bottom: -5dvh;
+  width: var(--size);
+  height: var(--size);
+  transform-origin: 50% 100%;
+}
+
+.blaze__stick {
+  position: absolute;
+  right: 50%;
+  top: 62%;
+  height: 1.1dvh;
+  border-radius: 1dvh;
+  background: #5a2a06;
+  transform-origin: 100% 50%;
+}
+
+.blaze__mallow {
+  position: absolute;
+  left: -2dvh;
+  top: 50%;
+  width: 8dvh;
+  height: 6.6dvh;
+  margin-top: -3.3dvh;
+  border-radius: 2dvh;
+  background: #fff;
+}
+
+/* Damage 2: the hole --------------------------------------------------------- */
+
+.shaft__world {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+.shaft__band {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+.shaft__edge {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  width: 100%;
+  height: 5dvh;
+  margin-bottom: -1px;
+}
+
+.shaft__mark {
+  position: absolute;
+  right: 0;
+  top: 0;
+  padding: 0 var(--edge) 0.12em 0.5em;
+  border-bottom: 0.1em solid;
+  font-size: clamp(2rem, 4.6vw, 4.8rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.shaft__find {
+  position: absolute;
+  color: #fff;
+  opacity: 0.16;
+  font-size: 24dvh;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.shaft__beam {
+  position: absolute;
+  left: calc(var(--seat) - 34dvh);
+  top: -20dvh;
+  width: 68dvh;
+  height: 114dvh;
+  background: rgb(255 255 255 / 0.1);
+  clip-path: polygon(41% 0, 59% 0, 100% 100%, 0 100%);
+  transform-origin: 50% 0;
+}
+
+.shaft {
+  --seat: 73vw;
+  --body: 40dvh;
+}
+
+.shaft__pool {
+  position: absolute;
+  left: calc(var(--seat) - 34dvh);
+  bottom: 1dvh;
+  width: 68dvh;
+  height: 11dvh;
+  border-radius: 50%;
+  background: var(--pool);
+}
+
+.shaft__lead {
+  position: absolute;
+  left: calc(var(--seat) - var(--body) / 2);
+  bottom: 2dvh;
+  width: var(--body);
+  height: var(--body);
+}
+
+.shaft__puff {
+  position: absolute;
+  left: var(--seat);
+  bottom: 4dvh;
+  width: 7dvh;
+  height: 7dvh;
+  margin: 0 0 0 -3.5dvh;
+  border-radius: 50%;
+  background: var(--pool);
+}
+
+.shaft__value {
+  --fit: 27dvh;
+  position: absolute;
+  top: var(--top);
+  left: calc(var(--edge) * 1.4);
+  width: calc(100% - var(--edge) * 2.8);
+}
+
+.shaft__copy {
+  position: absolute;
+  left: calc(var(--edge) * 1.4);
+  top: calc(var(--top) + 31dvh);
+  width: 46vw;
+}
+
+.shaft__line {
+  margin-top: 0.45em;
+}
+
+@media (max-aspect-ratio: 19/20) {
+  .blaze__value {
+    --fit: 15dvh;
+    width: calc(100% - var(--edge) * 2.8);
+    bottom: 33dvh;
+  }
+
+  .blaze__label {
+    bottom: 28dvh;
+  }
+
+  .blaze__lead {
+    --size: 28dvh;
+    right: 2vw;
+    bottom: -3dvh;
+  }
+
+  .shaft {
+    --seat: 50vw;
+    --body: 32dvh;
+  }
+
+  .shaft__value {
+    --fit: 17dvh;
+  }
+
+  .shaft__copy {
+    top: calc(var(--top) + 20dvh);
+    width: calc(100% - var(--edge) * 2.8);
+  }
+}
+
+.shaft__shake {
+  position: absolute;
+  inset: 0;
+}

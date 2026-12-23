@@ -5,6 +5,8 @@ import { useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
 import { INK, useScene, type SceneProps } from "../kit";
 import type { Take, Takes } from "../variants";
+import { intake1 } from "./Intake1";
+import { intake2 } from "./Intake2";
 
 const PACE = 0.56;
 
@@ -76,8 +78,8 @@ export function Intake({ data, lead }: SceneProps) {
           {item}
         </p>
       ))}
-      <p className="title__bubble intake__bubble">We need to talk.</p>
-      <p className="intake__foot">Still only on your machine.</p>
+      <p className="title__bubble intake__bubble">{data.intake.bubble}</p>
+      <p className="intake__foot">{data.intake.foot}</p>
     </section>
   );
 }
@@ -90,4 +92,4 @@ const intake0: Take = {
   View: Intake,
 };
 
-export const intakeTakes: Takes = [intake0, intake0, intake0];
+export const intakeTakes: Takes = [intake0, intake1, intake2];

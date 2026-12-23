@@ -21,7 +21,7 @@ function readMix(text = ""): Mix {
 
 /**
  * Where takes are looked at while they are being made. Development only, no network, nothing published.
- * /lab?mix=damage:1,voice:2&only=damage&as=draft|visitor&fixture=normal|loyal|thin|small|moved|huge&quote=1&name=...&cast=<archetype>&poster=1
+ * /lab?mix=damage:1,voice:2&only=damage&as=draft|visitor&fixture=normal|loyal|thin|small|moved|huge&quote=1&name=...&cast=<archetype>&poster=1&at=<seconds to freeze at>
  */
 export default async function LabPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   if (process.env.NODE_ENV === "production") notFound();
@@ -42,6 +42,7 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
       draft={draft}
       mix={readMix(q.mix)}
       only={only}
+      stopAt={Number(q.at) || undefined}
       poster={q.poster === "1" ? castFor(payload.archetypeId).id : undefined}
     />
   );

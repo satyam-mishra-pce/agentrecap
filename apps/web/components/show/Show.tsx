@@ -30,7 +30,7 @@ export interface ShowProps {
   /** Straight from the terminal. Nothing has been uploaded and the ending is still a surprise. */
   draft?: { quote: HighlightQuote | null; cliVersion: string };
   /** The lab: takes chosen by hand, one scene held if asked for, and nothing leaves the page. */
-  rehearsal?: { mix: Mix; only?: SlideId };
+  rehearsal?: { mix: Mix; only?: SlideId; /** Seconds in, at which everything freezes. */ stopAt?: number };
 }
 
 interface Scene {
@@ -215,6 +215,13 @@ export function Show({ payload: given, name: givenName, live: givenLive, draft, 
   useEffect(() => {
     pauseClock(clock, frozen);
   }, [clock, frozen, take]);
+
+  const stopAt = rehearsal?.stopAt;
+  useEffect(() => {
+    if (!stopAt) return;
+    const t = window.setTimeout(() => setPaused(true), stopAt * 1000);
+    return () => window.clearTimeout(t);
+  }, [stopAt]);
 
   // The bar at the top is the only timer: when it fills, the show moves on.
   useEffect(() => {
