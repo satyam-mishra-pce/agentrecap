@@ -4,7 +4,6 @@ import { formatHour } from "@agentrecap/shared";
 import { useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
 import { groundFor } from "@/lib/cast";
-import { scale, sound } from "@/lib/sound";
 import { Fit, INK, Words, clamp, hear, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
 import type { Take } from "../variants";
 
@@ -90,11 +89,6 @@ function Squeeze({ data, lead }: SceneProps) {
         rows[shown]?.removeAttribute("data-on");
         rows[lit]!.setAttribute("data-on", "");
         shown = lit;
-        // The day as a tune: the busier the hour, the higher and louder its note.
-        if (!clock.reduced) {
-          const busy = clock24.hours[lit]! / Math.max(...clock24.hours);
-          sound.sfx("wood", { semi: scale(Math.round(busy * 9) - 3), gain: 0.4 + busy * 0.6, pan: lit / 16 - 0.72 });
-        }
         if (tally.current) tally.current.textContent = clock24.tally(clock24.hours[lit]!);
       }
       // The lead rides whichever row is open, with the weight of somebody in a lift.
@@ -126,7 +120,7 @@ function Squeeze({ data, lead }: SceneProps) {
     hear(tl, "whoosh", 0, { pan: -0.5 });
     hear(tl, "thud", 0.24);
     hear(tl, "pop", 0.4);
-    hear(tl, "bell", 3.2 + clamp(0.35 + (24 - clock24.peak) * 0.035, 0.35, 1.1), { semi: 7, duck: 0.15 });
+    hear(tl, "good", 3.2 + clamp(0.35 + (24 - clock24.peak) * 0.035, 0.35, 1.1), { duck: 0.15 });
     say(tl, ".hours2__line", 3.9);
     note(tl, ".hours2__note", 4.5);
     return () => {

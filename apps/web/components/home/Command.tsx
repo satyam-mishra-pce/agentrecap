@@ -68,7 +68,8 @@ export function Command({ onCopy, light }: { onCopy?: () => void; light?: boolea
     setCopied(true);
     onCopy?.();
     // Under a finale this is also what brings the beat back.
-    sound.sfx("reward", { duck: 0.3 });
+    sound.sfx("cork", { duck: 0.3 });
+    sound.sfx("tada", { in: 0.25 });
     sound.lift();
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setCopied(false), 3200);

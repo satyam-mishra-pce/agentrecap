@@ -48,11 +48,10 @@ function Affair2({ data, lead }: SceneProps) {
     rows.forEach((_, i) => {
       const at = start + i * PACE;
       const mine = i === rows.length - 1;
-      if (!mine) hear(tl, "message", at + 0.12, { semi: [0, -5, 3, -2, 5][i % 5], pan: -0.2 });
+      if (!mine) hear(tl, "message", at + 0.12, { pan: -0.2 });
       // Typing. Stopping. Typing.
-      else for (const k of [0, 1, 2, 4, 5, 9, 10, 11]) hear(tl, "typing", at + 0.24 + k * 0.12, { pan: 0.3 });
+      else for (const k of [0, 1.3, 2.1, 4.2, 5.1, 9, 10.2, 11.4]) hear(tl, "typing", at + 0.24 + k * 0.12, { pan: 0.3 });
     });
-    hear(tl, "boing", end - PACE, { pan: 0.4 });
     say(tl, ".chat__line", 0.7);
     note(tl, ".chat__note", 1.4);
     if (clock.reduced) return;

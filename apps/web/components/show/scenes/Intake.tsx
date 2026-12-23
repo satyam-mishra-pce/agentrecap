@@ -3,7 +3,6 @@
 import gsap from "gsap";
 import { useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
-import { scale } from "@/lib/sound";
 import { INK, hear, useScene, type SceneProps } from "../kit";
 import type { Take, Takes } from "../variants";
 import { intake1 } from "./Intake1";
@@ -56,16 +55,13 @@ export function Intake({ data, lead }: SceneProps) {
         .call(() => actor.current?.blink(), [], at + 0.7);
     });
     const end = 0.75 + foods.length * PACE;
-    hear(tl, "boing", 0.12);
     foods.forEach((_, i) => {
       const at = 0.75 + i * PACE;
       const last = i === foods.length - 1;
       hear(tl, "swish", at, { gain: 0.7, pan: i % 2 ? 0.6 : -0.6 });
-      hear(tl, "chomp", at + 0.69, { semi: i, gain: last ? 1 : 0.8 });
-      hear(tl, "drop", at + 0.69, { semi: scale(i - 3), gain: 0.6 });
+      hear(tl, "chomp", at + 0.69, { gain: last ? 1 : 0.8 });
     });
     hear(tl, "gulp", end + 0.4);
-    hear(tl, "bubble", end + 1.05);
     tl.call(() => {
       actor.current?.look(null);
       actor.current?.mood("shut");

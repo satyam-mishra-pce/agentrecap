@@ -5,7 +5,7 @@ import { useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
 import { Dots } from "../dots";
 import { groundFor } from "@/lib/cast";
-import { Fit, climbing, hear, loop, note, usePointer, useScene, type SceneProps } from "../kit";
+import { Fit, hear, loop, note, usePointer, useScene, type SceneProps } from "../kit";
 import type { Take, Takes } from "../variants";
 import { trust1 } from "./Trust1";
 import { trust2 } from "./Trust2";
@@ -39,11 +39,9 @@ export function Trust({ data, lead }: SceneProps) {
     } catch {
       // No WebGL2: the number still says it.
     }
-    const patter = climbing("drop", 40, { gain: 0.8 });
     const show = () => {
       if (!count.current) return;
       const share = dots ? dots.lit() / trust.dots : 1;
-      if (!clock.reduced) patter(share);
       count.current.textContent = formatNumber(Math.round(trust.count * share));
     };
     const stop =
@@ -73,8 +71,7 @@ export function Trust({ data, lead }: SceneProps) {
       }
     }
     tl.fromTo(".trust__value", { scaleX: 1.07, scaleY: 0.88 }, { scaleX: 1, scaleY: 1, duration: 0.7, ease: "elastic.out(1, 0.35)", immediateRender: false }, 3.84);
-    hear(tl, "boing", 0.05, { gain: 0.8 });
-    hear(tl, "ignite", 0.68, { gain: 0.6 });
+    hear(tl, "switch", 0.7);
     hear(tl, "bang", 3.84, { duck: 0.3 });
     note(tl, ".trust__line", 1);
     note(tl, ".trust__note", 4);

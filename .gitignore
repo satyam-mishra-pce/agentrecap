@@ -13,4 +13,5 @@ supabase/.temp/
 .vercel
 .env*
 apps/web/sound/out/
+apps/web/sound/raw/
 __pycache__/

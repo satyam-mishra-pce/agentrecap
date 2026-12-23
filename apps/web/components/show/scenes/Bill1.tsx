@@ -3,7 +3,6 @@
 import { useRef, type CSSProperties } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
 import { groundFor } from "@/lib/cast";
-import { scale } from "@/lib/sound";
 import { Words, clamp, hear, loop, say, usePointer, useScene, type SceneProps } from "../kit";
 import type { Take } from "../variants";
 import { scatter } from "./scatter";
@@ -107,8 +106,7 @@ function Cab({ data, lead }: SceneProps) {
     const end = 1.4 + n * 0.48;
     hear(tl, "horn", 0.24, { pan: -0.4 });
     for (let i = 0; i < n; i++) {
-      hear(tl, "pop", 1.2 + i * 0.48, { semi: scale(i) });
-      hear(tl, "clank", 1.2 + i * 0.48, { semi: 7 + i, gain: 0.35 });
+      hear(tl, "pop", 1.2 + i * 0.48, { gain: 0.8 });
     }
     hear(tl, "kaching", end + 0.28, { duck: 0.3 });
     hear(tl, "horn", end + 1.2, { gain: 0.7 });

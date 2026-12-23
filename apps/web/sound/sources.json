@@ -1,0 +1,761 @@
+{
+ "packs": {
+  "musicradar-funk-samples": {
+   "by": "MusicRadar SampleRadar",
+   "licence": "Royalty-free in your own music. Do not redistribute the samples.",
+   "url": "https://cdn.mos.musicradar.com/audio/samples/musicradar-funk-samples.zip"
+  },
+  "musicradar-dusty-funk-samples": {
+   "by": "MusicRadar SampleRadar",
+   "licence": "Royalty-free in your own music. Do not redistribute the samples.",
+   "url": "https://cdn.mos.musicradar.com/audio/samples/musicradar-dusty-funk-samples.zip"
+  },
+  "musicradar-funk-soul-guitar-samples": {
+   "by": "MusicRadar SampleRadar",
+   "licence": "Royalty-free in your own music. Do not redistribute the samples.",
+   "url": "https://cdn.mos.musicradar.com/audio/musicradar-funk-soul-guitar-samples.zip"
+  },
+  "sampleradar-retro-drum-loops-florian-gouello": {
+   "by": "MusicRadar SampleRadar / Florian Gouello",
+   "licence": "Royalty-free in your own music. Do not redistribute the samples.",
+   "url": "https://cdn.mos.musicradar.com/sampleradar/sampleradar-retro-drum-loops-florian-gouello.zip"
+  }
+ },
+ "recordings": {
+  "51176": {
+   "title": "Zipper Unzip 3 (Slow) .wav",
+   "by": "RutgerMuller",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/51176/",
+   "url": "https://cdn.freesound.org/previews/51/51176_179538-hq.mp3"
+  },
+  "59287": {
+   "title": "NeedleDrop03.wav",
+   "by": "transitking",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/59287/",
+   "url": "https://cdn.freesound.org/previews/59/59287_31028-hq.mp3"
+  },
+  "79241": {
+   "title": "Apple Bite Signature.wav",
+   "by": "RoofDog",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/79241/",
+   "url": "https://cdn.freesound.org/previews/79/79241_1227539-hq.mp3"
+  },
+  "83704": {
+   "title": "vibrating phone on table.wav",
+   "by": "GallerShades",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/83704/",
+   "url": "https://cdn.freesound.org/previews/83/83704_1254734-hq.mp3"
+  },
+  "84322": {
+   "title": "flipCard.wav",
+   "by": "Splashdust",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/84322/",
+   "url": "https://cdn.freesound.org/previews/84/84322_754949-hq.mp3"
+  },
+  "106130": {
+   "title": "leafpilehit.wav",
+   "by": "j1987",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/106130/",
+   "url": "https://cdn.freesound.org/previews/106/106130_367313-hq.mp3"
+  },
+  "118964": {
+   "title": "Dog Bark 4.wav",
+   "by": "esperri",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/118964/",
+   "url": "https://cdn.freesound.org/previews/118/118964_1990695-hq.mp3"
+  },
+  "130152": {
+   "title": "Circuit Breaker 1 SP.wav",
+   "by": "sribubba",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/130152/",
+   "url": "https://cdn.freesound.org/previews/130/130152_15663-hq.mp3"
+  },
+  "136537": {
+   "title": "InteriorDoorSlam.wav",
+   "by": "jmdh",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/136537/",
+   "url": "https://cdn.freesound.org/previews/136/136537_2417094-hq.mp3"
+  },
+  "140461": {
+   "title": "Packaging Paper Tear Short.wav",
+   "by": "afleetingspeck",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/140461/",
+   "url": "https://cdn.freesound.org/previews/140/140461_2522406-hq.mp3"
+  },
+  "160678": {
+   "title": "typewriter.wav",
+   "by": "BMacZero",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/160678/",
+   "url": "https://cdn.freesound.org/previews/160/160678_1554918-hq.mp3"
+  },
+  "173562": {
+   "title": "Vibration of the phone on the table",
+   "by": "Bratok999",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/173562/",
+   "url": "https://cdn.freesound.org/previews/173/173562_1785726-hq.mp3"
+  },
+  "209578": {
+   "title": "Cash Register Purchase",
+   "by": "Zott820",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/209578/",
+   "url": "https://cdn.freesound.org/previews/209/209578_2558531-hq.mp3"
+  },
+  "234221": {
+   "title": "Paper Ripping",
+   "by": "piedoom",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/234221/",
+   "url": "https://cdn.freesound.org/previews/234/234221_1427986-hq.mp3"
+  },
+  "237390": {
+   "title": "Match Strike 01.wav",
+   "by": "squareal",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/237390/",
+   "url": "https://cdn.freesound.org/previews/237/237390_1502374-hq.mp3"
+  },
+  "237391": {
+   "title": "Match Strike 02.wav",
+   "by": "squareal",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/237391/",
+   "url": "https://cdn.freesound.org/previews/237/237391_1502374-hq.mp3"
+  },
+  "244968": {
+   "title": "camera_shutter.wav",
+   "by": "ianjuby",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/244968/",
+   "url": "https://cdn.freesound.org/previews/244/244968_384146-hq.mp3"
+  },
+  "250106": {
+   "title": "Apple Bite",
+   "by": "phatcorns",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/250106/",
+   "url": "https://cdn.freesound.org/previews/250/250106_2772007-hq.mp3"
+  },
+  "256307": {
+   "title": "Short Ripping Sound",
+   "by": "Kodack",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/256307/",
+   "url": "https://cdn.freesound.org/previews/256/256307_2276808-hq.mp3"
+  },
+  "269718": {
+   "title": "Ping pong ball hit",
+   "by": "michorvath",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/269718/",
+   "url": "https://cdn.freesound.org/previews/269/269718_3094998-hq.mp3"
+  },
+  "271241": {
+   "title": "briefcaseDroppingFloor.wav",
+   "by": "bertiehs",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/271241/",
+   "url": "https://cdn.freesound.org/previews/271/271241_1621583-hq.mp3"
+  },
+  "278205": {
+   "title": "Switch Flip #1",
+   "by": "IanStarGem",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/278205/",
+   "url": "https://cdn.freesound.org/previews/278/278205_4965320-hq.mp3"
+  },
+  "332604": {
+   "title": "Single Finger Snap",
+   "by": "vckhaze",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/332604/",
+   "url": "https://cdn.freesound.org/previews/332/332604_167075-hq.mp3"
+  },
+  "337231": {
+   "title": "pentax me - shutter 02.wav",
+   "by": "Anthousai",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/337231/",
+   "url": "https://cdn.freesound.org/previews/337/337231_5923045-hq.mp3"
+  },
+  "340578": {
+   "title": "Ratchet_Triple_Click_Fast.wav",
+   "by": "mickyman5000",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/340578/",
+   "url": "https://cdn.freesound.org/previews/340/340578_4959511-hq.mp3"
+  },
+  "342535": {
+   "title": "Medium Thud 1",
+   "by": "sgrowe",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/342535/",
+   "url": "https://cdn.freesound.org/previews/342/342535_6148875-hq.mp3"
+  },
+  "352719": {
+   "title": "Woosh (stick swung in the air)",
+   "by": "Dalesome",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/352719/",
+   "url": "https://cdn.freesound.org/previews/352/352719_6513636-hq.mp3"
+  },
+  "360602": {
+   "title": "Typewriter snippet 02",
+   "by": "cabled_mess",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/360602/",
+   "url": "https://cdn.freesound.org/previews/360/360602_5450487-hq.mp3"
+  },
+  "362622": {
+   "title": "Stamp",
+   "by": "kermite607",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/362622/",
+   "url": "https://cdn.freesound.org/previews/362/362622_3165091-hq.mp3"
+  },
+  "372569": {
+   "title": "Dog Shih Tzu Bark x3 02.wav",
+   "by": "Glitchedtones",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/372569/",
+   "url": "https://cdn.freesound.org/previews/372/372569_3294528-hq.mp3"
+  },
+  "380137": {
+   "title": "Typewriter - single key - type 2.wav",
+   "by": "yottasounds",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/380137/",
+   "url": "https://cdn.freesound.org/previews/380/380137_3249786-hq.mp3"
+  },
+  "384174": {
+   "title": "Soft supergroup stereo 2.wav",
+   "by": "hypernovajm",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/384174/",
+   "url": "https://cdn.freesound.org/previews/384/384174_615735-hq.mp3"
+  },
+  "385011": {
+   "title": "hit of orchestral cymbals and bass drum",
+   "by": "Selector",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/385011/",
+   "url": "https://cdn.freesound.org/previews/385/385011_270868-hq.mp3"
+  },
+  "393812": {
+   "title": "Swish Single 3",
+   "by": "deleted_user_6479820",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/393812/",
+   "url": "https://cdn.freesound.org/previews/393/393812_6479820-hq.mp3"
+  },
+  "393814": {
+   "title": "Swish Single 1",
+   "by": "deleted_user_6479820",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/393814/",
+   "url": "https://cdn.freesound.org/previews/393/393814_6479820-hq.mp3"
+  },
+  "398756": {
+   "title": "apple - bite 01.wav",
+   "by": "Anthousai",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/398756/",
+   "url": "https://cdn.freesound.org/previews/398/398756_5923045-hq.mp3"
+  },
+  "402375": {
+   "title": "Door slam",
+   "by": "freemaster2",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/402375/",
+   "url": "https://cdn.freesound.org/previews/402/402375_334103-hq.mp3"
+  },
+  "413838": {
+   "title": "Thermal Receipt Print & Cut",
+   "by": "twisterad3",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/413838/",
+   "url": "https://cdn.freesound.org/previews/413/413838_6795702-hq.mp3"
+  },
+  "415502": {
+   "title": "Dzoing.wav",
+   "by": "Exchanger",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/415502/",
+   "url": "https://cdn.freesound.org/previews/415/415502_6894147-hq.mp3"
+  },
+  "418556": {
+   "title": "Ping pong hit.WAV",
+   "by": "14FPanskaBubik_Lukas",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/418556/",
+   "url": "https://cdn.freesound.org/previews/418/418556_8333239-hq.mp3"
+  },
+  "422513": {
+   "title": "Swinging staff whoosh (strong) 04.wav",
+   "by": "Nightflame",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/422513/",
+   "url": "https://cdn.freesound.org/previews/422/422513_3302499-hq.mp3"
+  },
+  "434026": {
+   "title": "Fire, Campfire, Bonfire",
+   "by": "yaros_nov",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/434026/",
+   "url": "https://cdn.freesound.org/previews/434/434026_7496447-hq.mp3"
+  },
+  "436589": {
+   "title": "JM_TRANSPORT_EXT_Horn 01a - Car_Short_Mini Countryman.wav",
+   "by": "Julien_Matthey",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/436589/",
+   "url": "https://cdn.freesound.org/previews/436/436589_1535323-hq.mp3"
+  },
+  "446731": {
+   "title": "0040-Soltar_Peluche.wav",
+   "by": "salo_c_r_711",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/446731/",
+   "url": "https://cdn.freesound.org/previews/446/446731_9248933-hq.mp3"
+  },
+  "457461": {
+   "title": "Karabiner_Click_05.wav",
+   "by": "Rudmer_Rotteveel",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/457461/",
+   "url": "https://cdn.freesound.org/previews/457/457461_4921277-hq.mp3"
+  },
+  "459432": {
+   "title": "24 Cardboard Sliding Hand.mp3",
+   "by": "Coral_Island_Studios",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/459432/",
+   "url": "https://cdn.freesound.org/previews/459/459432_5324256-hq.mp3"
+  },
+  "461524": {
+   "title": "dog_running on wood floor 2.wav",
+   "by": "15GPanskaBokstefflova_Nicola",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/461524/",
+   "url": "https://cdn.freesound.org/previews/461/461524_9678908-hq.mp3"
+  },
+  "463688": {
+   "title": "HandClap5.wav",
+   "by": "Landau00",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/463688/",
+   "url": "https://cdn.freesound.org/previews/463/463688_9743808-hq.mp3"
+  },
+  "468441": {
+   "title": "Honk! (Vintage Bicycle Horn)",
+   "by": "Breviceps",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/468441/",
+   "url": "https://cdn.freesound.org/previews/468/468441_9159316-hq.mp3"
+  },
+  "468443": {
+   "title": "Squeaky Toy #1",
+   "by": "Breviceps",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/468443/",
+   "url": "https://cdn.freesound.org/previews/468/468443_9159316-hq.mp3"
+  },
+  "476011": {
+   "title": "Receipt Printer 01.wav",
+   "by": "thepodcastdoctor",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/476011/",
+   "url": "https://cdn.freesound.org/previews/476/476011_9945386-hq.mp3"
+  },
+  "481789": {
+   "title": "Metallic latch release.wav",
+   "by": "Crinkem",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/481789/",
+   "url": "https://cdn.freesound.org/previews/481/481789_3544425-hq.mp3"
+  },
+  "483921": {
+   "title": "Squeaky Toy #3",
+   "by": "Breviceps",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/483921/",
+   "url": "https://cdn.freesound.org/previews/483/483921_9159316-hq.mp3"
+  },
+  "483922": {
+   "title": "Squeaky Toy #4",
+   "by": "Breviceps",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/483922/",
+   "url": "https://cdn.freesound.org/previews/483/483922_9159316-hq.mp3"
+  },
+  "487850": {
+   "title": "Cardboard_Slide_01.wav",
+   "by": "BenDrain",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/487850/",
+   "url": "https://cdn.freesound.org/previews/487/487850_4763661-hq.mp3"
+  },
+  "496188": {
+   "title": "Whoosh (Clothing Drag)",
+   "by": "JonasTisell",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/496188/",
+   "url": "https://cdn.freesound.org/previews/496/496188_3910073-hq.mp3"
+  },
+  "527374": {
+   "title": "DJ Scratch 1.wav",
+   "by": "Trapmusicallstar",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/527374/",
+   "url": "https://cdn.freesound.org/previews/527/527374_3364318-hq.mp3"
+  },
+  "527375": {
+   "title": "DJ Scratch 2.wav",
+   "by": "Trapmusicallstar",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/527375/",
+   "url": "https://cdn.freesound.org/previews/527/527375_3364318-hq.mp3"
+  },
+  "534336": {
+   "title": "Drink_Gulp.mp3",
+   "by": "Defaultv",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/534336/",
+   "url": "https://cdn.freesound.org/previews/534/534336_11867884-hq.mp3"
+  },
+  "540295": {
+   "title": "walt's bar chimes.mp3",
+   "by": "Dann",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/540295/",
+   "url": "https://cdn.freesound.org/previews/540/540295_1432-hq.mp3"
+  },
+  "551038": {
+   "title": "Blätters_00.wav",
+   "by": "Noetech",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/551038/",
+   "url": "https://cdn.freesound.org/previews/551/551038_12274225-hq.mp3"
+  },
+  "554208": {
+   "title": "cardsound32562",
+   "by": "memes_hodachy",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/554208/",
+   "url": "https://cdn.freesound.org/previews/554/554208_12395540-hq.mp3"
+  },
+  "555162": {
+   "title": "zipper-01-05.flac",
+   "by": "pbimal",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/555162/",
+   "url": "https://cdn.freesound.org/previews/555/555162_11830391-hq.mp3"
+  },
+  "556452": {
+   "title": "floor - dubbel hit.wav",
+   "by": "SOOTHSAYER_ORCHESTRA",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/556452/",
+   "url": "https://cdn.freesound.org/previews/556/556452_496775-hq.mp3"
+  },
+  "564694": {
+   "title": "Horn Toy (Claun like sound) 4",
+   "by": "Matislav",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/564694/",
+   "url": "https://cdn.freesound.org/previews/564/564694_5715251-hq.mp3"
+  },
+  "564696": {
+   "title": "Horn Toy (Claun like sound) 1",
+   "by": "Matislav",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/564696/",
+   "url": "https://cdn.freesound.org/previews/564/564696_5715251-hq.mp3"
+  },
+  "571797": {
+   "title": "Door slamming hard",
+   "by": "NachtmahrTV",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/571797/",
+   "url": "https://cdn.freesound.org/previews/571/571797_5620304-hq.mp3"
+  },
+  "573152": {
+   "title": "Mouth pop",
+   "by": "fleurescence",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/573152/",
+   "url": "https://cdn.freesound.org/previews/573/573152_12947664-hq.mp3"
+  },
+  "573153": {
+   "title": "Mouth pop",
+   "by": "fleurescence",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/573153/",
+   "url": "https://cdn.freesound.org/previews/573/573153_12947664-hq.mp3"
+  },
+  "579883": {
+   "title": "Pentax K1000 Camera Shutter.wav",
+   "by": "yfjesse",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/579883/",
+   "url": "https://cdn.freesound.org/previews/579/579883_2391840-hq.mp3"
+  },
+  "586529": {
+   "title": "slide whistle.wav",
+   "by": "jcookvoice",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/586529/",
+   "url": "https://cdn.freesound.org/previews/586/586529_9341034-hq.mp3"
+  },
+  "611113": {
+   "title": "bell ding 1.wav",
+   "by": "5ro4",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/611113/",
+   "url": "https://cdn.freesound.org/previews/611/611113_1629501-hq.mp3"
+  },
+  "614488": {
+   "title": "swallowing water",
+   "by": "miacx",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/614488/",
+   "url": "https://cdn.freesound.org/previews/614/614488_12228871-hq.mp3"
+  },
+  "629987": {
+   "title": "Knocking on Wood Door (1)",
+   "by": "Flem0527",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/629987/",
+   "url": "https://cdn.freesound.org/previews/629/629987_12715066-hq.mp3"
+  },
+  "630648": {
+   "title": "single bark - small to medium dog",
+   "by": "haulaway",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/630648/",
+   "url": "https://cdn.freesound.org/previews/630/630648_7228277-hq.mp3"
+  },
+  "639752": {
+   "title": "Mouse Click",
+   "by": "Ryanz-Official",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/639752/",
+   "url": "https://cdn.freesound.org/previews/639/639752_12993943-hq.mp3"
+  },
+  "652729": {
+   "title": "Motorized Toy Blender with Bowl Bottom Angle.wav",
+   "by": "alexanderdanner",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/652729/",
+   "url": "https://cdn.freesound.org/previews/652/652729_5476954-hq.mp3"
+  },
+  "653370": {
+   "title": "DullThud.wav",
+   "by": "TriqyStudio",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/653370/",
+   "url": "https://cdn.freesound.org/previews/653/653370_9659530-hq.mp3"
+  },
+  "674301": {
+   "title": "Snapping Fingers 04",
+   "by": "TheEndOfACycle",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/674301/",
+   "url": "https://cdn.freesound.org/previews/674/674301_3130497-hq.mp3"
+  },
+  "679879": {
+   "title": "Apple Crunch.mp3",
+   "by": "AKkingStudio",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/679879/",
+   "url": "https://cdn.freesound.org/previews/679/679879_10842165-hq.mp3"
+  },
+  "682755": {
+   "title": "Page tear; short.WAV",
+   "by": "thomasanthony321",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/682755/",
+   "url": "https://cdn.freesound.org/previews/682/682755_14662423-hq.mp3"
+  },
+  "683031": {
+   "title": "Thump.mp3",
+   "by": "mpuffenbarger",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/683031/",
+   "url": "https://cdn.freesound.org/previews/683/683031_4257513-hq.mp3"
+  },
+  "687108": {
+   "title": "Mouse 2 Button Long Click",
+   "by": "aphom000",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/687108/",
+   "url": "https://cdn.freesound.org/previews/687/687108_11545182-hq.mp3"
+  },
+  "700138": {
+   "title": "Bicycle / Bike Horn - Triple Honk 3",
+   "by": "manofham",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/700138/",
+   "url": "https://cdn.freesound.org/previews/700/700138_13818935-hq.mp3"
+  },
+  "707724": {
+   "title": "Slow Paper Rip",
+   "by": "L.i.Z.e.L.l.E_+",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/707724/",
+   "url": "https://cdn.freesound.org/previews/707/707724_14714586-hq.mp3"
+  },
+  "708182": {
+   "title": "Elastic band c note",
+   "by": "mudflea2",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/708182/",
+   "url": "https://cdn.freesound.org/previews/708/708182_15236906-hq.mp3"
+  },
+  "708201": {
+   "title": "Popping the cork off a champagne bottle: Loud pop, light bubbles. Slight reverb tail. Recorded with ZoomH6, with Rifle Microphone, a compressor was used to ensure no clipping.",
+   "by": "Kate_is_yellow",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/708201/",
+   "url": "https://cdn.freesound.org/previews/708/708201_14710317-hq.mp3"
+  },
+  "719428": {
+   "title": "CarHorn_Takes",
+   "by": "BaggoNotes",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/719428/",
+   "url": "https://cdn.freesound.org/previews/719/719428_15107322-hq.mp3"
+  },
+  "741357": {
+   "title": "Metal Clank (Hitting the Lid of the Pan)",
+   "by": "Mish7913",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/741357/",
+   "url": "https://cdn.freesound.org/previews/741/741357_16104671-hq.mp3"
+  },
+  "752706": {
+   "title": "Voice_Crowd_Small_Expression_Awww_Stereo",
+   "by": "Nox_Sound",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/752706/",
+   "url": "https://cdn.freesound.org/previews/752/752706_9250976-hq.mp3"
+  },
+  "759542": {
+   "title": "Dropping a bag of marbles",
+   "by": "Valerie-Vivegnis",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/759542/",
+   "url": "https://cdn.freesound.org/previews/759/759542_15375955-hq.mp3"
+  },
+  "763947": {
+   "title": "CRWDCheer_Short Affirmative Cheer_ShaneVincent_GSC24_BIN-AmbeoVR.wav",
+   "by": "ShangusBurger",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/763947/",
+   "url": "https://cdn.freesound.org/previews/763/763947_11744683-hq.mp3"
+  },
+  "764977": {
+   "title": "LIGHTswitch_Light switch flip_CL_SERP",
+   "by": "241002",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/764977/",
+   "url": "https://cdn.freesound.org/previews/764/764977_16541200-hq.mp3"
+  },
+  "785283": {
+   "title": "Wine Cork",
+   "by": "JimmySolorzano",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/785283/",
+   "url": "https://cdn.freesound.org/previews/785/785283_6203930-hq.mp3"
+  },
+  "802490": {
+   "title": "Whoosh - Plastic Hanger 2 (middle clip) 9",
+   "by": "Sadiquecat",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/802490/",
+   "url": "https://cdn.freesound.org/previews/802/802490_5287430-hq.mp3"
+  },
+  "840874": {
+   "title": "Flipping Light Switch 3",
+   "by": "justamudkip",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/840874/",
+   "url": "https://cdn.freesound.org/previews/840/840874_14675142-hq.mp3"
+  },
+  "855844": {
+   "title": "Whoosh - Long Bamboo stick - OS ST 13",
+   "by": "Sadiquecat",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/855844/",
+   "url": "https://cdn.freesound.org/previews/855/855844_5287430-hq.mp3"
+  },
+  "858309": {
+   "title": "Small Crowd Applause",
+   "by": "miuziqa",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/858309/",
+   "url": "https://cdn.freesound.org/previews/858/858309_770193-hq.mp3"
+  },
+  "860147": {
+   "title": "Finger Snap",
+   "by": "G.M_Isaac",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/860147/",
+   "url": "https://cdn.freesound.org/previews/860/860147_18954119-hq.mp3"
+  },
+  "860150": {
+   "title": "Single Clap",
+   "by": "G.M_Isaac",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/860150/",
+   "url": "https://cdn.freesound.org/previews/860/860150_18954119-hq.mp3"
+  },
+  "868291": {
+   "title": "typewriter_bell.wav",
+   "by": "Mihacappy",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/868291/",
+   "url": "https://cdn.freesound.org/previews/868/868291_10594370-hq.mp3"
+  },
+  "870651": {
+   "title": "Group Ooh 2",
+   "by": "CHallSmith",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/870651/",
+   "url": "https://cdn.freesound.org/previews/870/870651_18412227-hq.mp3"
+  },
+  "873858": {
+   "title": "Pan hit",
+   "by": "cb9382",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/873858/",
+   "url": "https://cdn.freesound.org/previews/873/873858_19181807-hq.mp3"
+  },
+  "149268": {
+   "title": "ding 3.wav",
+   "by": "organicmanpl",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/149268/",
+   "url": "https://cdn.freesound.org/previews/149/149268_1083532-hq.mp3"
+  },
+  "165523": {
+   "title": "snare roll hit crash.flac",
+   "by": "zemidlo",
+   "licence": "CC0",
+   "page": "https://freesound.org/s/165523/",
+   "url": "https://cdn.freesound.org/previews/165/165523_1080202-hq.mp3"
+  }
+ }
+}

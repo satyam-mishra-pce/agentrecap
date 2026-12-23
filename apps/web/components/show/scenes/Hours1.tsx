@@ -4,7 +4,7 @@ import { formatHour } from "@agentrecap/shared";
 import { useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
 import { groundFor } from "@/lib/cast";
-import { scale, sound } from "@/lib/sound";
+
 import { Fit, INK, Words, clamp, hear, fitCanvas, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
 import type { Take } from "../variants";
 
@@ -88,11 +88,6 @@ function Duvet({ data, lead }: SceneProps) {
       const lit = hand ? clamp(Math.floor((hand.x / w) * 24), 0, 23) : clamp(Math.floor(at.hour), 0, 23);
       if (lit !== shown) {
         shown = lit;
-        // The day as a tune: the busier the hour, the higher and louder its note.
-        if (!clock.reduced) {
-          const busy = clock24.hours[lit]! / most;
-          sound.sfx("wood", { semi: scale(Math.round(busy * 9) - 3), gain: 0.4 + busy * 0.6, pan: lit / 16 - 0.72 });
-        }
         if (label.current) label.current.textContent = formatHour(lit);
         if (tally.current) tally.current.textContent = clock24.tally(clock24.hours[lit]!);
       }
@@ -141,8 +136,7 @@ function Duvet({ data, lead }: SceneProps) {
         actor.current?.mood(clock24.peak < 6 || clock24.peak > 21 ? "drowsy" : "rest");
       }, [], 5.1);
     for (const [at, pan] of [[0.15, -0.6], [0.9, -0.2], [1.7, 0.3], [2.85, 0.3]] as const) hear(tl, "rustle", at, { pan });
-    hear(tl, "hop", 3.84);
-    hear(tl, "boing", 3.9, { gain: 0.7 });
+    hear(tl, "thud", 3.84);
     say(tl, ".hours1__line", 4);
     note(tl, ".hours1__note", 4.6);
     return stop;

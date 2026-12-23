@@ -85,9 +85,8 @@ function Fridge({ data, lead }: SceneProps) {
     });
     const end = 0.6 + letters.length * 0.48;
     letters.forEach((_, i) => {
-      hear(tl, "magnet", 0.72 + i * 0.48, { semi: -i });
-      if (slips[i]! > 0.3) hear(tl, "squeak", 1.32 + i * 0.48, { semi: -8 - i, gain: slips[i]! });
-      else hear(tl, "wood", 0.72 + i * 0.48, { semi: 12 });
+      hear(tl, "latch", 0.72 + i * 0.48);
+      if (slips[i]! > 0.3) hear(tl, "squeak", 1.32 + i * 0.48, { gain: slips[i]! });
     });
     hear(tl, slips.filter((s) => s > 0.3).length > 1 ? "aww" : "ooh", end + 0.4);
     say(tl, ".report1__verdict", end + 0.45);

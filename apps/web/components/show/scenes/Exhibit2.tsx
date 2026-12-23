@@ -114,8 +114,7 @@ function Ransom({ data, quote, lead, choice }: SceneProps & ExhibitExtra) {
       }, [], end + 0.6);
     hear(tl, "slide", 0.05);
     hear(tl, "thud", 0.55, { gain: 0.6 });
-    scraps.forEach((_, i) => hear(tl, "paper", 1.02 + i * pace, { semi: scatter(i, 31) * 5, pan: scatter(i, 21) * 0.6, gain: 0.7 }));
-    hear(tl, "boing", end + 0.2);
+    scraps.forEach((_, i) => hear(tl, "paper", 1.02 + i * pace, { pan: scatter(i, 21) * 0.6, gain: 0.7 }));
     note(tl, ".exhibit2__said", end + 0.45);
     note(tl, ".exhibit2__ruling", end + 0.8);
     return stop;

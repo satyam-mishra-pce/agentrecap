@@ -27,10 +27,8 @@ export function Title({ data, lead, name, landed }: SceneProps & TitleExtra) {
       .call(() => actor.current?.mood("rest"), [], 1.7)
       .fromTo(".title__bubble", { scale: 0, rotate: -24 }, { scale: 1, rotate: -4, duration: 0.8, ease: "elastic.out(1, 0.5)" }, 1.55);
     gsap.set(".star", { transformOrigin: "50% 100%" });
-    if (!landed) hear(tl, "boing", 0.08, { gain: 0.7 });
     hear(tl, "thud", 0.28);
     hear(tl, "bang", 0.5, { gain: 0.8, duck: 0.3 });
-    hear(tl, "bubble", 1.56);
   });
 
   return (

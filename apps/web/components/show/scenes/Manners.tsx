@@ -6,7 +6,6 @@ import { useMemo, useRef, type CSSProperties } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
 import { niceUnit } from "@/lib/show";
 import { groundFor } from "@/lib/cast";
-import { scale } from "@/lib/sound";
 import { INK, clamp, hear, loop, note, useScene, type SceneProps } from "../kit";
 import type { Take, Takes } from "../variants";
 import { manners1 } from "./Manners1";
@@ -84,9 +83,10 @@ export function Manners({ data, lead }: SceneProps) {
       .fromTo(".manners__shake", { x: 0 }, { keyframes: { x: [0, -16, 13, -9, 6, -3, 0], y: [0, 9, -7, 5, -3, 1, 0] }, duration: 0.5, ease: "none" }, 3.84)
       .to(".saw__ball", { y: () => gsap.utils.random(-46, -10), duration: 0.16, ease: "power2.out", stagger: { amount: 0.05, from: "random" } }, 3.84)
       .to(".saw__ball", { y: 0, duration: 0.55, ease: "bounce.out" }, 4.05);
-    // Kindness rings. The other thing does not.
-    left.forEach((_, i) => hear(tl, "ball", 0.7 + i * each, { semi: scale((i % 8) - 1), pan: -0.45, gain: 0.8 }));
-    right.forEach((_, i) => hear(tl, "honk", 0.76 + i * each, { semi: -(i % 5), pan: 0.45, gain: 0.7 }));
+    // A few of each is plenty: the eye fills in the rest.
+    const some = (n: number, most: number) => Array.from({ length: Math.min(n, most) }, (_, i) => Math.round((i * n) / Math.min(n, most)));
+    for (const i of some(left.length, 5)) hear(tl, "ball", 0.7 + i * each, { pan: -0.45 });
+    for (const i of some(right.length, 4)) hear(tl, "honk", 0.76 + i * each, { pan: 0.45, gain: 0.8 });
     hear(tl, "stamp", 3.84, { duck: 0.35 });
     hear(tl, manners.curses > manners.polite ? "aww" : "ooh", 4.08, { gain: 0.8 });
     note(tl, ".manners__note", 4.35);

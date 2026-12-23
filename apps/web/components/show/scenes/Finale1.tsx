@@ -96,12 +96,10 @@ const zip: Staging = {
     tl.fromTo(inside, { clipPath: "inset(0px 0px 0px 0px round 0px)" }, { clipPath: `inset(${frame.top}px ${w - frame.right}px ${h - frame.bottom}px ${frame.left}px round ${radius}px)`, duration: 0.62, ease: "power4.inOut" }, 3.55)
       .to(who, { x: star.left + star.width / 2 - (from.left + from.width / 2), y: star.top + star.height - (who.offsetTop + who.offsetHeight), scale: star.width / size, duration: 0.62, ease: "power4.inOut" }, 3.55)
       .set(".zip", { display: "none" }, 4.2);
-    hear(tl, "boing", 0.05);
-    hear(tl, "zip1", 0.86);
+    hear(tl, "zip", 0.86);
     hear(tl, "stuck", 1.42);
-    hear(tl, "zip2", 1.86);
+    hear(tl, "zip", 1.86);
     hear(tl, "whoosh", 2.5);
-    hear(tl, "hop", 3);
     hear(tl, "swish", 3.7);
     return 4.18;
   },

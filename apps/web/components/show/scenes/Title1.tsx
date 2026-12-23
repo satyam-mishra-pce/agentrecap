@@ -67,9 +67,7 @@ function Title1({ data, lead, name, landed }: SceneProps & TitleExtra) {
     hear(tl, "swish", t);
     hear(tl, "thud", t + 0.12);
     hear(tl, "bang", t + 0.75, { duck: 0.35 });
-    hear(tl, "tick", t + 1.35);
     hear(tl, "pop", t + 1.68);
-    hear(tl, "pop", t + 1.76, { semi: 5 });
 
     if (clock.reduced) return;
     const drift = el.querySelector<HTMLElement>(".title1__drift")!;

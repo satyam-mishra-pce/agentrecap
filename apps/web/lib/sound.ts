@@ -17,8 +17,6 @@ const LIDS = 0.26;
 const CALL = 0.36;
 /** Closer to the beat than this and nobody can see a sound has been moved onto it. */
 const NEAR = 0.028;
-/** These have a pitch, so they are part of the tune: always on a sixteenth, and one to a sixteenth. */
-const TUNED = new Set<Sfx>(["wood", "drop", "ball", "honk", "scan", "yes", "squeak", "message", "typing", "paper", "gallop", "tick", "click"]);
 /** More than this many starting on one sixteenth is a pile, not a sound. */
 const CROWD = 2;
 const MUSIC = 0.45;
@@ -38,12 +36,6 @@ export interface How {
   duck?: number;
 }
 
-/** Steps of A minor pentatonic, in semitones. It fits every chord in the score. */
-export function scale(step: number): number {
-  const notes = [0, 3, 5, 7, 10];
-  return notes[((step % 5) + 5) % 5]! + 12 * Math.floor(step / 5);
-}
-
 /** How long to hold a scene so that the one after it opens on the beat. Never much shorter than asked for, never a bar longer. */
 export function holdFor(seconds: number): number {
   return Math.ceil((seconds + CALL - 0.2) / HALF_BAR) * HALF_BAR - CALL;
@@ -55,9 +47,9 @@ export function cutIn(played: number): number {
 }
 
 /** Moves a sound onto the nearest sixteenth if it is all but there already. */
-export function snap(played: number, always = false): number {
+export function snap(played: number): number {
   const grid = Math.round(played / SIXTEENTH) * SIXTEENTH;
-  return always || Math.abs(grid - played) <= NEAR ? grid : played;
+  return Math.abs(grid - played) <= NEAR ? grid : played;
 }
 
 interface Clip {
@@ -98,7 +90,8 @@ class Sound {
   private sprite: Clip | null = null;
   private lastHit = new Map<Sfx, number>();
   private voices = 0;
-  private slot = { at: -1, tuned: false, hits: 0 };
+  private slot = { at: -1, hits: 0 };
+  private lastTake = new Map<Sfx, number>();
 
   private muted: boolean | null = null;
   private showing = false;
@@ -491,22 +484,21 @@ class Sound {
     const ctx = this.live();
     if (!ctx) return;
     let when = ctx.currentTime + Math.max(0, wait);
-    const tuned = TUNED.has(name);
     if (this.deck) {
-      const played = snap(when - this.deck.from, tuned);
+      const played = snap(when - this.deck.from);
       when = Math.max(ctx.currentTime, this.deck.from + played);
       const at = Math.round((this.deck.from + played) / SIXTEENTH);
-      if (at !== this.slot.at) this.slot = { at, tuned: false, hits: 0 };
-      if ((tuned && this.slot.tuned) || (!duck && this.slot.hits >= CROWD)) return;
-      this.slot.tuned ||= tuned;
+      if (at !== this.slot.at) this.slot = { at, hits: 0 };
+      if (!duck && this.slot.hits >= CROWD) return;
       this.slot.hits++;
     }
     // Two of the same at once is not twice as good, only louder.
     if (Math.abs(when - (this.lastHit.get(name) ?? -1)) < 0.016) return;
     this.lastHit.set(name, when);
-    const { source, level } = this.voice(name, gain, pan);
-    const [at, length] = map.sfx[name] as [number, number];
-    source.playbackRate.value = 2 ** (semi / 12);
+    // Nobody drops the same thing twice in exactly the same way.
+    const { source, level } = this.voice(gain * 10 ** ((Math.random() - 0.5) * 0.12), pan);
+    const [at, length] = this.take(name);
+    source.playbackRate.value = 2 ** ((semi + (Math.random() - 0.5) * 0.5) / 12);
     source.start(when, this.sprite.lead + at, length);
     this.voices++;
     source.onended = () => {
@@ -526,8 +518,8 @@ class Sound {
   hold(name: Sfx): Held | null {
     const ctx = this.live();
     if (!ctx || !this.sprite) return null;
-    const { source, level } = this.voice(name, 0, 0);
-    const [at, length] = map.sfx[name] as [number, number];
+    const { source, level } = this.voice(0, 0);
+    const [at, length] = this.take(name);
     source.loop = true;
     source.loopStart = this.sprite.lead + at;
     source.loopEnd = source.loopStart + length;
@@ -542,7 +534,16 @@ class Sound {
     };
   }
 
-  private voice(name: Sfx, gain: number, pan: number) {
+  /** One of the recordings of this sound, and never the one just heard if there is another. */
+  private take(name: Sfx): [number, number] {
+    const takes = map.sfx[name] as [number, number][];
+    const last = this.lastTake.get(name) ?? -1;
+    const next = last < 0 || takes.length < 2 ? Math.floor(Math.random() * takes.length) : (last + 1 + Math.floor(Math.random() * (takes.length - 1))) % takes.length;
+    this.lastTake.set(name, next);
+    return takes[next]!;
+  }
+
+  private voice(gain: number, pan: number) {
     const ctx = this.ctx!;
     const source = new AudioBufferSourceNode(ctx, { buffer: this.sprite!.buffer });
     const level = new GainNode(ctx, { gain });

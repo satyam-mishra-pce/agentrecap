@@ -80,7 +80,7 @@ function Affair1({ data, lead }: SceneProps) {
     }
     const end = 1.5 + frames * pace;
     if (hops > 1) tl.fromTo(".snaps__tally", { scale: 3, autoAlpha: 0, rotate: 30 }, { scale: 1, autoAlpha: 1, rotate: -10, duration: 0.22, ease: "power3.in" }, 1.5);
-    shots.forEach((_, i) => hear(tl, "pop", 0.1 + i * 0.09, { semi: i * 2 }));
+    hear(tl, "paper", 0.1);
     if (hops > 1) hear(tl, "stamp", 1.7, { gain: 0.6 });
     say(tl, ".snaps__line", end - 0.1);
     note(tl, ".snaps__note", end + 0.5);

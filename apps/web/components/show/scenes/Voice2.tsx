@@ -102,8 +102,8 @@ function Voice2({ data, lead }: SceneProps) {
           .fromTo(".chart__card", { scale: 1.025 }, { scale: 1, duration: 0.4, ease: "back.out(3)", immediateRender: false }, at)
           .call(() => actor.current?.blink(), [], at);
       when(tl, 0.01, () => sound.muffle(480, 0.05));
-      lines.forEach((_, i) => hear(tl, "slide", 1 + i * pace, { gain: 0.35, semi: 5 - i * 2 }));
-      for (const at of [0.1, 0.45, 0.85]) hear(tl, "lens", end + at, { duck: 0.2 });
+      lines.forEach((_, i) => hear(tl, "slide", 1 + i * pace, { gain: 0.4 }));
+      for (const at of [0.1, 0.45, 0.85]) hear(tl, "latch", end + at, { duck: 0.2 });
       hear(tl, "good", end + 0.95);
       click(1, end + 0.1);
       click(0, end + 0.45);

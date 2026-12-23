@@ -4,8 +4,8 @@ import { formatNumber } from "@agentrecap/shared";
 import { useRef, type ReactNode } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
 import { AGENT, groundFor, type CastMember } from "@/lib/cast";
-import { sound } from "@/lib/sound";
-import { Fit, INK, clamp, climbing, hear, loop, note, usePointer, useScene, type SceneProps } from "../kit";
+
+import { Fit, INK, clamp, drone, hear, loop, note, usePointer, useScene, type SceneProps } from "../kit";
 import type { Take } from "../variants";
 
 /** A terminal, off the desk and very pleased about it. */
@@ -52,6 +52,7 @@ function Trust2({ data, lead }: SceneProps) {
     /** speed 0 to 1; in: how far off stage both of them still are; gap: slack in the lead. */
     const run = { speed: 0, in: 1, gap: 0.34, share: 0 };
     const nodes = Array.from({ length: LINKS }, () => ({ x: b.x, y: b.y, px: b.x, py: b.y }));
+    const paws = drone(clock, "gallop");
     let road = 0;
     let stride = 0;
     let first = true;
@@ -59,9 +60,8 @@ function Trust2({ data, lead }: SceneProps) {
     const frame = (dt: number, time: number) => {
       const v = run.speed;
       road += dt * W * 0.95 * v;
-      const step = Math.floor(stride / Math.PI);
       stride += dt * (3 + 17 * v);
-      if (v > 0.2 && !clock.reduced && Math.floor(stride / Math.PI) > step) sound.sfx("gallop", { gain: 0.6 * v, semi: step % 2, pan: 0.3 });
+      paws.level(v * 0.8);
       for (const l of layers) l.node.style.transform = `translateX(${-((road * l.pace) % l.unit)}px)`;
 
       const bound = Math.abs(Math.sin(stride)) * v;
@@ -134,9 +134,7 @@ function Trust2({ data, lead }: SceneProps) {
       }
       rope.setAttribute("d", `${d}L${end.x.toFixed(1)} ${end.y.toFixed(1)}`);
     };
-    const patter = climbing("wood", 30, { gain: 0.65 });
     const show = () => {
-      if (!clock.reduced) patter(run.share);
       if (count.current) count.current.textContent = formatNumber(Math.round(trust.count * run.share));
     };
 
@@ -162,13 +160,16 @@ function Trust2({ data, lead }: SceneProps) {
       .call(() => you.current?.mood("sad"), [], 5);
     hear(tl, "thud", 0.24);
     hear(tl, "bark", 1.08, { pan: 0.4 });
-    hear(tl, "bark", 1.32, { pan: 0.4, semi: 2 });
+    hear(tl, "bark", 1.32, { pan: 0.4 });
     hear(tl, "twang", 1.7);
     hear(tl, "bang", 3.84, { gain: 0.8, duck: 0.3 });
-    for (const [at, semi] of [[4.32, 3], [4.56, 5], [6.24, 3]] as const) hear(tl, "bark", at, { pan: 0.4, semi, gain: 0.7 });
+    for (const at of [4.36, 6.2]) hear(tl, "bark", at, { pan: 0.4, gain: 0.7 });
     note(tl, ".leash__line", 1);
     note(tl, ".leash__note", 4.2);
-    return stop;
+    return () => {
+      stop();
+      paws.stop();
+    };
   });
 
   const strip = (pace: number, name: string, unit: ReactNode) => (

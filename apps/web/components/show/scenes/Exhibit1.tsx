@@ -115,7 +115,7 @@ function Torch({ data, quote, lead, choice }: SceneProps & ExhibitExtra) {
     at = Math.ceil((at + 0.22) / BEAT) * BEAT - 0.22;
     hear(tl, "switch", at + 0.22, { duck: 0.3 });
     when(tl, at + 0.22, () => sound.muffle(null, 0.2));
-    hear(tl, "clank", at + 0.8, { gain: 0.4, semi: 5 });
+    hear(tl, "clank", at + 0.8, { gain: 0.4 });
     tl.to(spot, { r: radius * 0.7, duration: 0.16, ease: "power2.in" }, at + 0.05)
       .call(() => {
         lit = true;

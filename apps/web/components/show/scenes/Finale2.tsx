@@ -110,18 +110,18 @@ const claw: Staging = {
     tl.to([".claw__pit", ".claw__front"], { yPercent: 108, duration: 0.5, ease: "power3.in" }, 4.18)
       .to(arm, { y: away * 1.35, duration: 0.42, ease: "power3.in" }, 4.32);
     hear(tl, "toys", 0.24);
-    hear(tl, "toys", 0.42, { semi: 3, gain: 0.7 });
-    hear(tl, "lift", 0.6, { gain: 0.7 });
-    hear(tl, "lower", 1);
+    hear(tl, "toys", 0.42, { gain: 0.7 });
+    hear(tl, "motor", 0.6, { gain: 0.7 });
+    hear(tl, "motor", 1);
     hear(tl, "toys", 1.38);
-    hear(tl, "clamp", 1.5);
-    hear(tl, "lift", 1.58);
-    hear(tl, "clamp", 2.32, { semi: 4 });
+    hear(tl, "latch", 1.5);
+    hear(tl, "motor", 1.58);
+    hear(tl, "latch", 2.32);
     hear(tl, "aww", 2.4, { gain: 0.7 });
-    hear(tl, "lower", 2.62, { semi: 3 });
-    hear(tl, "toys", 2.96, { semi: 2 });
-    hear(tl, "clamp", 3.06);
-    hear(tl, "lift", 3.34, { semi: -2 });
+    hear(tl, "motor", 2.62);
+    hear(tl, "toys", 2.96);
+    hear(tl, "latch", 3.06);
+    hear(tl, "motor", 3.34);
     hear(tl, "good", 3.6);
     hear(tl, "whoosh", 4.3);
     return 4.76;
@@ -152,7 +152,7 @@ const claw: Staging = {
       .fromTo(".card__stats > div", { xPercent: 60, autoAlpha: 0 }, { xPercent: 0, autoAlpha: 1, duration: 0.5, ease: "back.out(1.6)", stagger: 0.07 }, at + 0.95)
       .fromTo(".finale__side", { autoAlpha: 0, scale: 0.86 }, { autoAlpha: 1, scale: 1, duration: 0.8, ease: "elastic.out(1, 0.7)" }, at + 1.05);
     hear(tl, "bang", at, { duck: 0.2 });
-    if (reveal) hear(tl, "clamp", at + 0.86, { gain: 0.7 });
+    if (reveal) hear(tl, "latch", at + 0.86, { gain: 0.7 });
     hear(tl, "sparkle", at + 0.96);
   },
 };

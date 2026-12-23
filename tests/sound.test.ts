@@ -2,8 +2,9 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { SLIDES } from "../apps/web/lib/mix";
-import { BEAT, cutIn, holdFor, scale, sectionFor, snap } from "../apps/web/lib/sound";
+import { BEAT, cutIn, holdFor, sectionFor, snap } from "../apps/web/lib/sound";
 import map from "../apps/web/lib/sound-map.json";
+import sources from "../apps/web/sound/sources.json";
 
 const WEB = path.resolve(__dirname, "../apps/web");
 const near = (value: number, unit: number) => Math.abs(value / unit - Math.round(value / unit)) * unit;
@@ -17,10 +18,14 @@ describe("the score", () => {
 
   it("keeps the effects apart in their file", () => {
     let end = 0;
-    for (const [at, length] of Object.values(map.sfx) as Array<[number, number]>) {
+    for (const [at, length] of Object.values(map.sfx).flat() as Array<[number, number]>) {
       expect(at).toBeGreaterThanOrEqual(end);
       end = at + length;
     }
+  });
+
+  it("plays nothing it has no right to", () => {
+    for (const r of Object.values(sources.recordings)) expect(r.licence, r.page).toBe("CC0");
   });
 
   it("uses every effect it ships", () => {
@@ -54,9 +59,5 @@ describe("staying on the beat", () => {
     expect(snap(0.47)).toBeCloseTo(0.48);
     expect(snap(0.5)).toBeCloseTo(0.48);
     expect(snap(0.42)).toBe(0.42);
-  });
-
-  it("stays in A minor pentatonic", () => {
-    expect([-1, 0, 1, 2, 3, 4, 5, 10].map(scale)).toEqual([-2, 0, 3, 5, 7, 10, 12, 24]);
   });
 });

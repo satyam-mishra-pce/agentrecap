@@ -83,11 +83,10 @@ function Damage2({ data, lead }: SceneProps) {
         actor.current?.mood("sad");
       }, [], end + 0.9);
     gsap.set(".shaft__puff", { autoAlpha: 0 });
-    hear(tl, "boing", 0.1);
     hear(tl, "gulp", 0.46, { gain: 0.7 });
     hear(tl, "fall", 0.82);
     hear(tl, "bang", end, { duck: 0.5 });
-    hear(tl, "boing", end + 0.14, { semi: -5 });
+    hear(tl, "spring", end + 0.14);
     note(tl, ".shaft__label", end + 0.25);
     say(tl, ".shaft__line", end + 0.45);
     note(tl, ".shaft__note", end + 1);

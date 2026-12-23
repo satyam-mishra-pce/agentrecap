@@ -6,7 +6,7 @@ import { Actor, type ActorHandle } from "@/components/Actor";
 import { groundFor } from "@/lib/cast";
 import { climb } from "@/lib/show";
 import { Blaze } from "../blaze";
-import { Fit, INK, Words, clamp, climbing, hear, drone, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
+import { Fit, INK, Words, clamp, hear, drone, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
 import type { Take } from "../variants";
 
 /** The number burns. Somebody brought marshmallows. */
@@ -45,10 +45,8 @@ function Damage1({ data, lead }: SceneProps) {
     let shown = "";
     const run = { share: 0 };
     const roar = drone(clock, "fire");
-    const patter = climbing("wood", 30, { gain: 0.7 });
     const show = () => {
       const text = climb(damage, run.share);
-      if (!clock.reduced) patter(run.share);
       if (!count.current || text === shown) return;
       shown = text;
       count.current.textContent = text;
@@ -95,7 +93,6 @@ function Damage1({ data, lead }: SceneProps) {
       .call(() => actor.current?.mood("happy"), [], 4.2)
       .call(() => actor.current?.look(null), [], 5);
     hear(tl, "thud", 0.12);
-    hear(tl, "boing", 0.5, { gain: 0.6, pan: 0.4 });
     hear(tl, "ignite", 0.55);
     hear(tl, "bang", 3.36, { duck: 0.3 });
     note(tl, ".blaze__label", 1);

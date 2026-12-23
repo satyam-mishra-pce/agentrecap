@@ -100,8 +100,7 @@ function Halo({ data, lead }: SceneProps) {
         actor.current?.mood(manners.curses > manners.polite ? "angry" : manners.curses > manners.polite * 0.4 ? "sly" : "happy");
       }, [], 3.83)
       .fromTo(".manners1__sash > div", { scaleX: 1.12, scaleY: 0.72 }, { scaleX: 1, scaleY: 1, duration: 0.8, ease: "elastic.out(1, 0.4)" }, 3.84);
-    hear(tl, "boing", 0.1);
-    for (let i = 0; i < 10; i++) hear(tl, "squeak", 0.96 + i * 0.24, { semi: i - 6, pan: i % 2 ? 0.4 : -0.4, gain: 0.8 });
+    for (const i of [0, 3, 6, 9]) hear(tl, "squeak", 0.96 + i * 0.24, { pan: i % 2 ? 0.4 : -0.4 });
     if (manners.polite > 0) hear(tl, "sparkle", 2.4, { gain: 0.6 });
     hear(tl, "swish", 3.6, { pan: -0.4 });
     hear(tl, "stamp", 3.84, { duck: 0.35 });

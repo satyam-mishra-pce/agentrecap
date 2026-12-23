@@ -138,15 +138,14 @@ function Front({ data, lead }: SceneProps) {
       }, [], 3.54)
       .to(run, { sign: 0, duration: 0.95, ease: "bounce.out" }, 3.49)
       .call(() => actor.current?.mood(manners.curses > manners.polite ? "sad" : "happy"), [], 4);
-    hear(tl, "boing", 0.3);
     // One side pushes, the other pushes back.
     for (const [at, side] of [[0.6, -over], [1.44, over], [2.04, -over]] as const) {
       hear(tl, "slide", at, { pan: side * 0.6 });
-      hear(tl, side < 0 ? "honk" : "ball", at + 0.12, { pan: side * 0.5, semi: side < 0 ? -3 : 3 });
+      hear(tl, side < 0 ? "honk" : "ball", at + 0.12, { pan: side * 0.5 });
     }
     hear(tl, "bang", 2.88, { gain: 0.8, pan: over * 0.4, duck: 0.3 });
     hear(tl, "clank", 3.84, { duck: 0.3 });
-    hear(tl, "clank", 4.18, { gain: 0.45, semi: 3 });
+    hear(tl, "clank", 4.18, { gain: 0.45 });
     note(tl, ".manners2__note", 4.5);
     return stop;
   });

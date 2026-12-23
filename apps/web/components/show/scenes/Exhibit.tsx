@@ -37,8 +37,7 @@ export function Exhibit({ data, quote, lead, choice }: SceneProps & ExhibitExtra
       .to(".exhibit__lead", { keyframes: { scaleY: [1, 0.94, 1.02, 1] }, transformOrigin: "50% 100%", duration: pace * 2, repeat: Math.max(1, Math.floor(words.length / 2)), ease: "none" }, 0.8)
       .call(() => actor.current?.mood("shut"), [], 0.9 + words.length * pace)
       .call(() => actor.current?.mood("sad"), [], 2 + words.length * pace);
-    hear(tl, "boing", 0.15, { gain: 0.6 });
-    words.forEach((_, i) => hear(tl, i === words.length - 1 ? "stamp" : "typing", 0.84 + i * pace, { gain: i === words.length - 1 ? 0.6 : 1, semi: (i * 5) % 4 }));
+    words.forEach((_, i) => hear(tl, i === words.length - 1 ? "carriage" : "typing", 0.84 + i * pace));
     note(tl, ".exhibit__said", 1 + words.length * pace);
     note(tl, ".exhibit__ruling", 1.5 + words.length * pace);
   });

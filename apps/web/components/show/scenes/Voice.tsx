@@ -60,10 +60,9 @@ export function Voice({ data, lead }: SceneProps) {
       .call(() => actor.current?.mood("sly"), [], 2.5)
       .call(() => actor.current?.mood("rest"), [], 4.6);
     voice.rows.forEach((_, i) => {
-      hear(tl, "swish", 0.05 + i * 0.13, { pan: i % 2 ? 0.7 : -0.7, semi: i * 2 });
-      hear(tl, "thud", 0.24 + i * 0.13, { gain: 0.5, semi: i * 2 });
+      hear(tl, "swish", 0.05 + i * 0.13, { pan: i % 2 ? 0.7 : -0.7 });
+      hear(tl, "thud", 0.24 + i * 0.13, { gain: 0.6 });
     });
-    hear(tl, "boing", 1.8);
     hear(tl, "pop", 2.16);
     say(tl, ".voice__line", 1.95);
     note(tl, ".voice__note", 3.1);

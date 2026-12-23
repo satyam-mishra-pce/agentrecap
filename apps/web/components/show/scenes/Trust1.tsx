@@ -5,7 +5,7 @@ import { useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
 import { groundFor } from "@/lib/cast";
 import { Cascade } from "../cascade";
-import { scale, sound } from "@/lib/sound";
+import { sound } from "@/lib/sound";
 import { Fit, beat, clamp, hear, loop, note, usePointer, useScene, type SceneProps } from "../kit";
 import type { Take } from "../variants";
 
@@ -38,8 +38,7 @@ function Trust1({ data, lead }: SceneProps) {
     };
     const click = () => {
       toss();
-      sound.sfx("click", { gain: done ? 0.5 : 0.8 });
-      sound.sfx("yes", { semi: scale(done ? 0 : Math.floor(thrown / 2) - 3), gain: done ? 0.4 : 0.8, pan: thrown % 2 ? 0.3 : -0.3 });
+      sound.sfx("click", { gain: done ? 0.5 : 1, pan: thrown % 2 ? 0.3 : -0.3 });
       beat(clock).fromTo(yes, { scale: 0.86 }, { scale: 1, duration: 0.35, ease: "back.out(4)" });
     };
     const run = { share: 0 };
@@ -91,8 +90,7 @@ function Trust1({ data, lead }: SceneProps) {
         done = true;
         actor.current?.mood("happy");
       }, [], 3.95);
-    hear(tl, "bubble", 0.08);
-    hear(tl, "boing", 0.5, { gain: 0.6 });
+    hear(tl, "pop", 0.08);
     hear(tl, "bang", 3.84, { duck: 0.3 });
     note(tl, ".allow__line", 1);
     note(tl, ".allow__note", 4.1);

@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11,<3.14"
-# dependencies = ["numpy", "scipy", "numba"]
+# dependencies = ["numpy", "scipy", "soundfile", "pyloudnorm"]
 # ///
 """Makes everything in public/sound and the map the page reads it by.
 
@@ -8,7 +8,7 @@
     uv run apps/web/sound/render.py finale     one section
     uv run apps/web/sound/render.py sfx        the effects
 
-Needs ffmpeg. WAVs for listening go to sound/out, which git ignores.
+Needs ffmpeg. The first run downloads the recordings, about 1.4 GB. WAVs for listening go to sound/out, which git ignores.
 
 Each file starts with a single click, because every browser's MP3 decoder adds its own few
 milliseconds of silence. The page finds the click and counts from there.
@@ -25,7 +25,7 @@ import numpy as np
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 
-from dsp import BAR, BPM, SR  # noqa: E402
+from band import BAR, BPM, SR  # noqa: E402
 
 OUT = HERE / "out"
 PUBLIC = HERE.parent / "public" / "sound"
@@ -52,36 +52,32 @@ def save(name, x, rate):
 
 
 def main(wanted):
-    # The two halves are imported late, so one can be worked on while the other is broken.
     book = json.loads(MAP.read_text()) if MAP.exists() else {}
     book |= {"bpm": BPM, "click": CLICK, "lead": LEAD}
     if not wanted or wanted - {"sfx"}:
-        import dsp
-        from music import SECTIONS
+        from band import SCORE
 
         book.setdefault("bars", {})
-        for name, make in SECTIONS.items():
+        for name, make in SCORE.items():
             if wanted and name not in wanted:
                 continue
-            dsp.rng = np.random.default_rng(sum(map(ord, name)))
             loop = make()
             book["bars"][name] = round(len(loop) / SR / BAR)
-            save(name, np.concatenate([loop, loop[: int(PAST * SR)]]), "128k")
+            save(name, np.concatenate([loop, loop[: int(PAST * SR)]]), "160k")
             print(f"{name:10} {len(loop) / SR:6.2f}s")
     if not wanted or "sfx" in wanted:
-        from dsp import soften, stereo
-        from sfx import SOUNDS
+        from foley import SOUNDS, takes
 
         parts, at, book["sfx"] = [], 0.0, {}
-        for name, (level, make) in SOUNDS.items():
-            x = stereo(make())
-            x = soften(x / np.abs(x).max() * level)
-            book["sfx"][name] = [round(at, 4), round(len(x) / SR, 4)]
-            gap = np.zeros((int(0.08 * SR), 2))
-            parts += [x, gap]
-            at += (len(x) + len(gap)) / SR
-        save("sfx", np.concatenate(parts), "112k")
-        print(f"{'sfx':10} {at:6.2f}s, {len(SOUNDS)} sounds")
+        gap = np.zeros(int(0.08 * SR))
+        for name in SOUNDS:
+            book["sfx"][name] = []
+            for x in takes(name):
+                book["sfx"][name].append([round(at, 4), round(len(x) / SR, 4)])
+                parts += [x, gap]
+                at += (len(x) + len(gap)) / SR
+        save("sfx", np.repeat(np.concatenate(parts)[:, None], 2, 1), "160k")
+        print(f"{'sfx':10} {at:6.2f}s, {len(SOUNDS)} sounds, {sum(map(len, book['sfx'].values()))} takes")
     MAP.write_text(json.dumps(book, indent=1) + "\n")
 
 

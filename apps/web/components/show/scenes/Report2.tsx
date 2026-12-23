@@ -73,7 +73,7 @@ function Judges({ data, lead }: SceneProps) {
     order.forEach((i, turn) => {
       const g = report.grades[i]!;
       hear(tl, "flip", 0.98 + turn * 0.48, { pan: i * 0.3 - 0.6 });
-      hear(tl, FAIL.test(g.grade) ? "bad" : "good", 1.2 + turn * 0.48, { gain: 0.6, semi: /^A/.test(g.grade) ? 3 : 0 });
+      hear(tl, FAIL.test(g.grade) ? "honk" : "good", 1.2 + turn * 0.48, { gain: 0.7 });
     });
     hear(tl, report.grades.filter((g) => FAIL.test(g.grade)).length > 1 ? "aww" : "ooh", end + 0.4);
     say(tl, ".report2__verdict", end + 0.45);

@@ -39,9 +39,9 @@ export function ReportCard({ data, lead }: SceneProps) {
     tl.fromTo(".subject__ring path", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.inOut" }, end + 0.1);
     report.grades.forEach((g, i) => {
       hear(tl, "stamp", 0.72 + i * 0.48, { gain: 0.75, duck: 0.2 });
-      hear(tl, FAIL.test(g.grade) ? "bad" : "good", 0.84 + i * 0.48, { gain: 0.6, semi: /^A/.test(g.grade) ? 3 : 0 });
+      hear(tl, FAIL.test(g.grade) ? "honk" : "good", 0.84 + i * 0.48, { gain: 0.7 });
     });
-    if (ring !== -1) hear(tl, "slide", end + 0.1, { semi: 7 });
+    if (ring !== -1) hear(tl, "slide", end + 0.1, {});
     hear(tl, report.grades.filter((g) => FAIL.test(g.grade)).length > 1 ? "aww" : "ooh", end + 0.42);
     say(tl, ".report__verdict", end + 0.5);
     note(tl, ".report__remark", end + 1);
