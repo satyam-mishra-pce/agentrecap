@@ -3,11 +3,13 @@
 import gsap from "gsap";
 import { useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
+import type { Opening } from "@/components/wall/engine";
 import { possessive } from "@/lib/text";
 import { Fit, useScene, type SceneProps } from "../kit";
+import type { Take, Takes } from "../variants";
 
 /** Opening shot. If a poster just swallowed the screen, its character is already standing here. */
-export function Title({ data, lead, name, landed }: SceneProps & { landed: boolean }) {
+export function Title({ data, lead, name, landed }: SceneProps & TitleExtra) {
   const actor = useRef<ActorHandle>(null);
   const who = possessive(name ?? "Somebody");
 
@@ -44,3 +46,18 @@ export function Title({ data, lead, name, landed }: SceneProps & { landed: boole
     </section>
   );
 }
+
+/** What a poster was wearing when it handed its character over, if one did. */
+export interface TitleExtra {
+  landed: Pick<Opening, "bg" | "ink"> | null;
+}
+
+const title0: Take<TitleExtra> = {
+  color: ({ lead, landed }) => landed?.bg ?? lead.paper[0]![0],
+  ink: ({ lead, landed }) => landed?.ink ?? lead.paper[0]![1],
+  hold: () => 5.2,
+  said: ({ data, name }) => `${possessive(name ?? "Somebody")} ${data.year}. We need to talk.`,
+  View: Title,
+};
+
+export const titleTakes: Takes<TitleExtra> = [title0, title0, title0];

@@ -4,6 +4,8 @@ import { anybody, martian } from "@/lib/fonts";
 import { getAppOrigin } from "@/lib/security";
 import "./globals.css";
 import "./show.css";
+import "./show-early.css";
+import "./show-late.css";
 import "./board.css";
 
 const title = "AgentRecap. Your agents saw everything.";

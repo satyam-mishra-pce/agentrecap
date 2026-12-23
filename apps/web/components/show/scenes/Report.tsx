@@ -2,7 +2,9 @@
 
 import { useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
+import { groundFor } from "@/lib/cast";
 import { Words, note, say, useScene, type SceneProps } from "../kit";
+import type { Take, Takes } from "../variants";
 
 const FAIL = /^[DF]/;
 
@@ -69,3 +71,16 @@ export function ReportCard({ data, lead }: SceneProps) {
     </section>
   );
 }
+
+const report0: Take = {
+  color: ({ lead }) => groundFor(lead, ["#0f5a45", "#3a0a5c"]),
+  ink: () => "#ffffff",
+  hold: () => 9,
+  said: ({ data }) => {
+    const { grades, verdict, remark } = data.report!;
+    return `${grades.map((g) => `${g.subject}, ${g.grade}`).join(". ")}. ${verdict}. ${remark}`;
+  },
+  View: ReportCard,
+};
+
+export const reportTakes: Takes = [report0, report0, report0];

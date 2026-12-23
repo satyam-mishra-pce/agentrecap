@@ -5,6 +5,7 @@ import { CAST, castFor, groundFor } from "../apps/web/lib/cast";
 import { readHandoff } from "../apps/web/lib/handoff";
 import { resetReadEndpointCooldowns } from "../apps/web/lib/atproto-read";
 import { COLLECTIONS } from "../apps/web/lib/atproto-types";
+import { FIRST_MIX } from "../apps/web/lib/mix";
 import { fetchFeed } from "../apps/web/lib/recaps-store";
 import { buildShow, niceUnit } from "../apps/web/lib/show";
 import { possessive, sentence } from "../apps/web/lib/text";
@@ -56,7 +57,7 @@ function payload(edit: (p: RecapPayloadV1) => void = () => {}): RecapPayloadV1 {
 
 describe("the show", () => {
   it("counts out the real total in balls of a round size", () => {
-    const { damage } = buildShow(payload());
+    const { damage } = buildShow(payload(), FIRST_MIX);
     expect(damage.value).toBe("820M");
     expect(damage.each).toBe("One ball is 5M.");
     expect(damage.total).toBeGreaterThan(100);
@@ -72,8 +73,8 @@ describe("the show", () => {
   });
 
   it("calls out switching, and rewards loyalty", () => {
-    expect(buildShow(payload()).affair?.line).toBe("You went behind Claude's back 14 times.");
-    const loyal = buildShow(payload((p) => { p.harnesses = [{ ...p.harnesses[0]!, prompts: 400 }]; p.behavior.sameRepoSwitches = 0; }));
+    expect(buildShow(payload(), FIRST_MIX).affair?.line).toBe("You went behind Claude's back 14 times.");
+    const loyal = buildShow(payload((p) => { p.harnesses = [{ ...p.harnesses[0]!, prompts: 400 }]; p.behavior.sameRepoSwitches = 0; }), FIRST_MIX);
     expect(loyal.affair?.line).toBe("100% loyal to Claude.");
     expect(loyal.report?.grades.find((g) => g.subject === "Loyalty")?.grade).toBe("A+");
   });
@@ -89,7 +90,7 @@ describe("the show", () => {
       p.rhythm.hourlyPrompts = new Array<number>(24).fill(0);
       p.behavior = { ...p.behavior, curseCount: 0, politeCount: 0, apologyCount: 0, topCatchphrases: [] };
       p.tools = { ...p.tools, totalToolCalls: 0, topTools: [] };
-    }));
+    }), FIRST_MIX);
     expect([thin.voice, thin.trust, thin.clock, thin.manners, thin.receipt, thin.report]).toEqual([null, null, null, null, null, null]);
     expect(thin.damage.unit).toBe("sessions");
     expect(thin.damage.line).toBe("Every one of them sealed.");

@@ -1,29 +1,27 @@
 "use client";
 
-import { formatHour, formatNumber, type HighlightQuote, type HydratedRecapResponse, type RecapPayloadV1 } from "@agentrecap/shared";
+import { type HighlightQuote, type HydratedRecapResponse, type RecapPayloadV1 } from "@agentrecap/shared";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { Actor } from "@/components/Actor";
 import { Lids, type LidsHandle } from "@/components/stage/Lids";
 import { Go, useStage } from "@/components/stage/Stage";
 import type { Opening } from "@/components/wall/engine";
-import { AGENT, groundFor } from "@/lib/cast";
+import { AGENT } from "@/lib/cast";
 import { dropOwnerKey, pointOut, readOwnerKey, saveOwnerKey } from "@/lib/owner";
-import { buildShow, quoteCaption } from "@/lib/show";
-import { possessive } from "@/lib/text";
+import { buildShow } from "@/lib/show";
 import { ClockContext, createClock, pauseClock, type SceneProps } from "./kit";
-import { Affair } from "./scenes/Affair";
-import { Damage } from "./scenes/Damage";
-import { Bill, Exhibit } from "./scenes/Exhibit";
-import { Finale, LINEUP, type LiveRecap } from "./scenes/Finale";
-import { Hours } from "./scenes/Hours";
-import { Intake, intakeLength } from "./scenes/Intake";
-import { Manners } from "./scenes/Manners";
-import { ReportCard } from "./scenes/Report";
-import { Title } from "./scenes/Title";
-import { Trust } from "./scenes/Trust";
-import { Voice, voiceTones } from "./scenes/Voice";
-
-const INK = "#17110f";
+import { affairTakes } from "./scenes/Affair";
+import { damageTakes } from "./scenes/Damage";
+import { billTakes, exhibitTakes } from "./scenes/Exhibit";
+import { finaleTakes, type LiveRecap } from "./scenes/Finale";
+import { hoursTakes } from "./scenes/Hours";
+import { intakeTakes } from "./scenes/Intake";
+import { mannersTakes } from "./scenes/Manners";
+import { reportTakes } from "./scenes/Report";
+import { titleTakes } from "./scenes/Title";
+import { trustTakes } from "./scenes/Trust";
+import { voiceTakes } from "./scenes/Voice";
+import type { Mix, SlideId, Takes } from "./variants";
 
 export interface ShowProps {
   payload: RecapPayloadV1;
@@ -31,18 +29,17 @@ export interface ShowProps {
   live?: { slug: string; url: string; visibility: "public" | "unlisted" };
   /** Straight from the terminal. Nothing has been uploaded and the ending is still a surprise. */
   draft?: { quote: HighlightQuote | null; cliVersion: string };
+  /** The lab: takes chosen by hand, one scene held if asked for, and nothing leaves the page. */
+  rehearsal?: { mix: Mix; only?: SlideId };
 }
 
 interface Scene {
-  id: string;
-  /** Colour of the lids that close on the scene before. */
+  id: SlideId;
   color: string;
   ink: string;
-  /** Seconds before moving on. The finale stays. */
   hold: number;
-  /** The scene in words, for screen readers. Null when its own markup has to be reachable. */
   said: string | null;
-  view: (props: SceneProps) => ReactNode;
+  view: ReactNode;
 }
 
 async function readError(res: Response): Promise<string> {
@@ -51,14 +48,14 @@ async function readError(res: Response): Promise<string> {
   return body.error ?? "That did not work. Try again.";
 }
 
-export function Show({ payload: given, name: givenName, live: givenLive, draft }: ShowProps) {
+export function Show({ payload: given, name: givenName, live: givenLive, draft, rehearsal }: ShowProps) {
   const stage = useStage();
   const lids = useRef<LidsHandle>(null);
   const root = useRef<HTMLDivElement>(null);
   const [name, setName] = useState(givenName);
   const [kept, setKept] = useState(false);
   const [live, setLive] = useState<LiveRecap | null>(givenLive ? { ...givenLive, ownerKey: null } : null);
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState<number | null>(null);
   const [take, setTake] = useState(0);
   const [held, setHeld] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -71,7 +68,7 @@ export function Show({ payload: given, name: givenName, live: givenLive, draft }
     () => (draft?.quote ? { ...given, highlightQuote: kept ? draft.quote : undefined } : given),
     [given, draft, kept],
   );
-  const data = useMemo(() => buildShow(given), [given]);
+  const data = useMemo(() => buildShow(given, rehearsal?.mix), [given, rehearsal]);
   const lead = draft ? AGENT : data.character;
   const quote = draft ? draft.quote : (given.highlightQuote ?? null);
 
@@ -82,7 +79,7 @@ export function Show({ payload: given, name: givenName, live: givenLive, draft }
   }, [stage]);
 
   useEffect(() => {
-    if (!givenLive) return;
+    if (!givenLive || rehearsal) return;
     // Same as in Create: the address moved on without this page.
     if (window.location.pathname !== `/r/${givenLive.slug}`) {
       window.location.reload();
@@ -90,10 +87,11 @@ export function Show({ payload: given, name: givenName, live: givenLive, draft }
     }
     const ownerKey = readOwnerKey(givenLive.slug);
     if (ownerKey) setLive({ ...givenLive, ownerKey });
-  }, [givenLive]);
+  }, [givenLive, rehearsal]);
 
   const actions = {
     async publish(visibility: "public" | "unlisted"): Promise<string | null> {
+      if (rehearsal) return setLive({ slug: "lab", url: window.location.href, visibility, ownerKey: "lab" }), null;
       try {
         const res = await fetch("/api/recaps", {
           method: "POST",
@@ -115,6 +113,7 @@ export function Show({ payload: given, name: givenName, live: givenLive, draft }
     async visibility(visibility: "public" | "unlisted"): Promise<string | null> {
       if (!live?.ownerKey) return null;
       if (visibility === "public" && !name?.trim()) return "The wall needs a name. This one was published without.";
+      if (rehearsal) return setLive({ ...live, visibility }), null;
       const res = await fetch(`/api/recaps/${live.slug}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${live.ownerKey}` },
@@ -132,6 +131,7 @@ export function Show({ payload: given, name: givenName, live: givenLive, draft }
     },
     async remove(): Promise<string | null> {
       if (!live?.ownerKey) return null;
+      if (rehearsal) return "Nothing to delete in the lab.";
       const res = await fetch(`/api/recaps/${live.slug}`, { method: "DELETE", headers: { Authorization: `Bearer ${live.ownerKey}` } }).catch(() => null);
       if (!res) return "No connection. Try again.";
       if (!res.ok) return await readError(res);
@@ -142,64 +142,44 @@ export function Show({ payload: given, name: givenName, live: givenLive, draft }
   };
 
   const scenes: Scene[] = [];
-  const add = (id: string, color: string, ink: string, hold: number, said: string | null, view: Scene["view"]) =>
-    scenes.push({ id, color, ink, hold, said, view });
-  const { damage, affair, voice, trust, clock: hours, manners, receipt, report } = data;
-  const pick = (...options: string[]) => groundFor(lead, options);
+  const ctx: SceneProps = { data, lead, name };
+  /** A take brings its own colour, timing and words. Nothing about a slide is decided here. */
+  const add = <X extends object>(id: SlideId, takes: Takes<X>, extra: X) => {
+    const { color, ink, hold, said, View } = takes[data.mix[id]];
+    const props = { ...ctx, ...extra };
+    scenes.push({ id, color: color(props), ink: ink(props), hold: hold(props), said: said(props), view: <View {...props} /> });
+  };
 
-  if (draft) add("intake", "#ffd21f", INK, intakeLength(data), `Your year: ${data.meal.join(", ")}.`, (p) => <Intake {...p} />);
-  else {
-    add("title", landed?.bg ?? lead.paper[0]![0], landed?.ink ?? lead.paper[0]![1], 5.2, `${possessive(name ?? "Somebody")} ${data.year}. We need to talk.`, (p) => (
-      <Title {...p} landed={Boolean(landed)} />
-    ));
-  }
-  add("damage", pick(INK, "#1c1ad8"), "#ffffff", 8, `${damage.value} ${damage.unit}. ${damage.line} ${damage.note}`, (p) => <Damage {...p} />);
-  if (affair) add("affair", pick("#ff9ad2", "#8fe3ff"), INK, affair.hops > 6 ? 8.6 : 7.4, `${affair.line} ${affair.note}`, (p) => <Affair {...p} />);
-  if (voice) add("voice", voiceTones(lead)[0]!, INK, 7, `${voice.line} ${voice.note}`, (p) => <Voice {...p} />);
-  if (trust) add("trust", pick("#2b3bff", "#0c7a66"), "#ffffff", 7.6, `${formatNumber(trust.count)} ${trust.line} ${trust.note}`, (p) => <Trust {...p} />);
-  if (hours) {
-    add("hours", "#0b1238", hours.peak > 6 && hours.peak < 19 ? INK : "#ffffff", 8, `Busiest at ${formatHour(hours.peak)}. ${hours.line} ${hours.note}`, (p) => <Hours {...p} />);
-  }
-  if (manners) {
-    add("manners", pick("#cdbdff", "#b8f0c8"), INK, 8, `The machines have voted. ${manners.verdict}. ${manners.polite} kind words, ${manners.curses} curses. ${manners.note}`, (p) => (
-      <Manners {...p} />
-    ));
-  }
+  if (draft) add("intake", intakeTakes, {});
+  else add("title", titleTakes, { landed });
+  add("damage", damageTakes, {});
+  if (data.affair) add("affair", affairTakes, {});
+  if (data.voice) add("voice", voiceTakes, {});
+  if (data.trust) add("trust", trustTakes, {});
+  if (data.clock) add("hours", hoursTakes, {});
+  if (data.manners) add("manners", mannersTakes, {});
   if (quote) {
-    const deciding = draft && !live;
     const decide = (keep: boolean) => {
       setKept(keep);
       window.setTimeout(next, 420);
     };
-    const caption = quoteCaption(quote);
-    add("exhibit", pick("#ff3b30", "#3350ff"), "#ffffff", deciding ? 14 : 7.4, deciding ? null : `"${quote.text}" ${caption.said}. ${caption.ruling}`, (p) => (
-      <Exhibit {...p} quote={quote} choice={deciding ? { kept, decide } : undefined} />
-    ));
-  } else if (receipt) {
-    add("bill", pick("#8ce0c0", "#ffb4da"), INK, 7.4, `${receipt.items.map((i) => `${i.name}, ${i.qty}, ${i.price}`).join(". ")}. Total ${receipt.total}. ${receipt.note}`, (p) => (
-      <Bill {...p} />
-    ));
-  }
-  if (report) {
-    add("report", pick("#0f5a45", "#3a0a5c"), "#ffffff", 9, `${report.grades.map((g) => `${g.subject}, ${g.grade}`).join(". ")}. ${report.verdict}. ${report.remark}`, (p) => (
-      <ReportCard {...p} />
-    ));
-  }
-  add("finale", draft && !reduced ? LINEUP : "#ffffff", INK, Infinity, null, (p) => (
-    <Finale
-      {...p}
-      payload={payload}
-      live={live}
-      reveal={Boolean(draft)}
-      onName={setName}
-      onPublish={actions.publish}
-      onVisibility={actions.visibility}
-      onDelete={actions.remove}
-      onReplay={() => cut(draft ? 1 : 0)}
-    />
-  ));
+    add("exhibit", exhibitTakes, { quote, choice: draft && !live ? { kept, decide } : undefined });
+  } else if (data.receipt) add("bill", billTakes, {});
+  if (data.report) add("report", reportTakes, {});
+  add("finale", finaleTakes, {
+    payload,
+    live,
+    reveal: Boolean(draft),
+    reduced,
+    onName: setName,
+    onPublish: actions.publish,
+    onVisibility: actions.visibility,
+    onDelete: actions.remove,
+    onReplay: () => cut(draft ? 1 : 0),
+  });
 
-  const at = Math.min(index, scenes.length - 1);
+  const start = Math.max(0, scenes.findIndex((s) => s.id === rehearsal?.only));
+  const at = Math.min(index ?? start, scenes.length - 1);
   const scene = scenes[at]!;
   const count = scenes.length;
 
@@ -238,7 +218,7 @@ export function Show({ payload: given, name: givenName, live: givenLive, draft }
 
   // The bar at the top is the only timer: when it fills, the show moves on.
   useEffect(() => {
-    if (reduced || !Number.isFinite(scene.hold)) return;
+    if (reduced || rehearsal?.only || !Number.isFinite(scene.hold)) return;
     let raf = 0;
     let spent = 0;
     let last = performance.now();
@@ -256,7 +236,7 @@ export function Show({ payload: given, name: givenName, live: givenLive, draft }
       cancelAnimationFrame(raf);
       if (fill) fill.style.transform = "";
     };
-  }, [at, take, clock, next, reduced, scene.hold]);
+  }, [at, take, clock, next, reduced, rehearsal, scene.hold]);
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
@@ -330,8 +310,9 @@ export function Show({ payload: given, name: givenName, live: givenLive, draft }
         <p className="hush" role="status">
           {scene.said}
         </p>
-        <div key={`${scene.id}${take}`} className="show__scene" aria-hidden={scene.said ? true : undefined}>
-          {scene.view({ data, lead, name })}
+        {/* The poster is only known once the title has mounted, so the title starts over on it, before anything is painted. */}
+        <div key={`${scene.id}${take}${landed && scene.id === "title" ? "landed" : ""}`} className="show__scene" aria-hidden={scene.said ? true : undefined}>
+          {scene.view}
         </div>
         {last ? null : <div className="show__zone" {...zone} />}
         <header className="show__bar">

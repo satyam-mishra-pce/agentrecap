@@ -3,14 +3,10 @@
 import gsap from "gsap";
 import { useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
-import { useScene, type SceneProps } from "../kit";
+import { INK, useScene, type SceneProps } from "../kit";
+import type { Take, Takes } from "../variants";
 
 const PACE = 0.56;
-
-/** How long the meal takes, so the show knows when to move on. */
-export function intakeLength(data: SceneProps["data"]): number {
-  return data.meal.length * PACE + 3.4;
-}
 
 /** Your year arrives from the terminal and gets eaten, one number at a time. */
 export function Intake({ data, lead }: SceneProps) {
@@ -85,3 +81,13 @@ export function Intake({ data, lead }: SceneProps) {
     </section>
   );
 }
+
+const intake0: Take = {
+  color: () => "#ffd21f",
+  ink: () => INK,
+  hold: ({ data }) => data.meal.length * PACE + 3.4,
+  said: ({ data }) => `Your year: ${data.meal.join(", ")}.`,
+  View: Intake,
+};
+
+export const intakeTakes: Takes = [intake0, intake0, intake0];

@@ -2,8 +2,9 @@
 
 import { useMemo, useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
-import { AGENT, type CastMember } from "@/lib/cast";
-import { Fit, Words, clamp, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
+import { AGENT, groundFor, type CastMember } from "@/lib/cast";
+import { Fit, INK, Words, clamp, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
+import type { Take, Takes } from "../variants";
 
 function headOf(color: string, id: string): CastMember {
   return {
@@ -201,3 +202,13 @@ export function Affair({ data, lead }: SceneProps) {
     </section>
   );
 }
+
+const affair0: Take = {
+  color: ({ lead }) => groundFor(lead, ["#ff9ad2", "#8fe3ff"]),
+  ink: () => INK,
+  hold: ({ data }) => (data.affair!.hops > 6 ? 8.6 : 7.4),
+  said: ({ data }) => `${data.affair!.line} ${data.affair!.note}`,
+  View: Affair,
+};
+
+export const affairTakes: Takes = [affair0, affair0, affair0];

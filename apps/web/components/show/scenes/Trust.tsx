@@ -4,7 +4,9 @@ import { formatNumber } from "@agentrecap/shared";
 import { useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
 import { Dots } from "../dots";
+import { groundFor } from "@/lib/cast";
 import { Fit, loop, note, usePointer, useScene, type SceneProps } from "../kit";
+import type { Take, Takes } from "../variants";
 
 /** Halfway between the ground and white, so the field stays behind the number. */
 function tint(ground: string): [number, number, number] {
@@ -92,3 +94,13 @@ export function Trust({ data, lead }: SceneProps) {
     </section>
   );
 }
+
+const trust0: Take = {
+  color: ({ lead }) => groundFor(lead, ["#2b3bff", "#0c7a66"]),
+  ink: () => "#ffffff",
+  hold: () => 7.6,
+  said: ({ data }) => `${formatNumber(data.trust!.count)} ${data.trust!.line} ${data.trust!.note}`,
+  View: Trust,
+};
+
+export const trustTakes: Takes = [trust0, trust0, trust0];

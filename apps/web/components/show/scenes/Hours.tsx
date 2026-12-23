@@ -3,7 +3,8 @@
 import { formatHour, formatNumber } from "@agentrecap/shared";
 import { useRef } from "react";
 import { Actor, type ActorHandle } from "@/components/Actor";
-import { Fit, Words, clamp, fitCanvas, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
+import { Fit, INK, Words, clamp, fitCanvas, loop, note, say, usePointer, useScene, type SceneProps } from "../kit";
+import type { Take, Takes } from "../variants";
 
 type Rgb = [number, number, number];
 
@@ -177,3 +178,13 @@ export function Hours({ data, lead }: SceneProps) {
     </section>
   );
 }
+
+const hours0: Take = {
+  color: () => "#0b1238",
+  ink: ({ data }) => (data.clock!.peak > 6 && data.clock!.peak < 19 ? INK : "#ffffff"),
+  hold: () => 8,
+  said: ({ data }) => `Busiest at ${formatHour(data.clock!.peak)}. ${data.clock!.line} ${data.clock!.note}`,
+  View: Hours,
+};
+
+export const hoursTakes: Takes = [hours0, hours0, hours0];

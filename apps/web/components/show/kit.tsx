@@ -5,6 +5,8 @@ import { createContext, useContext, useEffect, useLayoutEffect, useRef, type Rea
 import type { CastMember } from "@/lib/cast";
 import type { ShowData } from "@/lib/show";
 
+export const INK = "#17110f";
+
 export interface SceneProps {
   data: ShowData;
   /** Whoever is on stage: the neutral Agent before the reveal, the owner's character after. */
