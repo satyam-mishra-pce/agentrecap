@@ -1,0 +1,19 @@
+{
+  "name": "agentrecap-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "pnpm --filter @agentrecap/shared build && pnpm --filter agentrecap build && pnpm --filter @agentrecap/web build",
+    "build:cli": "pnpm --filter @agentrecap/shared build && pnpm --filter agentrecap build",
+    "build:web": "pnpm --filter @agentrecap/shared build && pnpm --filter @agentrecap/web build",
+    "dev:web": "pnpm --filter @agentrecap/web dev",
+    "cli": "pnpm --filter agentrecap dev",
+    "test": "vitest run",
+    "typecheck": "pnpm --filter @agentrecap/shared typecheck && pnpm --filter agentrecap typecheck && pnpm --filter @agentrecap/web typecheck"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  }
+}

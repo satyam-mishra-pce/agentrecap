@@ -1,0 +1,85 @@
+{
+  "lexicon": 1,
+  "id": "dev.agentrecap.recap",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "Canonical public AgentRecap 2026 record stored in the app-owned ATProto repository.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": [
+          "schemaVersion",
+          "year",
+          "createdAt",
+          "updatedAt",
+          "isFeatured",
+          "isPlausible",
+          "displayName",
+          "githubVerified",
+          "promoLinksJson",
+          "archetypeId",
+          "agiVerdictId",
+          "primaryHarness",
+          "harnessIds",
+          "harnessCount",
+          "totalPrompts",
+          "totalSessions",
+          "totalTokens",
+          "estimatedUsdCents",
+          "curseCount",
+          "politeCount",
+          "apologyCount",
+          "sameRepoSwitches",
+          "longestStreak",
+          "nightOwlPct",
+          "hasQuote",
+          "badgeIds",
+          "cliVersion",
+          "payloadJson"
+        ],
+        "properties": {
+          "schemaVersion": { "type": "integer", "const": 1 },
+          "year": { "type": "integer", "minimum": 2024, "maximum": 2030 },
+          "createdAt": { "type": "string", "format": "datetime" },
+          "updatedAt": { "type": "string", "format": "datetime" },
+          "isFeatured": { "type": "boolean" },
+          "isPlausible": { "type": "boolean" },
+          "displayName": { "type": "string", "maxLength": 120 },
+          "githubVerified": { "type": "boolean" },
+          "githubUsername": { "type": "string", "maxLength": 80 },
+          "githubAvatarUrl": { "type": "string", "maxLength": 500 },
+          "promoLinksJson": { "type": "string", "maxLength": 4000 },
+          "archetypeId": { "type": "string", "maxLength": 64 },
+          "agiVerdictId": { "type": "string", "maxLength": 64 },
+          "primaryHarness": { "type": "string", "maxLength": 64 },
+          "harnessIds": {
+            "type": "array",
+            "maxLength": 20,
+            "items": { "type": "string", "maxLength": 64 }
+          },
+          "harnessCount": { "type": "integer", "minimum": 0, "maximum": 50 },
+          "totalPrompts": { "type": "integer", "minimum": 0 },
+          "totalSessions": { "type": "integer", "minimum": 0 },
+          "totalTokens": { "type": "integer", "minimum": 0 },
+          "estimatedUsdCents": { "type": "integer", "minimum": 0 },
+          "curseCount": { "type": "integer", "minimum": 0 },
+          "politeCount": { "type": "integer", "minimum": 0 },
+          "apologyCount": { "type": "integer", "minimum": 0 },
+          "sameRepoSwitches": { "type": "integer", "minimum": 0 },
+          "longestStreak": { "type": "integer", "minimum": 0 },
+          "nightOwlPct": { "type": "integer", "minimum": 0, "maximum": 100 },
+          "hasQuote": { "type": "boolean" },
+          "highlightQuoteJson": { "type": "string", "maxLength": 1000 },
+          "badgeIds": {
+            "type": "array",
+            "maxLength": 10,
+            "items": { "type": "string", "maxLength": 64 }
+          },
+          "cliVersion": { "type": "string", "maxLength": 64 },
+          "payloadJson": { "type": "string", "maxLength": 65536 }
+        }
+      }
+    }
+  }
+}

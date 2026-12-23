@@ -1,0 +1,23 @@
+{
+  "lexicon": 1,
+  "id": "dev.agentrecap.unlisted",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "AES-128-GCM encrypted unlisted AgentRecap record. Per-recap key is embedded only in the share URL.",
+      "key": "any",
+      "record": {
+        "type": "object",
+        "required": ["v", "year", "iv", "tag", "ciphertext", "createdAt"],
+        "properties": {
+          "v": { "type": "integer", "const": 1 },
+          "year": { "type": "integer", "minimum": 2024, "maximum": 2030 },
+          "iv": { "type": "string", "maxLength": 64 },
+          "tag": { "type": "string", "maxLength": 64 },
+          "ciphertext": { "type": "string", "maxLength": 65536 },
+          "createdAt": { "type": "string", "format": "datetime" }
+        }
+      }
+    }
+  }
+}

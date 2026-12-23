@@ -1,0 +1,23 @@
+{
+  "lexicon": 1,
+  "id": "dev.agentrecap.hidden",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "Encrypted moderation quarantine record for hidden/flagged recaps.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": ["v", "year", "iv", "tag", "ciphertext", "hiddenAt"],
+        "properties": {
+          "v": { "type": "integer", "const": 1 },
+          "year": { "type": "integer", "minimum": 2024, "maximum": 2030 },
+          "iv": { "type": "string", "maxLength": 64 },
+          "tag": { "type": "string", "maxLength": 64 },
+          "ciphertext": { "type": "string", "maxLength": 65536 },
+          "hiddenAt": { "type": "string", "format": "datetime" }
+        }
+      }
+    }
+  }
+}
