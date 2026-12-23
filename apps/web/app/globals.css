@@ -276,8 +276,27 @@ svg {
   height: 100%;
 }
 
+/* The wall fades to paper behind the header. Above the cards, below the pitch. */
+.home::after {
+  --bar: calc(var(--edge) + env(safe-area-inset-top) + 54px);
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 0;
+  height: calc(var(--bar) + 72px);
+  background: linear-gradient(
+    rgb(255 255 255 / 0.97) 0,
+    rgb(255 255 255 / 0.94) calc(var(--bar) - 8px),
+    rgb(255 255 255 / 0.7) calc(var(--bar) + 16px),
+    rgb(255 255 255 / 0.28) calc(var(--bar) + 42px),
+    rgb(255 255 255 / 0) 100%
+  );
+  pointer-events: none;
+}
+
 .pitch {
   position: absolute;
+  z-index: 1;
   left: 50%;
   top: 51%;
   transform: translate(-50%, -50%);
